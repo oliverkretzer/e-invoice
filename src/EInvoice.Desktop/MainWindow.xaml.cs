@@ -40,6 +40,7 @@ public partial class MainWindow : Window
         Closing += (_, _) => LeaveCurrentView();
         PreviewKeyDown += OnShortcut;
         Start();
+        CheckForUpdateOnStartup();
     }
 
     /// <summary>Shows the overview, or the setup wizard as long as the company data is incomplete.</summary>

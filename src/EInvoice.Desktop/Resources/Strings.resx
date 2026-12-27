@@ -447,4 +447,18 @@ If the customer already has the old invoice, send them the cancellation as well.
   <data name="RestoreQuestion" xml:space="preserve"><value>Restore backup?</value></data>
   <data name="RestoreHint" xml:space="preserve"><value>All current data is replaced by the backup. The current data is first saved as a separate file in {0}.</value></data>
   <data name="BackupRestored" xml:space="preserve"><value>Backup restored.</value></data>
+
+  <!-- Updates -->
+  <data name="Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="CheckOnStartup" xml:space="preserve"><value>Check on startup</value></data>
+  <data name="CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="VersionLabel" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="UpdateTo" xml:space="preserve"><value>Update to {0}</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>A new version is available. Start the update on the left.</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>You have the latest version.</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>GitHub cannot be reached. Check your internet connection.</value></data>
+  <data name="DownloadingUpdate" xml:space="preserve"><value>Downloading: {0}</value></data>
+  <data name="InstallUpdateHint" xml:space="preserve"><value>The app restarts. Drafts are saved, but finish other input first.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Install and restart</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>The update did not work. Try again later or download the new version from GitHub.</value></data>
 </root>

@@ -42,6 +42,13 @@ forward calls.
 
 `EditorView` is split by concern: the document itself, the steps of the simple mode, and the assistant.
 
+### Updates
+
+`Updater` compares the version with the latest GitHub release. The first click on the update button downloads the new EXE next to
+the current one and checks its SHA-256 hash, the second click swaps the files and restarts. Download addresses are built from
+the version number, so an answer cannot point to another server. The hash comes from the same release: it detects damaged
+downloads, but does not replace a code signature.
+
 ## Texts
 
 All texts live in `.resx` files, and MSBuild generates a class with one property per text (see `Directory.Build.targets`).

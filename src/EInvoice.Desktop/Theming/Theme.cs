@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
@@ -9,7 +10,7 @@ using Microsoft.Win32;
 namespace EInvoice.Desktop.Theming;
 
 /// <summary>Light and dark appearance in the accent color of the user's company.</summary>
-public static class Theme
+public static partial class Theme
 {
     private const string PersonalizeKey = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
 
@@ -109,20 +110,18 @@ public static class Theme
     }
 
     /// <exception cref="FormatException">The text is not a color.</exception>
-    public static Color ParseColor(string text) => (Color)ColorConverter.ConvertFromString(text);
+    public static Color ParseColor(string text) => IsColor(text)
+        ? (Color)ColorConverter.ConvertFromString(text)
+        : throw new FormatException($"Not a color: {text}");
 
-    public static bool IsColor(string text)
-    {
-        try
-        {
-            ParseColor(text);
-            return true;
-        }
-        catch (FormatException)
-        {
-            return false;
-        }
-    }
+    /// <summary>
+    /// Accepts #RRGGBB and #AARRGGBB only. The converter of WPF also understands "ContextColor" with an address
+    /// that it would load, and the text may come from a backup file.
+    /// </summary>
+    public static bool IsColor(string text) => HexColor().IsMatch(text);
+
+    [GeneratedRegex(@"\A#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\z")]
+    private static partial Regex HexColor();
 
     private static void FollowWindows()
     {

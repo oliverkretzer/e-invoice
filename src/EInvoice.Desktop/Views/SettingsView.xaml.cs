@@ -1,4 +1,5 @@
 using System.IO;
+using System.Net.Http;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -7,6 +8,7 @@ using System.Windows.Threading;
 using EInvoice.Core;
 using EInvoice.Desktop.Resources;
 using EInvoice.Desktop.Theming;
+using EInvoice.Desktop.Updates;
 using Microsoft.Win32;
 
 namespace EInvoice.Desktop.Views;
@@ -53,6 +55,9 @@ public partial class SettingsView : UserControl
         ThemeBox.SelectedIndex = (int)App.Settings.Theme;
         ModelBox.Text = App.Settings.AiModel;
         OutputFolder.Text = App.Settings.OutputFolder;
+        UpdateBox.IsChecked = App.Settings.CheckForUpdates;
+        VersionText.Text = Strings.VersionLabel.With(Updater.CurrentVersion.ToString(3));
+        UpdateRow.Show(!isFirstRun && Updater.IsSupported);
         NextNumberBox.Text = PeekNextNumber().ToString();
         NextNumberBox.TextChanged += (_, _) => Check();
         company.PropertyChanged += (_, _) => Check();
@@ -317,6 +322,25 @@ public partial class SettingsView : UserControl
     }
 
     private void OnShowArticles(object sender, RoutedEventArgs e) => App.Shell.ShowArticles();
+
+    private void OnUpdateBoxClick(object sender, RoutedEventArgs e)
+    {
+        App.Settings.CheckForUpdates = UpdateBox.IsChecked == true;
+        App.Settings.Save();
+    }
+
+    private async void OnCheckForUpdate(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            App.Shell.Toast(await App.Shell.CheckForUpdateAsync() ? Strings.UpdateAvailable : Strings.UpToDate);
+        }
+        catch (Exception exception) when (exception is HttpRequestException or TaskCanceledException)
+        {
+            App.Log(exception);
+            App.Shell.Toast(Strings.UpdateCheckFailed);
+        }
+    }
 
     private void OnBackup(object sender, RoutedEventArgs e)
     {

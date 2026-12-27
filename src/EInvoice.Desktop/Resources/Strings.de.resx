@@ -447,4 +447,18 @@ Hat der Kunde die alte Rechnung schon, schicke ihm auch das Storno.</value></dat
   <data name="RestoreQuestion" xml:space="preserve"><value>Sicherung wiederherstellen?</value></data>
   <data name="RestoreHint" xml:space="preserve"><value>Alle aktuellen Daten werden durch den Stand der Sicherung ersetzt. Der jetzige Stand wird vorher als eigene Datei in {0} abgelegt.</value></data>
   <data name="BackupRestored" xml:space="preserve"><value>Sicherung wiederhergestellt.</value></data>
+
+  <!-- Updates -->
+  <data name="Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="CheckOnStartup" xml:space="preserve"><value>Beim Start suchen</value></data>
+  <data name="CheckNow" xml:space="preserve"><value>Jetzt suchen</value></data>
+  <data name="VersionLabel" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="UpdateTo" xml:space="preserve"><value>Update auf {0}</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>Es gibt eine neue Version. Starte das Update links in der Leiste.</value></data>
+  <data name="UpToDate" xml:space="preserve"><value>Du hast die neueste Version.</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>GitHub ist nicht erreichbar. Prüfe deine Internetverbindung.</value></data>
+  <data name="DownloadingUpdate" xml:space="preserve"><value>Wird geladen: {0}</value></data>
+  <data name="InstallUpdateHint" xml:space="preserve"><value>Das Programm startet neu. Entwürfe werden gespeichert, andere Eingaben schließe vorher ab.</value></data>
+  <data name="InstallUpdate" xml:space="preserve"><value>Installieren und neu starten</value></data>
+  <data name="UpdateFailed" xml:space="preserve"><value>Das Update hat nicht geklappt. Versuche es später noch einmal oder lade die neue Version von GitHub.</value></data>
 </root>

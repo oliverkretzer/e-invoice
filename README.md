@@ -19,6 +19,7 @@ e-invoices (ZUGFeRD and XRechnung), and keeps all data on your own PC.
 - **Recurring invoices** that show up as drafts when they are due
 - **AI input (optional)**: describe an invoice in your own words, typed or dictated in German
 - **Excel export** of all invoices of a year, backup and restore
+- **Updates** from GitHub releases, installed when you say so
 - **English and German UI** that follows the Windows language, light and dark. The documents themselves are in German.
 
 | Overview | Time tracking |
@@ -31,6 +32,7 @@ e-invoices (ZUGFeRD and XRechnung), and keeps all data on your own PC.
 
 Download `EInvoice.exe` from the [latest release](https://github.com/oliverkretzer/e-invoice/releases/latest) and run it.
 It is a single file for 64-bit Windows; there is no installer and .NET is not required.
+The app looks for new versions on startup and offers to install them.
 The file is not code-signed, so Windows SmartScreen may show a warning on the first start.
 
 ## Data and privacy
@@ -42,6 +44,8 @@ The file is not code-signed, so Windows SmartScreen may show a warning on the fi
 
 Everything works offline, except for these optional features:
 
+- **Update check** asks GitHub for the latest version on startup. It sends no data about you or your invoices, and you can
+  turn it off in the settings. Downloads are checked against the published SHA-256 hash before they are installed.
 - **AI input** needs your own Google Gemini API key, which is stored encrypted with Windows DPAPI. Your text, the current
   draft, customer names with their city and your articles are sent to Google. The AI only fills in the draft; the app
   calculates all amounts and taxes itself, and you decide when to issue.
@@ -66,8 +70,8 @@ The code is split into a UI-independent core and the WPF app. See [docs/architec
 Pushing a version tag builds the EXE and attaches it to a new GitHub release:
 
 ```sh
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.2.3
+git push origin v1.2.3
 ```
 
 To build the same file locally:

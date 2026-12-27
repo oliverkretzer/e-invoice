@@ -25,6 +25,9 @@
                   Style="{StaticResource Primary}"
                   Content="{x:Static r:Strings.NewInvoice}"
                   Click="OnNewInvoice" HorizontalAlignment="Stretch" Height="40" Margin="0,0,0,14" />
+          <Button x:Name="UpdateButton" DockPanel.Dock="Bottom"
+                  Style="{StaticResource Quiet}"
+                  HorizontalAlignment="Stretch" Visibility="Collapsed" Click="OnUpdate" />
           <ListBox x:Name="Navigation"
                    Style="{StaticResource Rows}"
                    SelectionChanged="OnNavigate" PreviewMouseLeftButtonDown="OnNavigateAgain"

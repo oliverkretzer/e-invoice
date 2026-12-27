@@ -265,6 +265,16 @@
                 <TextBlock Text="{x:Static r:Strings.ArticlesShort}" Style="{StaticResource Body}" Width="120" />
                 <Button Style="{StaticResource Quiet}" Content="{x:Static r:Strings.SavedArticles}" Click="OnShowArticles" />
               </DockPanel>
+              <DockPanel x:Name="UpdateRow" Margin="0,0,10,14" LastChildFill="False">
+                <TextBlock Text="{x:Static r:Strings.Updates}" Style="{StaticResource Body}" Width="120" />
+                <CheckBox x:Name="UpdateBox"
+                          Content="{x:Static r:Strings.CheckOnStartup}"
+                          FontSize="14" Click="OnUpdateBoxClick" />
+                <Button Style="{StaticResource Quiet}"
+                        Content="{x:Static r:Strings.CheckNow}"
+                        Click="OnCheckForUpdate" Margin="12,0,0,0" />
+                <TextBlock x:Name="VersionText" Style="{StaticResource Soft}" Margin="14,0,0,0" />
+              </DockPanel>
               <DockPanel x:Name="BackupRow" Margin="0,0,10,20" LastChildFill="False">
                 <TextBlock Text="{x:Static r:Strings.Backup}" Style="{StaticResource Body}" Width="120" />
                 <Button Style="{StaticResource Quiet}" Content="{x:Static r:Strings.SaveBackup}" Click="OnBackup" />

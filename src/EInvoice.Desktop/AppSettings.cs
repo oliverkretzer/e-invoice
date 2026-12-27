@@ -20,6 +20,9 @@ public class AppSettings
     /// <summary>Write invoices step by step instead of on a single page.</summary>
     public bool SimpleEditor { get; set; } = true;
 
+    /// <summary>Ask GitHub for a new version on startup.</summary>
+    public bool CheckForUpdates { get; set; } = true;
+
     /// <summary>
     /// Deliberately not "Documents": there, the controlled folder access of Windows Defender blocks unknown apps.
     /// </summary>

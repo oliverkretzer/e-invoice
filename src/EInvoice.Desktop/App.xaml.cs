@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net.Http;
@@ -9,6 +10,7 @@ using EInvoice.Core;
 using EInvoice.Desktop.Resources;
 using EInvoice.Desktop.Speech;
 using EInvoice.Desktop.Theming;
+using EInvoice.Desktop.Updates;
 
 namespace EInvoice.Desktop;
 
@@ -21,6 +23,9 @@ public partial class App : Application
     public static HoursBilling Hours { get; private set; } = null!;
     public static AppSettings Settings { get; private set; } = null!;
     public static HttpClient Http { get; } = new() { Timeout = TimeSpan.FromSeconds(90) };
+    /// <summary>Set after an update so that the new version starts once this one has released its data.</summary>
+    public static bool RestartOnExit { get; set; }
+
     public static MainWindow Shell => (MainWindow)Current.MainWindow;
     public static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
 
@@ -78,12 +83,16 @@ public partial class App : Application
         Theme.Apply();
         MainWindow = new MainWindow();
         MainWindow.Show();
+        Updater.CleanUp();
     }
 
     protected override void OnExit(ExitEventArgs e)
     {
         Store?.Dispose();
+        singleInstance?.Dispose();
         base.OnExit(e);
+        if (RestartOnExit)
+            Process.Start(Environment.ProcessPath!);
     }
 
     /// <summary>Numbers and dates are always German like the invoices; the texts of the app follow the UI language.</summary>
