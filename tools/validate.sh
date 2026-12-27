@@ -15,7 +15,8 @@ check_xrechnung() {
   local failed=0 xml log
   for xml in "$samples"/*.xml; do
     log="$xml.log"
-    if java -jar "$validators"/validator-*-standalone.jar -s "$validators/conf/scenarios.xml" -r "$validators/conf" \
+    # KoSIT looks for input on stdin and fails on GitHub if that is not a pipe
+    if : | java -jar "$validators"/validator-*-standalone.jar -s "$validators/conf/scenarios.xml" -r "$validators/conf" \
       -o "$samples/reports" "$xml" >"$log" 2>&1; then
       echo "valid    $(basename "$xml")"
     else
