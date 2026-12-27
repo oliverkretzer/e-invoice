@@ -136,4 +136,5 @@ im Anhang finden Sie unser {1}.&#13;
 
   <!-- Speech recognition -->
   <data name="DictationPrompt" xml:space="preserve"><value>Rechnung an Kunde, 3 Stunden Montage zu je 65 Euro. {0}</value></data>
+  <data name="AttachmentDescription" xml:space="preserve"><value>E-Rechnung (ZUGFeRD / Factur-X)</value></data>
 </root>

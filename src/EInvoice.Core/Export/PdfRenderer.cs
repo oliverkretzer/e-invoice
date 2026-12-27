@@ -1,3 +1,4 @@
+using EInvoice.Core.Resources;
 using QuestPDF;
 using QuestPDF.Fluent;
 using QuestPDF.Infrastructure;
@@ -36,7 +37,7 @@ public static class PdfRenderer
                     AttachmentName = AttachmentName,
                     FilePath = attachment,
                     MimeType = "text/xml",
-                    Description = "E-Rechnung (ZUGFeRD / Factur-X)",
+                    Description = GermanTexts.AttachmentDescription,
                     CreationDate = DateTime.UtcNow,
                     ModificationDate = DateTime.UtcNow,
                     Relationship = DocumentOperation.DocumentAttachmentRelationship.Alternative,
