@@ -12,6 +12,7 @@ public record Release(Version Version)
     /// <summary>Built from the version instead of taken from the answer, so that only this repository can be the source.</summary>
     public Uri ExeUrl => new($"https://github.com/{Repository}/releases/download/v{Version}/EInvoice.exe");
     public Uri HashUrl => new($"{ExeUrl}.sha256");
+    public Uri SignatureUrl => new($"{ExeUrl}.sig");
 
     /// <summary>Reads GitHub's answer. Returns null if the version is not newer than the current one.</summary>
     /// <exception cref="JsonException">The answer is not valid JSON.</exception>

@@ -45,7 +45,7 @@ The file is not code-signed, so Windows SmartScreen may show a warning on the fi
 Everything works offline, except for these optional features:
 
 - **Update check** asks GitHub for the latest version on startup. It sends no data about you or your invoices, and you can
-  turn it off in the settings. Downloads are checked against the published SHA-256 hash before they are installed.
+  turn it off in the settings. Updates are only installed if they are signed with the key of the maintainer.
 - **AI input** needs your own Google Gemini API key, which is stored encrypted with Windows DPAPI. Your text, the current
   draft, customer names with their city and your articles are sent to Google. The AI only fills in the draft; the app
   calculates all amounts and taxes itself, and you decide when to issue.
@@ -67,11 +67,13 @@ The code is split into a UI-independent core and the WPF app. See [docs/architec
 
 ### Release
 
-Pushing a version tag builds the EXE and attaches it to a new GitHub release:
+Pushing a version tag builds the EXE and attaches it to a draft release. When the workflow has finished, the script checks
+that the file was built from this commit, signs it with the private update key and publishes the release:
 
 ```sh
 git tag v1.2.3
 git push origin v1.2.3
+tools/sign-release.sh v1.2.3
 ```
 
 To build the same file locally:

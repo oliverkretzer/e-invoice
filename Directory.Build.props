@@ -4,10 +4,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Report vulnerabilities in indirect dependencies as well -->
+    <NuGetAuditMode>all</NuGetAuditMode>
     <NeutralLanguage>en</NeutralLanguage>
     <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
     <!-- Some packages already warn about .NET 9, but work with it -->
     <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
   </PropertyGroup>
 </Project>

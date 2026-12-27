@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    # Finds packages with newly published vulnerabilities, which fail the build
+    - cron: '0 6 * * 1'
 
 permissions:
   contents: read

@@ -37,12 +37,16 @@ public static class Updater
     }
 
     /// <summary>Downloads the new version next to the current one, without changing the latter.</summary>
+    /// <exception cref="InvalidDataException">The files do not match or are not signed by the maintainer.</exception>
     public static async Task DownloadAsync(Release release, IProgress<double> progress)
     {
         var hashFile = await App.Http.GetStringAsync(release.HashUrl);
         if (hashFile.Length < HashLength)
             throw new InvalidDataException("The hash file is incomplete");
-        await VerifiedDownload.ToFileAsync(release.ExeUrl, NewPath, hashFile[..HashLength], progress, CancellationToken.None);
+        var hash = hashFile[..HashLength];
+        if (!ReleaseSignature.IsValid(release.Version, hash, await App.Http.GetStringAsync(release.SignatureUrl)))
+            throw new InvalidDataException($"The signature of version {release.Version} is invalid");
+        await VerifiedDownload.ToFileAsync(release.ExeUrl, NewPath, hash, progress, CancellationToken.None);
     }
 
     /// <summary>Swaps the files. Windows allows a running EXE to be renamed, but not to be overwritten.</summary>

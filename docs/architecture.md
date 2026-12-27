@@ -45,9 +45,10 @@ forward calls.
 ### Updates
 
 `Updater` compares the version with the latest GitHub release. The first click on the update button downloads the new EXE next to
-the current one and checks its SHA-256 hash, the second click swaps the files and restarts. Download addresses are built from
-the version number, so an answer cannot point to another server. The hash comes from the same release: it detects damaged
-downloads, but does not replace a code signature.
+the current one and verifies it, the second click swaps the files and restarts. Download addresses are built from
+the version number, so an answer cannot point to another server. The version and the hash of the EXE are
+signed with a key that is not stored on GitHub (`ReleaseSignature`), so access to the repository is not enough to publish an
+update that the app accepts.
 
 ## Texts
 
