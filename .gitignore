@@ -22,3 +22,7 @@ CLAUDE.local.md
 *.db-wal
 *.einvoice-backup
 .env
+
+# E-invoice validation
+/samples/
+/validators/

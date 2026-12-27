@@ -12,7 +12,7 @@ e-invoices (ZUGFeRD and XRechnung), and keeps all data on your own PC.
 - **Invoices and quotes** with a live preview, either step by step or on a single page
 - **E-invoices**: ZUGFeRD (PDF/A-3 with embedded XML) and XRechnung (XML), plus plain PDF and Word
 - **German tax cases**: 19 / 7 / 0 % VAT, small business (§ 19 UStG), reverse charge (§ 13b UStG),
-  intra-community supply and tax-exempt teaching (§ 4 No. 21 UStG)
+  intra-community supply, services to businesses outside the EU and tax-exempt teaching (§ 4 No. 21 UStG)
 - **Issued means locked**: invoices are numbered when they are issued and can only be corrected by a cancellation
 - **Payments**: QR code for banking apps, overdue list, payment reminders with fees
 - **Time tracking** per job, billed per customer with one click
@@ -53,7 +53,7 @@ Everything works offline, except for these optional features:
 
 ## Development
 
-Requires Windows and the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
+Requires Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```sh
 dotnet build
@@ -84,12 +84,14 @@ dotnet publish src/EInvoice.Desktop -c Release -p:PublishSingleFile=true -o dist
 
 ### Validating e-invoices
 
-After changes to the e-invoice export, write sample files and check them with the official
-[KoSIT validator](https://github.com/itplr-kosit/validator) and [Mustang](https://www.mustangproject.org/):
+Every push and every release is checked with the official [KoSIT validator](https://github.com/itplr-kosit/validator) and
+[Mustang](https://www.mustangproject.org/). To do the same locally, with Java installed and in Git Bash:
 
 ```sh
-EINVOICE_SAMPLES=samples dotnet test
-tools/validate.sh samples <KoSIT folder> <Mustang-CLI.jar>
+mkdir samples
+EINVOICE_SAMPLES="$PWD/samples" dotnet test
+tools/get-validators.sh validators
+tools/validate.sh samples validators
 ```
 
 ## Disclaimer
