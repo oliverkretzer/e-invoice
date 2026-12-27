@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Validation -->
+  <data name="CompanyNameMissing" xml:space="preserve"><value>Firmenname fehlt</value></data>
+  <data name="CompanyStreetMissing" xml:space="preserve"><value>Straße der Firma fehlt</value></data>
+  <data name="CompanyZipMissing" xml:space="preserve"><value>PLZ der Firma fehlt</value></data>
+  <data name="CompanyCityMissing" xml:space="preserve"><value>Ort der Firma fehlt</value></data>
+  <data name="CompanyTaxNumberMissing" xml:space="preserve"><value>Steuernummer oder USt-IdNr. fehlt</value></data>
+  <data name="CompanyVatIdInvalid" xml:space="preserve"><value>USt-IdNr. ist ungültig (z. B. DE123456789)</value></data>
+  <data name="IbanInvalid" xml:space="preserve"><value>IBAN ist ungültig</value></data>
+  <data name="InvoicePatternInvalid" xml:space="preserve"><value>Rechnungsnummer braucht genau einen Zähler wie {NNNN}</value></data>
+  <data name="QuotePatternInvalid" xml:space="preserve"><value>Angebotsnummer braucht genau einen Zähler wie {NNNN}</value></data>
+  <data name="BuyerNameMissing" xml:space="preserve"><value>Name des Kunden fehlt</value></data>
+  <data name="BuyerStreetMissing" xml:space="preserve"><value>Straße des Kunden fehlt</value></data>
+  <data name="BuyerZipMissing" xml:space="preserve"><value>PLZ des Kunden fehlt</value></data>
+  <data name="BuyerCityMissing" xml:space="preserve"><value>Ort des Kunden fehlt</value></data>
+  <data name="BuyerVatIdInvalid" xml:space="preserve"><value>USt-IdNr. des Kunden ist ungültig</value></data>
+  <data name="LinesMissing" xml:space="preserve"><value>Mindestens eine Position fehlt</value></data>
+  <data name="LineIssue" xml:space="preserve"><value>Position {0}: {1}</value></data>
+  <data name="LineNameMissing" xml:space="preserve"><value>Bezeichnung fehlt</value></data>
+  <data name="LineQuantityZero" xml:space="preserve"><value>Menge ist 0</value></data>
+  <data name="LinePriceNegative" xml:space="preserve"><value>Preis darf nicht negativ sein. Nutze eine negative Menge</value></data>
+  <data name="LineDiscountInvalid" xml:space="preserve"><value>Rabatt muss zwischen 0 und 100 % liegen</value></data>
+  <data name="LinePriceZero" xml:space="preserve"><value>Preis ist 0 €</value></data>
+  <data name="ServicePeriodInvalid" xml:space="preserve"><value>Ende der Leistung liegt vor dem Beginn</value></data>
+  <data name="PaymentTermNegative" xml:space="preserve"><value>Zahlungsziel darf nicht negativ sein</value></data>
+  <data name="IssueDateInFuture" xml:space="preserve"><value>Rechnungsdatum liegt in der Zukunft</value></data>
+  <data name="TaxCaseSmallBusiness" xml:space="preserve"><value>Als Kleinunternehmer ist nur der Steuerfall „Normal“ möglich</value></data>
+  <data name="TaxCaseNeedsOwnVatId" xml:space="preserve"><value>Für diesen Steuerfall brauchst du eine eigene USt-IdNr.</value></data>
+  <data name="TaxCaseNeedsBuyerVatId" xml:space="preserve"><value>Für diesen Steuerfall fehlt die USt-IdNr. des Kunden</value></data>
+  <data name="IntraCommunityNeedsForeignBuyer" xml:space="preserve"><value>Eine innergemeinschaftliche Lieferung braucht einen Kunden im EU-Ausland</value></data>
+  <data name="EInvoiceNeedsIban" xml:space="preserve"><value>Für die E-Rechnung fehlt deine IBAN</value></data>
+  <data name="IbanRecommended" xml:space="preserve"><value>Ohne IBAN weiß der Kunde nicht, wohin er zahlen soll</value></data>
+  <data name="XRechnungNeedsPhone" xml:space="preserve"><value>Für die XRechnung fehlt deine Telefonnummer</value></data>
+  <data name="XRechnungNeedsEmail" xml:space="preserve"><value>Für die XRechnung fehlt deine E-Mail-Adresse</value></data>
+  <data name="XRechnungNeedsBuyerAddress" xml:space="preserve"><value>Für die XRechnung fehlt die E-Mail oder Leitweg-ID des Kunden</value></data>
+
+  <!-- Billing -->
+  <data name="AlreadyIssued" xml:space="preserve"><value>Dieser Beleg ist bereits ausgestellt.</value></data>
+  <data name="IssuedCannotBeChanged" xml:space="preserve"><value>{0} ist ausgestellt und kann nicht mehr geändert werden.</value></data>
+  <data name="IssuedCannotBeDeleted" xml:space="preserve"><value>Ausgestellte Rechnungen können nicht gelöscht, nur storniert werden.</value></data>
+  <data name="InvoiceNotFound" xml:space="preserve"><value>Rechnung nicht gefunden.</value></data>
+  <data name="OnlyIssuedCanBeCancelled" xml:space="preserve"><value>Nur ausgestellte Rechnungen können storniert werden.</value></data>
+  <data name="OnlyOpenCanBeEdited" xml:space="preserve"><value>Nur offene Rechnungen können bearbeitet werden.</value></data>
+  <data name="OnlyOpenCanBePaid" xml:space="preserve"><value>Nur offene Rechnungen können bezahlt werden.</value></data>
+  <data name="OnlyOpenCanBeReminded" xml:space="preserve"><value>Nur offene Rechnungen können gemahnt werden.</value></data>
+  <data name="QuoteFormatUnsupported" xml:space="preserve"><value>Angebote gibt es nur als PDF oder Word.</value></data>
+
+  <!-- Hours -->
+  <data name="NoHoursSelected" xml:space="preserve"><value>Es sind keine Stunden ausgewählt.</value></data>
+  <data name="HoursAlreadyBilled" xml:space="preserve"><value>Ein Teil der Stunden ist schon abgerechnet.</value></data>
+  <data name="HoursNeedOneCustomer" xml:space="preserve"><value>Eine Rechnung geht immer an einen Kunden.</value></data>
+  <data name="HoursMixTaxCases" xml:space="preserve"><value>Steuerfreie und steuerpflichtige Aufträge brauchen getrennte Rechnungen.</value></data>
+  <data name="JobCustomerDeleted" xml:space="preserve"><value>Der Kunde dieses Auftrags ist gelöscht. Wähle beim Auftrag einen anderen.</value></data>
+
+  <!-- AI assistant -->
+  <data name="AssistantCannotChangeIssued" xml:space="preserve"><value>Ausgestellte Belege kann die KI nicht ändern.</value></data>
+  <data name="AssistantOffline" xml:space="preserve"><value>Keine Verbindung zur KI. Prüfe deine Internetverbindung.</value></data>
+  <data name="AssistantTimeout" xml:space="preserve"><value>Die KI hat nicht rechtzeitig geantwortet. Versuche es noch einmal.</value></data>
+  <data name="AssistantKeyInvalid" xml:space="preserve"><value>Der KI-Schlüssel ist ungültig. Prüfe ihn in den Einstellungen.</value></data>
+  <data name="AssistantKeyRejected" xml:space="preserve"><value>Der KI-Schlüssel wurde abgelehnt. Prüfe ihn in den Einstellungen.</value></data>
+  <data name="AssistantQuotaExceeded" xml:space="preserve"><value>Das kostenlose Kontingent ist gerade aufgebraucht. Warte kurz und versuche es noch einmal.</value></data>
+  <data name="AssistantModelNotFound" xml:space="preserve"><value>Das KI-Modell „{0}“ gibt es nicht mehr. Trage in den Einstellungen ein anderes ein.</value></data>
+  <data name="AssistantOverloaded" xml:space="preserve"><value>Der KI-Dienst ist gerade überlastet. Versuche es in einer Minute noch einmal.</value></data>
+  <data name="AssistantRequestRejected" xml:space="preserve"><value>Die KI hat die Anfrage abgelehnt (Fehler {0}).</value></data>
+  <data name="AssistantIncomplete" xml:space="preserve"><value>Die Antwort der KI war unvollständig. Versuche es noch einmal oder formuliere es anders.</value></data>
+
+  <!-- Countries -->
+  <data name="CountryDE" xml:space="preserve"><value>Deutschland</value></data>
+  <data name="CountryAT" xml:space="preserve"><value>Österreich</value></data>
+  <data name="CountryCH" xml:space="preserve"><value>Schweiz</value></data>
+  <data name="CountryBE" xml:space="preserve"><value>Belgien</value></data>
+  <data name="CountryBG" xml:space="preserve"><value>Bulgarien</value></data>
+  <data name="CountryCY" xml:space="preserve"><value>Zypern</value></data>
+  <data name="CountryCZ" xml:space="preserve"><value>Tschechien</value></data>
+  <data name="CountryDK" xml:space="preserve"><value>Dänemark</value></data>
+  <data name="CountryEE" xml:space="preserve"><value>Estland</value></data>
+  <data name="CountryES" xml:space="preserve"><value>Spanien</value></data>
+  <data name="CountryFI" xml:space="preserve"><value>Finnland</value></data>
+  <data name="CountryFR" xml:space="preserve"><value>Frankreich</value></data>
+  <data name="CountryGB" xml:space="preserve"><value>Großbritannien</value></data>
+  <data name="CountryGR" xml:space="preserve"><value>Griechenland</value></data>
+  <data name="CountryHR" xml:space="preserve"><value>Kroatien</value></data>
+  <data name="CountryHU" xml:space="preserve"><value>Ungarn</value></data>
+  <data name="CountryIE" xml:space="preserve"><value>Irland</value></data>
+  <data name="CountryIT" xml:space="preserve"><value>Italien</value></data>
+  <data name="CountryLI" xml:space="preserve"><value>Liechtenstein</value></data>
+  <data name="CountryLT" xml:space="preserve"><value>Litauen</value></data>
+  <data name="CountryLU" xml:space="preserve"><value>Luxemburg</value></data>
+  <data name="CountryLV" xml:space="preserve"><value>Lettland</value></data>
+  <data name="CountryMT" xml:space="preserve"><value>Malta</value></data>
+  <data name="CountryNL" xml:space="preserve"><value>Niederlande</value></data>
+  <data name="CountryPL" xml:space="preserve"><value>Polen</value></data>
+  <data name="CountryPT" xml:space="preserve"><value>Portugal</value></data>
+  <data name="CountryRO" xml:space="preserve"><value>Rumänien</value></data>
+  <data name="CountrySE" xml:space="preserve"><value>Schweden</value></data>
+  <data name="CountrySI" xml:space="preserve"><value>Slowenien</value></data>
+  <data name="CountrySK" xml:space="preserve"><value>Slowakei</value></data>
+  <data name="CountryUS" xml:space="preserve"><value>USA</value></data>
+</root>

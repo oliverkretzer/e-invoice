@@ -1,0 +1,27 @@
+<Project>
+  <!--
+    Generates a strongly typed class for every neutral .resx file listed as LocalizedText,
+    so that missing or misspelled resource keys are compile errors.
+  -->
+  <ItemGroup>
+    <EmbeddedResource Update="@(LocalizedText->'Resources\%(Identity).resx')">
+      <Generator>MSBuild:Compile</Generator>
+      <LogicalName>$(RootNamespace).Resources.%(Filename).resources</LogicalName>
+      <StronglyTypedLanguage>C#</StronglyTypedLanguage>
+      <StronglyTypedNamespace>$(RootNamespace).Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>%(Filename)</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)%(Filename).Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!--
+    XAML files refer to these classes. WPF projects therefore need them before the XAML is compiled,
+    and also in the temporary project that WPF builds to resolve local types.
+  -->
+  <Target Name="GenerateLocalizedText" BeforeTargets="MarkupCompilePass1" DependsOnTargets="PrepareResourceNames;CoreResGen">
+    <ItemGroup>
+      <_GeneratedCodeFiles Include="@(LocalizedText->'$(IntermediateOutputPath)%(Identity).Designer.cs')" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,94 @@
+﻿<UserControl x:Class="EInvoice.Desktop.Views.OverviewView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:r="clr-namespace:EInvoice.Desktop.Resources">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top"
+               Text="{x:Static r:Strings.Overview}"
+               Style="{StaticResource H1}"
+               Margin="0,0,0,14" HorizontalAlignment="Left" />
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="330" />
+      </Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Glass}" Padding="12,18,12,12">
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top"
+                     Text="{x:Static r:Strings.Todo}"
+                     Style="{StaticResource H2}"
+                     Margin="12,0,0,8" />
+          <Grid>
+            <ListBox x:Name="List"
+                     Style="{StaticResource Rows}"
+                     MouseLeftButtonUp="OnClick" KeyDown="OnKeyDown">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Grid Margin="0,8">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                      <TextBlock Text="{Binding Title}" Style="{StaticResource Body}" FontWeight="SemiBold" />
+                      <TextBlock Text="{Binding Text}" Style="{StaticResource Soft}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding Amount}" Style="{StaticResource Body}" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="Empty"
+                       Style="{StaticResource Soft}"
+                       FontSize="14" HorizontalAlignment="Center"
+                       Text="{x:Static r:Strings.NothingToDo}" />
+          </Grid>
+        </DockPanel>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource Glass}" Padding="22,20">
+        <StackPanel>
+          <TextBlock x:Name="YearHeading" Style="{StaticResource H2}" />
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <TextBlock Text="{x:Static r:Strings.NetRevenue}" Style="{StaticResource Soft}" FontSize="14" />
+            <TextBlock x:Name="RevenueAmount" Grid.Column="1" HorizontalAlignment="Right"
+                       Style="{StaticResource Body}"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="{x:Static r:Strings.Outstanding}"
+                       Style="{StaticResource Soft}"
+                       FontSize="14" Grid.Row="1" />
+            <TextBlock x:Name="OpenAmount" Grid.Row="1" Grid.Column="1"
+                       Style="{StaticResource Body}"
+                       FontWeight="SemiBold" HorizontalAlignment="Right" />
+            <TextBlock Text="{x:Static r:Strings.ThereofOverdue}"
+                       Style="{StaticResource Soft}"
+                       FontSize="14" Grid.Row="2" />
+            <TextBlock x:Name="OverdueAmount" Grid.Row="2" Grid.Column="1"
+                       Style="{StaticResource Body}"
+                       FontWeight="SemiBold" HorizontalAlignment="Right" />
+            <TextBlock x:Name="HoursLabel"
+                       Text="{x:Static r:Strings.UnbilledHours}"
+                       Style="{StaticResource Soft}"
+                       FontSize="14" Grid.Row="3" Margin="0,6" />
+            <TextBlock x:Name="HoursAmount" Grid.Row="3" Grid.Column="1"
+                       Style="{StaticResource Body}"
+                       FontWeight="SemiBold" HorizontalAlignment="Right" />
+          </Grid>
+          <StackPanel x:Name="SmallBusinessPanel" Margin="0,18,0,0">
+            <TextBlock Text="{x:Static r:Strings.SmallBusinessLimit}" Style="{StaticResource H2}" Margin="0,0,0,8" />
+            <ProgressBar x:Name="RevenueLimit" Height="6" Foreground="{DynamicResource Accent}" />
+            <TextBlock x:Name="RevenueLimitText" Style="{StaticResource Soft}" Margin="0,8,0,0" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

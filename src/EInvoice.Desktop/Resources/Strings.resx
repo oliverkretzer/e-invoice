@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- General -->
+  <data name="AppName" xml:space="preserve"><value>My Invoices</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>My Invoices is already running.</value></data>
+  <data name="DatabaseError" xml:space="preserve"><value>The database cannot be opened:&#13;
+{0}&#13;
+&#13;
+{1}</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>That did not work: {0}&#13;
+&#13;
+Details are in {1}</value></data>
+  <data name="FileInUse" xml:space="preserve"><value>“{0}” is still open in another app. Close the file there first.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>Windows does not allow saving to “{0}”. Choose another folder in the settings.</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Change" xml:space="preserve"><value>Change</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Previous" xml:space="preserve"><value>Back</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Understood" xml:space="preserve"><value>OK</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Steps" xml:space="preserve"><value>Steps</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Open file</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="ShowInFolder" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="DeleteNamed" xml:space="preserve"><value>Delete {0}?</value></data>
+  <data name="EditNamed" xml:space="preserve"><value>Edit {0}</value></data>
+  <data name="ChangeNamed" xml:space="preserve"><value>Change {0}</value></data>
+  <data name="AndMore" xml:space="preserve"><value>{0} and {1} more</value></data>
+  <data name="OpenCalendar" xml:space="preserve"><value>Open calendar</value></data>
+  <data name="Date" xml:space="preserve"><value>Date</value></data>
+  <data name="Year" xml:space="preserve"><value>Year</value></data>
+
+  <!-- Navigation -->
+  <data name="Sections" xml:space="preserve"><value>Sections</value></data>
+  <data name="Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Hours" xml:space="preserve"><value>Hours</value></data>
+  <data name="Invoices" xml:space="preserve"><value>Invoices</value></data>
+  <data name="Quotes" xml:space="preserve"><value>Quotes</value></data>
+  <data name="Series" xml:space="preserve"><value>Recurring</value></data>
+  <data name="Customers" xml:space="preserve"><value>Customers</value></data>
+  <data name="Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="NewInvoice" xml:space="preserve"><value>New invoice</value></data>
+
+  <!-- Status, tax cases, formats, intervals -->
+  <data name="StatusDraft" xml:space="preserve"><value>Draft</value></data>
+  <data name="StatusOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="StatusOverdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="StatusPaid" xml:space="preserve"><value>Paid</value></data>
+  <data name="StatusExpired" xml:space="preserve"><value>Expired</value></data>
+  <data name="StatusAccepted" xml:space="preserve"><value>Accepted</value></data>
+  <data name="StatusRejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="StatusCancellation" xml:space="preserve"><value>Cancellation</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>All</value></data>
+  <data name="FilterBilled" xml:space="preserve"><value>Billed</value></data>
+  <data name="TaxCaseNormal" xml:space="preserve"><value>Standard</value></data>
+  <data name="TaxCaseReverseCharge" xml:space="preserve"><value>Reverse charge (§ 13b)</value></data>
+  <data name="TaxCaseIntraCommunity" xml:space="preserve"><value>Goods to a business in another EU country</value></data>
+  <data name="TaxCaseEducation" xml:space="preserve"><value>Tax-exempt teaching (§ 4 No. 21)</value></data>
+  <data name="FormatZugferd" xml:space="preserve"><value>E-invoice as PDF (ZUGFeRD)</value></data>
+  <data name="FormatXRechnung" xml:space="preserve"><value>E-invoice as XML (XRechnung)</value></data>
+  <data name="IntervalMonthly" xml:space="preserve"><value>monthly</value></data>
+  <data name="IntervalQuarterly" xml:space="preserve"><value>quarterly</value></data>
+  <data name="IntervalHalfYearly" xml:space="preserve"><value>every six months</value></data>
+  <data name="IntervalYearly" xml:space="preserve"><value>yearly</value></data>
+
+  <!-- Overview -->
+  <data name="Todo" xml:space="preserve"><value>To do</value></data>
+  <data name="NothingToDo" xml:space="preserve"><value>All done. No invoice is overdue and there are no drafts left.</value></data>
+  <data name="TodoOverdueOneDay" xml:space="preserve"><value>Overdue for one day</value></data>
+  <data name="TodoOverdueDays" xml:space="preserve"><value>Overdue for {0} days</value></data>
+  <data name="TodoLastReminder" xml:space="preserve"><value>last reminder on {0}</value></data>
+  <data name="TodoQuoteDraft" xml:space="preserve"><value>This quote is still a draft</value></data>
+  <data name="TodoInvoiceDraft" xml:space="preserve"><value>This invoice is still a draft</value></data>
+  <data name="TodoQuoteExpired" xml:space="preserve"><value>This quote has expired</value></data>
+  <data name="TodoQuoteExpires" xml:space="preserve"><value>This quote is only valid until {0}</value></data>
+  <data name="NetRevenue" xml:space="preserve"><value>Net revenue</value></data>
+  <data name="Outstanding" xml:space="preserve"><value>Outstanding</value></data>
+  <data name="ThereofOverdue" xml:space="preserve"><value>Of which overdue</value></data>
+  <data name="UnbilledHours" xml:space="preserve"><value>Unbilled hours</value></data>
+  <data name="SmallBusinessLimit" xml:space="preserve"><value>Small business limit</value></data>
+  <data name="LimitCurrentYearExceeded" xml:space="preserve"><value>You are above €100,000. The small business scheme ends immediately at this revenue. Talk to your tax adviser and change the settings.</value></data>
+  <data name="LimitPreviousYearExceeded" xml:space="preserve"><value>You are above €25,000. From {0} on you have to charge VAT. At €100,000 the scheme ends immediately.</value></data>
+  <data name="LimitRemaining" xml:space="preserve"><value>{0} left until the limit of €25,000. If you stay below it, the scheme also applies in {1}. Only invoices from this app are counted.</value></data>
+
+  <!-- Lists of invoices and quotes -->
+  <data name="NewQuote" xml:space="preserve"><value>New quote</value></data>
+  <data name="SaveAsExcel" xml:space="preserve"><value>Save as Excel</value></data>
+  <data name="SearchDocumentsHint" xml:space="preserve"><value>Number, customer or subject</value></data>
+  <data name="DueUntil" xml:space="preserve"><value>due {0}</value></data>
+  <data name="NothingMatches" xml:space="preserve"><value>Nothing matches your selection.</value></data>
+  <data name="NoQuotesYet" xml:space="preserve"><value>No quotes yet. An accepted quote becomes an invoice with one click.</value></data>
+  <data name="NoInvoicesYet" xml:space="preserve"><value>No invoices yet. Click “New invoice” on the left.</value></data>
+  <data name="ExportExcelTitle" xml:space="preserve"><value>Invoice list as Excel</value></data>
+  <data name="InvoiceListSaved" xml:space="preserve"><value>Invoice list saved.</value></data>
+
+  <!-- Issued document -->
+  <data name="InvoiceTitle" xml:space="preserve"><value>Invoice {0}</value></data>
+  <data name="QuoteTitle" xml:space="preserve"><value>Quote {0}</value></data>
+  <data name="CancellationTitle" xml:space="preserve"><value>Cancellation {0}</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Back to the list</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Save as</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>Issued on {0}</value></data>
+  <data name="QuotedOn" xml:space="preserve"><value>Quoted on {0}</value></data>
+  <data name="ValidUntil" xml:space="preserve"><value>Valid until {0}</value></data>
+  <data name="DueOn" xml:space="preserve"><value>Due on {0}</value></data>
+  <data name="PaidOn" xml:space="preserve"><value>Paid on {0}</value></data>
+  <data name="Cancels" xml:space="preserve"><value>Cancels {0}</value></data>
+  <data name="CancelledBy" xml:space="preserve"><value>Cancelled by {0}</value></data>
+  <data name="ReminderSent" xml:space="preserve"><value>Reminder on {0}, due {1}</value></data>
+  <data name="FirstReminderSent" xml:space="preserve"><value>Payment reminder on {0}, due {1}</value></data>
+  <data name="ReminderFee" xml:space="preserve"><value>fee {0}</value></data>
+  <data name="MarkAsPaid" xml:space="preserve"><value>Mark as paid</value></data>
+  <data name="PaymentReceived" xml:space="preserve"><value>Payment received</value></data>
+  <data name="PaidOnLabel" xml:space="preserve"><value>Paid on</value></data>
+  <data name="UndoPayment" xml:space="preserve"><value>Undo payment</value></data>
+  <data name="SendByMail" xml:space="preserve"><value>Send by e-mail</value></data>
+  <data name="DragFileIntoMail" xml:space="preserve"><value>Drag the selected file from the folder into the e-mail.</value></data>
+  <data name="WriteFirstReminder" xml:space="preserve"><value>Write payment reminder</value></data>
+  <data name="WriteReminder" xml:space="preserve"><value>Write another reminder</value></data>
+  <data name="NewDueDate" xml:space="preserve"><value>New due date</value></data>
+  <data name="ReminderFeeLabel" xml:space="preserve"><value>Reminder fee (€)</value></data>
+  <data name="ReminderFeeInvalid" xml:space="preserve"><value>The reminder fee is not a valid number.</value></data>
+  <data name="CreatePdf" xml:space="preserve"><value>Create PDF</value></data>
+  <data name="LetterSaved" xml:space="preserve"><value>Letter saved.</value></data>
+  <data name="ConvertToInvoice" xml:space="preserve"><value>Convert to invoice</value></data>
+  <data name="QuoteWasRejected" xml:space="preserve"><value>Quote was rejected</value></data>
+  <data name="CopyAsDraft" xml:space="preserve"><value>Copy as new draft</value></data>
+  <data name="CancelInvoice" xml:space="preserve"><value>Cancel invoice</value></data>
+  <data name="KeepInvoice" xml:space="preserve"><value>Keep invoice</value></data>
+  <data name="CancelInvoiceQuestion" xml:space="preserve"><value>Cancel {0}?</value></data>
+  <data name="CancelInvoiceHint" xml:space="preserve"><value>This creates a cancellation invoice with its own number. Send it to the customer as well. Afterwards you can copy the invoice and issue it correctly.</value></data>
+  <data name="EditIssuedQuestion" xml:space="preserve"><value>Edit {0}?</value></data>
+  <data name="EditIssuedHint" xml:space="preserve"><value>An issued invoice must not simply be overwritten. It is therefore cancelled, and you edit a new version with the same content, which gets a new number when you issue it.&#13;
+&#13;
+If the customer already has the old invoice, send them the cancellation as well.</value></data>
+  <data name="CancelAndEdit" xml:space="preserve"><value>Cancel and edit</value></data>
+  <data name="CancelledNewVersion" xml:space="preserve"><value>{0} has been cancelled. This is the new version.</value></data>
+  <data name="OpenCancellation" xml:space="preserve"><value>Open cancellation</value></data>
+  <data name="DocumentSaved" xml:space="preserve"><value>{0} has been saved.</value></data>
+  <data name="DocumentIssued" xml:space="preserve"><value>{0} has been issued.</value></data>
+  <data name="FormatNotPossible" xml:space="preserve"><value>This format is not possible here</value></data>
+  <data name="FormatNotPossibleHint" xml:space="preserve"><value>The invoice has already been issued. To add the missing information, cancel it and issue it again.</value></data>
+
+  <!-- Editor -->
+  <data name="WriteInvoice" xml:space="preserve"><value>Write invoice</value></data>
+  <data name="WriteQuote" xml:space="preserve"><value>Write quote</value></data>
+  <data name="TemplateHeading" xml:space="preserve"><value>Template “{0}”</value></data>
+  <data name="SaveTemplate" xml:space="preserve"><value>Save template</value></data>
+  <data name="TemplateSaved" xml:space="preserve"><value>Template saved.</value></data>
+  <data name="CreateQuote" xml:space="preserve"><value>Create quote</value></data>
+  <data name="IssueInvoice" xml:space="preserve"><value>Issue invoice</value></data>
+  <data name="Issue" xml:space="preserve"><value>Issue</value></data>
+  <data name="Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="ModeSimple" xml:space="preserve"><value>Simple</value></data>
+  <data name="ModeExpert" xml:space="preserve"><value>Expert</value></data>
+  <data name="Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="StepCustomer" xml:space="preserve"><value>1  Customer</value></data>
+  <data name="StepLines" xml:space="preserve"><value>2  Items</value></data>
+  <data name="StepDates" xml:space="preserve"><value>3  Dates and texts</value></data>
+  <data name="StepCheck" xml:space="preserve"><value>4  Check</value></data>
+  <data name="InvoiceForWhom" xml:space="preserve"><value>Who is the invoice for?</value></data>
+  <data name="QuoteForWhom" xml:space="preserve"><value>Who is the quote for?</value></data>
+  <data name="WhatDoYouBill" xml:space="preserve"><value>What are you billing?</value></data>
+  <data name="WhatDoYouOffer" xml:space="preserve"><value>What are you offering?</value></data>
+  <data name="IsEverythingCorrect" xml:space="preserve"><value>Is everything correct?</value></data>
+  <data name="Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="YourCompany" xml:space="preserve"><value>Your company</value></data>
+  <data name="ChooseCustomer" xml:space="preserve"><value>Choose a customer</value></data>
+  <data name="CustomerFieldName" xml:space="preserve"><value>Customer: {0}</value></data>
+  <data name="NoCustomerYet" xml:space="preserve"><value>No customer yet</value></data>
+  <data name="CustomerMissing" xml:space="preserve"><value>Customer is missing</value></data>
+  <data name="ChooseOrCreateCustomer" xml:space="preserve"><value>Choose a customer or add a new one</value></data>
+  <data name="VatIdAndBuyerReference" xml:space="preserve"><value>VAT ID and buyer reference</value></data>
+  <data name="CustomerVatId" xml:space="preserve"><value>Customer's VAT ID</value></data>
+  <data name="Lines" xml:space="preserve"><value>Items</value></data>
+  <data name="NoLineYet" xml:space="preserve"><value>No item yet</value></data>
+  <data name="AddLine" xml:space="preserve"><value>Add item</value></data>
+  <data name="RemoveLine" xml:space="preserve"><value>Remove item</value></data>
+  <data name="Quantity" xml:space="preserve"><value>Qty</value></data>
+  <data name="NetPrice" xml:space="preserve"><value>Net price</value></data>
+  <data name="DiscountPercent" xml:space="preserve"><value>Disc. %</value></data>
+  <data name="Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="IncludingVat" xml:space="preserve"><value>incl. {0} VAT</value></data>
+  <data name="WithoutVat" xml:space="preserve"><value>without VAT</value></data>
+  <data name="DateAndPayment" xml:space="preserve"><value>Date and payment</value></data>
+  <data name="DateAndValidity" xml:space="preserve"><value>Date and validity</value></data>
+  <data name="DatesAndTexts" xml:space="preserve"><value>Dates and texts</value></data>
+  <data name="InvoiceDate" xml:space="preserve"><value>Invoice date</value></data>
+  <data name="QuoteDate" xml:space="preserve"><value>Quote date</value></data>
+  <data name="ServiceFrom" xml:space="preserve"><value>Service date / from</value></data>
+  <data name="ServiceTo" xml:space="preserve"><value>Service to (optional)</value></data>
+  <data name="PayableInDays" xml:space="preserve"><value>Payable in days</value></data>
+  <data name="ValidForDays" xml:space="preserve"><value>Valid for days</value></data>
+  <data name="TaxCase" xml:space="preserve"><value>Tax case</value></data>
+  <data name="SmallBusinessNote" xml:space="preserve"><value>Small business under § 19 UStG: no VAT is shown, and the mandatory note is added to the invoice automatically.</value></data>
+  <data name="Texts" xml:space="preserve"><value>Texts</value></data>
+  <data name="Subject" xml:space="preserve"><value>Subject (optional)</value></data>
+  <data name="Introduction" xml:space="preserve"><value>Introduction</value></data>
+  <data name="ClosingText" xml:space="preserve"><value>Closing text (optional)</value></data>
+  <data name="Output" xml:space="preserve"><value>Output</value></data>
+  <data name="OutputFormat" xml:space="preserve"><value>Output format</value></data>
+  <data name="InformationMissing" xml:space="preserve"><value>Some information is missing</value></data>
+  <data name="Complete" xml:space="preserve"><value>Complete</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>Open settings</value></data>
+  <data name="IssueInvoiceQuestion" xml:space="preserve"><value>Issue invoice?</value></data>
+  <data name="IssueInvoiceHint" xml:space="preserve"><value>{0} receives an invoice for {1}. After that it is locked and can only be cancelled.</value></data>
+  <data name="CreateQuoteQuestion" xml:space="preserve"><value>Create quote?</value></data>
+  <data name="CreateQuoteHint" xml:space="preserve"><value>{0} receives a quote for {1}.</value></data>
+  <data name="PleaseNote" xml:space="preserve"><value>Please note:</value></data>
+  <data name="DeleteDraft" xml:space="preserve"><value>Delete draft</value></data>
+  <data name="DeleteDraftQuestion" xml:space="preserve"><value>Delete draft?</value></data>
+  <data name="DeleteDraftHint" xml:space="preserve"><value>The draft is removed permanently.</value></data>
+
+  <!-- Assistant and dictation -->
+  <data name="DescribeInvoice" xml:space="preserve"><value>Describe the invoice in your own words</value></data>
+  <data name="PromptExample" xml:space="preserve"><value>For example, in German: Rechnung an Bäckerei Schmidt, 3 Stunden Montage zu 65 Euro</value></data>
+  <data name="FillIn" xml:space="preserve"><value>Fill in</value></data>
+  <data name="Dictate" xml:space="preserve"><value>Dictate (German)</value></data>
+  <data name="AssistantWorking" xml:space="preserve"><value>Filling that in …</value></data>
+  <data name="AssistantAnswerUnusable" xml:space="preserve"><value>The answer of the AI could not be used. Try again.</value></data>
+  <data name="ChangeUndone" xml:space="preserve"><value>The last change has been undone.</value></data>
+  <data name="DownloadSpeechModelQuestion" xml:space="preserve"><value>Download speech recognition?</value></data>
+  <data name="DownloadSpeechModelHint" xml:space="preserve"><value>Dictation needs a speech model that is downloaded once (about 190 MB). After that, recognition works on this PC without the internet.</value></data>
+  <data name="Download" xml:space="preserve"><value>Download</value></data>
+  <data name="DownloadingSpeechModel" xml:space="preserve"><value>Downloading speech model: {0}</value></data>
+  <data name="SpeechModelIncomplete" xml:space="preserve"><value>The speech model was not downloaded completely. Try again.</value></data>
+  <data name="MicrophoneNotFound" xml:space="preserve"><value>No microphone found. Connect one and allow access in Windows Settings &gt; Privacy &gt; Microphone.</value></data>
+  <data name="Listening" xml:space="preserve"><value>Listening. Click the red symbol when you are done.</value></data>
+  <data name="Transcribing" xml:space="preserve"><value>Writing that down …</value></data>
+  <data name="NothingUnderstood" xml:space="preserve"><value>I did not understand anything. Speak a little longer or closer to the microphone.</value></data>
+  <data name="CheckDictation" xml:space="preserve"><value>Is the text correct? Then click “Fill in”.</value></data>
+  <data name="DictationFailed" xml:space="preserve"><value>Dictation did not work. Check your internet connection and microphone and try again.</value></data>
+
+  <!-- Customers and articles -->
+  <data name="NewCustomer" xml:space="preserve"><value>New customer</value></data>
+  <data name="SearchCustomers" xml:space="preserve"><value>Search customers</value></data>
+  <data name="NoCustomerFound" xml:space="preserve"><value>No customer found.</value></data>
+  <data name="NoCustomersYet" xml:space="preserve"><value>No customers yet. Everyone who gets an invoice is remembered automatically.</value></data>
+  <data name="CustomerNumber" xml:space="preserve"><value>Customer number</value></data>
+  <data name="NameOrCompany" xml:space="preserve"><value>Name or company</value></data>
+  <data name="ContactPerson" xml:space="preserve"><value>Contact person</value></data>
+  <data name="Street" xml:space="preserve"><value>Street and number</value></data>
+  <data name="Zip" xml:space="preserve"><value>Postcode</value></data>
+  <data name="City" xml:space="preserve"><value>City</value></data>
+  <data name="Country" xml:space="preserve"><value>Country</value></data>
+  <data name="Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Phone" xml:space="preserve"><value>Phone</value></data>
+  <data name="VatId" xml:space="preserve"><value>VAT ID</value></data>
+  <data name="BuyerReference" xml:space="preserve"><value>Buyer reference (Leitweg-ID)</value></data>
+  <data name="Notes" xml:space="preserve"><value>Notes (only for you)</value></data>
+  <data name="CustomerNameMissing" xml:space="preserve"><value>Enter a name first.</value></data>
+  <data name="CustomerSaved" xml:space="preserve"><value>Customer saved.</value></data>
+  <data name="DeleteCustomerHint" xml:space="preserve"><value>The customer disappears from the list. Issued invoices keep their data.</value></data>
+  <data name="Articles" xml:space="preserve"><value>Articles and services</value></data>
+  <data name="NewArticle" xml:space="preserve"><value>New article</value></data>
+  <data name="NoArticlesYet" xml:space="preserve"><value>No articles yet. What you write on an invoice is remembered automatically, including the price.</value></data>
+  <data name="Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Details" xml:space="preserve"><value>Details</value></data>
+  <data name="NetPriceEuro" xml:space="preserve"><value>Net price (€)</value></data>
+  <data name="Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Vat" xml:space="preserve"><value>VAT</value></data>
+  <data name="ArticleNameMissing" xml:space="preserve"><value>Enter a description first.</value></data>
+  <data name="ArticleSaved" xml:space="preserve"><value>Article saved.</value></data>
+  <data name="DeleteArticleHint" xml:space="preserve"><value>The article disappears from the suggestions. Invoices stay unchanged.</value></data>
+
+  <!-- Series -->
+  <data name="SeriesIntroduction" xml:space="preserve"><value>Recurring invoices. When one is due, the app creates a draft on startup that you only have to check and issue.</value></data>
+  <data name="NoSeriesYet" xml:space="preserve"><value>No recurring invoices yet. Open an invoice and choose “Make recurring”.</value></data>
+  <data name="CreateSeries" xml:space="preserve"><value>Make recurring</value></data>
+  <data name="SeriesName" xml:space="preserve"><value>Name</value></data>
+  <data name="SeriesDefaultName" xml:space="preserve"><value>Recurring invoice</value></data>
+  <data name="Interval" xml:space="preserve"><value>Interval</value></data>
+  <data name="FirstInvoiceOn" xml:space="preserve"><value>First invoice on</value></data>
+  <data name="EndsOnOptional" xml:space="preserve"><value>Ends on (optional)</value></data>
+  <data name="SeriesCreated" xml:space="preserve"><value>Recurring invoice created.</value></data>
+  <data name="SeriesDraftCreated" xml:space="preserve"><value>A draft of a recurring invoice is ready.</value></data>
+  <data name="SeriesDraftsCreated" xml:space="preserve"><value>{0} drafts of recurring invoices are ready.</value></data>
+  <data name="SeriesPaused" xml:space="preserve"><value>paused</value></data>
+  <data name="SeriesEnded" xml:space="preserve"><value>ended</value></data>
+  <data name="SeriesNext" xml:space="preserve"><value>next on {0}</value></data>
+  <data name="SeriesEndsOn" xml:space="preserve"><value>ends on {0}</value></data>
+  <data name="Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="DeleteSeries" xml:space="preserve"><value>Delete recurring invoice</value></data>
+  <data name="DeleteSeriesQuestion" xml:space="preserve"><value>Delete recurring invoice “{0}”?</value></data>
+  <data name="DeleteSeriesHint" xml:space="preserve"><value>Invoices that have already been created are kept.</value></data>
+
+  <!-- Hours -->
+  <data name="Record" xml:space="preserve"><value>Add</value></data>
+  <data name="RecordHours" xml:space="preserve"><value>Record hours</value></data>
+  <data name="SchoolOrProject" xml:space="preserve"><value>School or project</value></data>
+  <data name="SchoolsAndProjects" xml:space="preserve"><value>Schools and projects</value></data>
+  <data name="Lessons" xml:space="preserve"><value>Lessons</value></data>
+  <data name="HoursExample" xml:space="preserve"><value>For example 1,5 or 1:30 or 8:00-9:30</value></data>
+  <data name="HourInputHint" xml:space="preserve"><value>Enter 1,5 or 1:30 or 8:00-9:30.</value></data>
+  <data name="LessonInputHint" xml:space="preserve"><value>Enter 2 or 8:00-9:30. A lesson has 45 minutes.</value></data>
+  <data name="NoteOptional" xml:space="preserve"><value>Note (optional)</value></data>
+  <data name="TimeLabel" xml:space="preserve"><value>Time (1,5 or 8:00-9:30)</value></data>
+  <data name="TimeNotUnderstood" xml:space="preserve"><value>Enter the time as 1,5 or 8:00-9:30, for example.</value></data>
+  <data name="EnterDate" xml:space="preserve"><value>Enter a date, for example 3.12.</value></data>
+  <data name="ChooseJob" xml:space="preserve"><value>Choose a job first.</value></data>
+  <data name="EditEntry" xml:space="preserve"><value>Edit entry</value></data>
+  <data name="DeleteEntry" xml:space="preserve"><value>Delete entry</value></data>
+  <data name="DeleteEntryQuestion" xml:space="preserve"><value>Delete entry?</value></data>
+  <data name="NoOpenHours" xml:space="preserve"><value>No open hours. Enter above when you worked.</value></data>
+  <data name="NothingHereYet" xml:space="preserve"><value>Nothing here yet.</value></data>
+  <data name="PickForInvoice" xml:space="preserve"><value>Select for an invoice</value></data>
+  <data name="PickEntry" xml:space="preserve"><value>Select {0} on {1}</value></data>
+  <data name="EntriesPicked" xml:space="preserve"><value>{0} selected, {1}</value></data>
+  <data name="PickOneCustomer" xml:space="preserve"><value>Please select hours of one customer only</value></data>
+  <data name="ClearSelection" xml:space="preserve"><value>Clear selection</value></data>
+  <data name="CreateInvoice" xml:space="preserve"><value>Create invoice</value></data>
+  <data name="StillToBill" xml:space="preserve"><value>Still to be billed</value></data>
+  <data name="AllHoursBilled" xml:space="preserve"><value>All hours have been billed.</value></data>
+  <data name="BillAll" xml:space="preserve"><value>Bill all</value></data>
+  <data name="BillAllFor" xml:space="preserve"><value>Bill all for {0}</value></data>
+  <data name="InvoiceTo" xml:space="preserve"><value>Invoice to {0}</value></data>
+  <data name="Period" xml:space="preserve"><value>Period</value></data>
+  <data name="AllOpenHours" xml:space="preserve"><value>All open hours</value></data>
+  <data name="ListDays" xml:space="preserve"><value>List days, times and notes</value></data>
+  <data name="JobTotal" xml:space="preserve"><value>{0}: {1} {2} at {3} = {4}</value></data>
+  <data name="CreateDraft" xml:space="preserve"><value>Create draft</value></data>
+
+  <!-- Jobs -->
+  <data name="Jobs" xml:space="preserve"><value>Jobs</value></data>
+  <data name="NewJob" xml:space="preserve"><value>New job</value></data>
+  <data name="EditJob" xml:space="preserve"><value>Edit job</value></data>
+  <data name="CreateFirstJobHeading" xml:space="preserve"><value>Start by adding a job</value></data>
+  <data name="CreateFirstJobHint" xml:space="preserve"><value>A job is a school or a programming project, for example. Each has its own hourly rate.</value></data>
+  <data name="AddJob" xml:space="preserve"><value>Add job</value></data>
+  <data name="AllJobsClosed" xml:space="preserve"><value>All jobs are closed. Add a new one.</value></data>
+  <data name="UnknownJob" xml:space="preserve"><value>Unknown job</value></data>
+  <data name="JobClosed" xml:space="preserve"><value>closed</value></data>
+  <data name="RatePerUnit" xml:space="preserve"><value>{0} per {1}</value></data>
+  <data name="InvoiceGoesTo" xml:space="preserve"><value>Invoice goes to</value></data>
+  <data name="CustomerName" xml:space="preserve"><value>Customer name</value></data>
+  <data name="ActivityLabel" xml:space="preserve"><value>Service shown on the invoice (e.g. Unterricht, Programmierung)</value></data>
+  <data name="RateNet" xml:space="preserve"><value>Net rate (€)</value></data>
+  <data name="PerUnit" xml:space="preserve"><value>per</value></data>
+  <data name="UnitHour" xml:space="preserve"><value>Hour (60 min)</value></data>
+  <data name="UnitLesson" xml:space="preserve"><value>Lesson (45 min)</value></data>
+  <data name="TaxFreeTeaching" xml:space="preserve"><value>Tax-exempt teaching (§ 4 No. 21 UStG)</value></data>
+  <data name="TaxFreeTeachingHint" xml:space="preserve"><value>Only if the requirements are met, for example with a certificate of the school. Ask your tax adviser if in doubt.</value></data>
+  <data name="CloseJob" xml:space="preserve"><value>Closed, no longer offer for selection</value></data>
+  <data name="JobNameMissing" xml:space="preserve"><value>Give the school or project a name.</value></data>
+  <data name="JobCustomerMissing" xml:space="preserve"><value>Choose who the invoice goes to.</value></data>
+  <data name="NewCustomerIncomplete" xml:space="preserve"><value>Some information about the new customer is missing.</value></data>
+  <data name="ActivityMissing" xml:space="preserve"><value>Enter what you do. It has to be stated on the invoice.</value></data>
+  <data name="RateInvalid" xml:space="preserve"><value>Enter the rate as a number, for example 32,50.</value></data>
+
+  <!-- Setup -->
+  <data name="WelcomeHeading" xml:space="preserve"><value>Welcome. Set up your company first.</value></data>
+  <data name="WelcomeHint" xml:space="preserve"><value>This information appears on every invoice. You can change it at any time.</value></data>
+  <data name="FinishSetup" xml:space="preserve"><value>Finish</value></data>
+  <data name="SetupFinished" xml:space="preserve"><value>All set. You can write your first invoice.</value></data>
+  <data name="SetupCompany" xml:space="preserve"><value>1  Company</value></data>
+  <data name="SetupCompanyQuestion" xml:space="preserve"><value>What is your company called?</value></data>
+  <data name="SetupLogo" xml:space="preserve"><value>2  Logo</value></data>
+  <data name="SetupLogoQuestion" xml:space="preserve"><value>What should your invoices look like?</value></data>
+  <data name="SetupTax" xml:space="preserve"><value>3  Tax</value></data>
+  <data name="SetupTaxQuestion" xml:space="preserve"><value>How are you taxed?</value></data>
+  <data name="SetupBank" xml:space="preserve"><value>4  Bank</value></data>
+  <data name="SetupBankQuestion" xml:space="preserve"><value>Where should customers pay?</value></data>
+  <data name="SetupInvoices" xml:space="preserve"><value>5  Invoices</value></data>
+  <data name="SetupInvoicesQuestion" xml:space="preserve"><value>How do you number your invoices?</value></data>
+  <data name="SetupExtras" xml:space="preserve"><value>6  Extras</value></data>
+  <data name="SetupExtrasQuestion" xml:space="preserve"><value>Would you like to dictate invoices, too? (optional)</value></data>
+
+  <!-- Settings -->
+  <data name="TabCompany" xml:space="preserve"><value>Company</value></data>
+  <data name="TabLogo" xml:space="preserve"><value>Logo</value></data>
+  <data name="TabTax" xml:space="preserve"><value>Tax</value></data>
+  <data name="TabBank" xml:space="preserve"><value>Bank</value></data>
+  <data name="TabAssistant" xml:space="preserve"><value>AI</value></data>
+  <data name="TabApp" xml:space="preserve"><value>App</value></data>
+  <data name="SettingsSaved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="CompanyName" xml:space="preserve"><value>Company name</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Line below the name (optional, e.g. software development)</value></data>
+  <data name="Owner" xml:space="preserve"><value>Owner or contact person</value></data>
+  <data name="Website" xml:space="preserve"><value>Website (optional)</value></data>
+  <data name="CommercialRegister" xml:space="preserve"><value>Commercial register (only if registered)</value></data>
+  <data name="LogoAndColor" xml:space="preserve"><value>Logo and color</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>Choose logo</value></data>
+  <data name="CompanyColor" xml:space="preserve"><value>Company color</value></data>
+  <data name="CustomColor" xml:space="preserve"><value>Custom color (hex)</value></data>
+  <data name="ColorInvalid" xml:space="preserve"><value>The color is not a valid hex value such as #2456B8</value></data>
+  <data name="Pictures" xml:space="preserve"><value>Pictures</value></data>
+  <data name="PictureUnreadable" xml:space="preserve"><value>This picture cannot be read. Use a PNG or JPG file.</value></data>
+  <data name="SmallBusiness" xml:space="preserve"><value>I run a small business under § 19 UStG</value></data>
+  <data name="SmallBusinessHint" xml:space="preserve"><value>The app then charges no VAT and adds the mandatory note to every invoice. Requirement: at most €25,000 revenue in the previous year and €100,000 in the current year. Plain PDF invoices are always sufficient for you, but you can still issue e-invoices.</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Tax number</value></data>
+  <data name="VatIdIfAvailable" xml:space="preserve"><value>VAT ID (if available)</value></data>
+  <data name="BankAccount" xml:space="preserve"><value>Bank account</value></data>
+  <data name="BicOptional" xml:space="preserve"><value>BIC (optional)</value></data>
+  <data name="BankOptional" xml:space="preserve"><value>Bank (optional)</value></data>
+  <data name="IbanHint" xml:space="preserve"><value>The IBAN is mandatory for e-invoices. It is printed on every invoice so that the customer knows where to pay.</value></data>
+  <data name="ShowQrCode" xml:space="preserve"><value>Print a QR code for paying by banking app on the invoice</value></data>
+  <data name="InvoicePattern" xml:space="preserve"><value>Invoice number pattern</value></data>
+  <data name="QuotePattern" xml:space="preserve"><value>Quote number pattern</value></data>
+  <data name="NextCounter" xml:space="preserve"><value>Next counter</value></data>
+  <data name="NextInvoiceNumber" xml:space="preserve"><value>Next invoice number</value></data>
+  <data name="NextNumberInvalid" xml:space="preserve"><value>The next counter must be a number from 1</value></data>
+  <data name="DefaultFormat" xml:space="preserve"><value>Usual format</value></data>
+  <data name="PatternHint" xml:space="preserve"><value>Placeholders: {YYYY} year, {MM} month, {NNNN} counter. If you switch in the middle of the year, enter the next free number as the counter.</value></data>
+  <data name="AssistantInput" xml:space="preserve"><value>AI input</value></data>
+  <data name="AssistantHint" xml:space="preserve"><value>To write or dictate invoices in your own words you need a free Google Gemini key. It is stored encrypted on this PC. Your text, the current draft, customer names with their city and your articles are sent to Google for processing. Bank details and the addresses of your customer list stay here.</value></data>
+  <data name="Key" xml:space="preserve"><value>Key</value></data>
+  <data name="KeySaved" xml:space="preserve"><value>Key (saved, enter a new one to replace it)</value></data>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Test" xml:space="preserve"><value>Test</value></data>
+  <data name="GetKey" xml:space="preserve"><value>Get a key</value></data>
+  <data name="KeyRemoved" xml:space="preserve"><value>Key removed. AI input is hidden.</value></data>
+  <data name="TestingKey" xml:space="preserve"><value>Testing the key …</value></data>
+  <data name="KeyTestPrompt" xml:space="preserve"><value>2 hours of consulting at 50 euros</value></data>
+  <data name="KeyWorks" xml:space="preserve"><value>The key works.</value></data>
+  <data name="ModelUnsuitable" xml:space="preserve"><value>The key works, but the model does not understand the task properly. Try another model.</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Same as Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="OutputFolder" xml:space="preserve"><value>Output folder</value></data>
+  <data name="ChooseOutputFolder" xml:space="preserve"><value>Folder for finished invoices</value></data>
+  <data name="ArticlesShort" xml:space="preserve"><value>Articles</value></data>
+  <data name="SavedArticles" xml:space="preserve"><value>Saved articles and services</value></data>
+  <data name="Backup" xml:space="preserve"><value>Backup</value></data>
+  <data name="SaveBackup" xml:space="preserve"><value>Save backup</value></data>
+  <data name="BackupSaved" xml:space="preserve"><value>Backup saved.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Windows does not allow saving there. Choose another folder or a USB drive.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="RestoreBackup" xml:space="preserve"><value>Restore backup</value></data>
+  <data name="ChooseBackup" xml:space="preserve"><value>Choose backup</value></data>
+  <data name="NotABackup" xml:space="preserve"><value>This file is not a backup of My Invoices.</value></data>
+  <data name="RestoreQuestion" xml:space="preserve"><value>Restore backup?</value></data>
+  <data name="RestoreHint" xml:space="preserve"><value>All current data is replaced by the backup. The current data is first saved as a separate file in {0}.</value></data>
+  <data name="BackupRestored" xml:space="preserve"><value>Backup restored.</value></data>
+</root>

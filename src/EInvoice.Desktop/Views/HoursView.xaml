@@ -1,0 +1,213 @@
+﻿<UserControl x:Class="EInvoice.Desktop.Views.HoursView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:EInvoice.Desktop.Controls"
+             xmlns:r="clr-namespace:EInvoice.Desktop.Resources">
+  <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+      <Button DockPanel.Dock="Right"
+              Style="{StaticResource Quiet}"
+              Content="{x:Static r:Strings.NewJob}"
+              Click="OnNewJob" />
+      <TextBlock Text="{x:Static r:Strings.Hours}" Style="{StaticResource H1}" />
+    </DockPanel>
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition />
+        <ColumnDefinition Width="16" />
+        <ColumnDefinition Width="330" />
+      </Grid.ColumnDefinitions>
+      <Border Style="{StaticResource Glass}" Padding="12,18,12,10">
+        <Grid>
+          <DockPanel x:Name="WorkPanel">
+            <StackPanel x:Name="EntryForm" DockPanel.Dock="Top" Margin="10,0,0,6">
+              <TextBlock Text="{x:Static r:Strings.RecordHours}" Style="{StaticResource H2}" />
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="150" />
+                  <ColumnDefinition Width="140" />
+                </Grid.ColumnDefinitions>
+                <HeaderedContentControl Header="{x:Static r:Strings.SchoolOrProject}">
+                  <ComboBox x:Name="JobBox" DisplayMemberPath="Title" HorizontalAlignment="Stretch" SelectionChanged="OnJobSelected" />
+                </HeaderedContentControl>
+                <HeaderedContentControl Header="{x:Static r:Strings.Date}" Grid.Column="1">
+                  <controls:DateBox x:Name="DateBox" />
+                </HeaderedContentControl>
+                <HeaderedContentControl x:Name="AmountField" Header="{x:Static r:Strings.Hours}" Grid.Column="2">
+                  <TextBox x:Name="AmountBox" KeyDown="OnEntryKeyDown" ToolTip="{x:Static r:Strings.HoursExample}" />
+                </HeaderedContentControl>
+              </Grid>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition />
+                  <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <HeaderedContentControl Header="{x:Static r:Strings.NoteOptional}">
+                  <TextBox x:Name="NoteBox" KeyDown="OnEntryKeyDown" />
+                </HeaderedContentControl>
+                <Button Grid.Column="1"
+                        Style="{StaticResource Primary}"
+                        Content="{x:Static r:Strings.Record}"
+                        Click="OnAddEntry" Margin="0,8,10,0" />
+              </Grid>
+              <TextBlock x:Name="Hint" Style="{StaticResource Soft}" Margin="2,0,10,8" />
+            </StackPanel>
+            <ListBox x:Name="Filter" DockPanel.Dock="Top"
+                     Style="{StaticResource Segments}"
+                     FocusVisualStyle="{x:Null}"
+                     HorizontalAlignment="Left" Margin="10,0,0,8" SelectionChanged="OnFilterChanged"
+                     AutomationProperties.Name="{x:Static r:Strings.Filter}" />
+            <Border x:Name="PickedBar" DockPanel.Dock="Bottom" Visibility="Collapsed" Background="{DynamicResource Accent}" CornerRadius="18" Margin="0,8,0,4" Padding="18,10,10,10">
+              <DockPanel>
+                <Button DockPanel.Dock="Right"
+                        Style="{StaticResource Primary}"
+                        Background="{DynamicResource OnAccent}"
+                        Foreground="{DynamicResource Accent}"
+                        x:Name="BillPickedButton"
+                        Content="{x:Static r:Strings.CreateInvoice}"
+                        Click="OnBillPicked" />
+                <Button DockPanel.Dock="Right"
+                        Style="{StaticResource Link}"
+                        Foreground="{DynamicResource OnAccent}"
+                        Content="{x:Static r:Strings.ClearSelection}"
+                        Click="OnClearPicked" Margin="0,0,8,0" />
+                <TextBlock x:Name="PickedText"
+                           Foreground="{DynamicResource OnAccent}"
+                           FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"
+                           AutomationProperties.LiveSetting="Polite" />
+              </DockPanel>
+            </Border>
+            <Grid>
+              <ListBox x:Name="List" Style="{StaticResource Rows}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate>
+                    <DockPanel>
+                      <CheckBox DockPanel.Dock="Left" MinWidth="0" Width="32" Padding="0"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding IsPicked, Mode=TwoWay}"
+                                IsEnabled="{Binding IsOpen}"
+                                Opacity="{Binding PickOpacity}"
+                                Click="OnPick"
+                                ToolTip="{x:Static r:Strings.PickForInvoice}"
+                                AutomationProperties.Name="{Binding PickName}" />
+                      <Grid Margin="0,6">
+                        <Grid.ColumnDefinitions>
+                          <ColumnDefinition Width="86" />
+                          <ColumnDefinition />
+                          <ColumnDefinition Width="Auto" />
+                          <ColumnDefinition Width="86" />
+                          <ColumnDefinition Width="108" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Day}" Style="{StaticResource Soft}" />
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding JobName}"
+                                     Style="{StaticResource Body}"
+                                     FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Text="{Binding Text}"
+                                     Style="{StaticResource Soft}"
+                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                                     Visibility="{Binding HasText, Converter={StaticResource Visibility}}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding Quantity}"
+                                   Style="{StaticResource Body}"
+                                   Margin="8,0,0,0" />
+                        <TextBlock Grid.Column="3"
+                                   Text="{Binding Amount}"
+                                   Style="{StaticResource Body}"
+                                   TextAlignment="Right" />
+                        <Grid Grid.Column="4">
+                          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding IsOpen, Converter={StaticResource Visibility}}">
+                            <Button Style="{StaticResource Bare}"
+                                    Content="&#xE70F;"
+                                    ToolTip="{x:Static r:Strings.Edit}"
+                                    AutomationProperties.Name="{x:Static r:Strings.EditEntry}"
+                                    Click="OnEditEntry" />
+                            <Button Style="{StaticResource Bare}"
+                                    Content="&#xE74D;"
+                                    ToolTip="{x:Static r:Strings.Delete}"
+                                    AutomationProperties.Name="{x:Static r:Strings.DeleteEntry}"
+                                    Click="OnDeleteEntry" />
+                          </StackPanel>
+                          <Button Style="{StaticResource Link}"
+                                  Content="{Binding InvoiceNumber}"
+                                  Click="OnOpenInvoice" HorizontalAlignment="Right"
+                                  Visibility="{Binding IsBilled, Converter={StaticResource Visibility}}" />
+                        </Grid>
+                      </Grid>
+                    </DockPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+              <TextBlock x:Name="Empty"
+                         Style="{StaticResource Soft}"
+                         FontSize="14" HorizontalAlignment="Center" TextAlignment="Center" MaxWidth="380" />
+            </Grid>
+          </DockPanel>
+          <StackPanel x:Name="WelcomePanel" VerticalAlignment="Center" MaxWidth="420">
+            <TextBlock Text="{x:Static r:Strings.CreateFirstJobHeading}" Style="{StaticResource H2}" HorizontalAlignment="Center" />
+            <TextBlock Style="{StaticResource Soft}"
+                       FontSize="14" TextAlignment="Center" Margin="0,0,0,16"
+                       Text="{x:Static r:Strings.CreateFirstJobHint}" />
+            <Button Style="{StaticResource Primary}"
+                    Content="{x:Static r:Strings.AddJob}"
+                    Click="OnNewJob" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Grid.Column="2" Style="{StaticResource Glass}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False" Padding="22,18,22,12">
+          <StackPanel>
+            <TextBlock Text="{x:Static r:Strings.StillToBill}" Style="{StaticResource H2}" />
+            <ItemsControl x:Name="DueList" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <Border BorderBrush="{DynamicResource Hair}" BorderThickness="0,0,0,1" Padding="0,0,0,12" Margin="0,0,0,12">
+                    <StackPanel>
+                      <DockPanel>
+                        <TextBlock DockPanel.Dock="Right"
+                                   Text="{Binding Amount}"
+                                   Style="{StaticResource Body}"
+                                   FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Name}"
+                                   Style="{StaticResource Body}"
+                                   FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                      </DockPanel>
+                      <TextBlock Text="{Binding Text}" Style="{StaticResource Soft}" Margin="0,2,0,8" />
+                      <Button Style="{StaticResource Quiet}"
+                              Content="{x:Static r:Strings.BillAll}"
+                              Click="OnBillCustomer" HorizontalAlignment="Stretch"
+                              AutomationProperties.Name="{Binding BillName}" />
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="NothingDue"
+                       Text="{x:Static r:Strings.AllHoursBilled}"
+                       Style="{StaticResource Soft}"
+                       FontSize="14" Margin="0,0,0,12" />
+            <TextBlock Text="{x:Static r:Strings.Jobs}" Style="{StaticResource H2}" Margin="0,10,0,6" />
+            <ItemsControl x:Name="JobList" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <DockPanel Margin="0,4">
+                    <Button DockPanel.Dock="Right"
+                            Style="{StaticResource Bare}"
+                            Content="&#xE70F;"
+                            ToolTip="{x:Static r:Strings.EditJob}"
+                            AutomationProperties.Name="{Binding EditName}"
+                            Click="OnEditJob" />
+                    <StackPanel>
+                      <TextBlock Text="{Binding Job.Name}" Style="{StaticResource Body}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding Text}" Style="{StaticResource Soft}" />
+                    </StackPanel>
+                  </DockPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

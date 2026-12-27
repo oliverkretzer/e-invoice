@@ -1,0 +1,59 @@
+# Architecture
+
+```
+src/EInvoice.Core       Billing rules, exports, storage and assistant. No UI, runs on any platform.
+src/EInvoice.Desktop    WPF app for Windows.
+tests/                  xUnit tests for both projects.
+tools/                  E-invoice validation and icon generation.
+```
+
+## Core
+
+| Folder | Responsibility |
+| --- | --- |
+| `Models` | Company, customer, document, job, time entry, series |
+| `Billing` | Issue, cancel, correct, remind, bill hours; tax rules and validation |
+| `Export` | PDF and ZUGFeRD (QuestPDF), XRechnung (ZUGFeRD-csharp), Word and Excel (Open XML) |
+| `Assistant` | Turns free text into a proposal (Google Gemini) and applies it to a draft |
+| `Storage` | SQLite database |
+| `Formatting` | German numbers and dates, units, countries, number patterns |
+
+`BillingService` is the entry point for everything that happens to a document.
+
+### Rules worth knowing
+
+- **Issued documents are immutable.** `Store.Save` rejects any change except payment status and reminders. Mistakes are
+  corrected with a cancellation invoice.
+- **Numbers have no gaps.** A number is taken in the same transaction that issues the document. If the export fails, the
+  number is released again.
+- **Issued files are archived.** The exact bytes are kept in the database, so a later export returns the same file.
+- **The AI never calculates.** It returns quantities and prices, which `ProposalApplier` writes into the draft.
+
+### Storage
+
+Objects are stored as JSON in SQLite (`items` and `docs`), with a unique index on document numbers. The data of one business
+easily fits into memory, so a relational schema would add migrations without a benefit.
+
+## Desktop
+
+`MainWindow` is the shell: it shows one view at a time, asks questions in a dialog layer and shows toasts. The views use
+code-behind with data binding to the core models. The app is small enough that a separate view model layer would mostly
+forward calls.
+
+`EditorView` is split by concern: the document itself, the steps of the simple mode, and the assistant.
+
+## Texts
+
+All texts live in `.resx` files, and MSBuild generates a class with one property per text (see `Directory.Build.targets`).
+
+| File | Language |
+| --- | --- |
+| `Core/Resources/GermanTexts.resx` | Always German: everything printed on documents |
+| `Core/Resources/Messages.resx` | English and German: validation and error messages |
+| `Desktop/Resources/Strings.resx` | English and German: user interface |
+
+A test fails if a translation or a placeholder is missing.
+
+## Out of scope
+
+Partial payments, multi-user databases, sending e-mails directly, DATEV export and receiving e-invoices.

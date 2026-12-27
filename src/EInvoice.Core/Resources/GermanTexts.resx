@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- Units -->
+  <data name="UnitHour" xml:space="preserve"><value>Std.</value></data>
+  <data name="UnitLesson" xml:space="preserve"><value>UE</value></data>
+  <data name="UnitPiece" xml:space="preserve"><value>Stk.</value></data>
+  <data name="UnitFlatRate" xml:space="preserve"><value>pausch.</value></data>
+  <data name="UnitDay" xml:space="preserve"><value>Tag</value></data>
+  <data name="UnitMonth" xml:space="preserve"><value>Monat</value></data>
+  <data name="UnitMinute" xml:space="preserve"><value>Min.</value></data>
+
+  <!-- Titles -->
+  <data name="Draft" xml:space="preserve"><value>Entwurf</value></data>
+  <data name="TitleInvoice" xml:space="preserve"><value>Rechnung</value></data>
+  <data name="TitleCancellation" xml:space="preserve"><value>Stornorechnung</value></data>
+  <data name="TitleQuote" xml:space="preserve"><value>Angebot</value></data>
+  <data name="TitleFirstReminder" xml:space="preserve"><value>Zahlungserinnerung</value></data>
+  <data name="TitleSecondReminder" xml:space="preserve"><value>Mahnung</value></data>
+  <data name="TitleLastReminder" xml:space="preserve"><value>Letzte Mahnung</value></data>
+  <data name="ReminderHeading" xml:space="preserve"><value>{0} zur Rechnung {1}</value></data>
+
+  <!-- Letter texts -->
+  <data name="Salutation" xml:space="preserve"><value>Guten Tag</value></data>
+  <data name="Regards" xml:space="preserve"><value>Mit freundlichen Grüßen</value></data>
+  <data name="InvoiceIntro" xml:space="preserve"><value>vielen Dank für Ihren Auftrag. Ich berechne Ihnen folgende Leistungen:</value></data>
+  <data name="QuoteIntro" xml:space="preserve"><value>vielen Dank für Ihre Anfrage. Gerne biete ich Ihnen Folgendes an:</value></data>
+  <data name="CancellationStatement" xml:space="preserve"><value>Hiermit stornieren wir die Rechnung {0} vollständig.</value></data>
+  <data name="NumberAndDate" xml:space="preserve"><value>{0} vom {1}</value></data>
+  <data name="QuoteValidUntil" xml:space="preserve"><value>Dieses Angebot ist gültig bis {0}.</value></data>
+  <data name="FirstReminderText" xml:space="preserve"><value>sicher ist es Ihrer Aufmerksamkeit entgangen: Unsere Rechnung {0} vom {1} war am {2} fällig und ist noch offen.</value></data>
+  <data name="SecondReminderText" xml:space="preserve"><value>trotz unserer Zahlungserinnerung ist die Rechnung {0} vom {1} noch nicht bezahlt. Sie war am {2} fällig.</value></data>
+  <data name="LastReminderText" xml:space="preserve"><value>die Rechnung {0} vom {1} ist trotz mehrfacher Aufforderung weiterhin offen. Geht der Betrag nicht fristgerecht ein, behalten wir uns weitere Schritte vor.</value></data>
+  <data name="ReminderCrossedPayment" xml:space="preserve"><value>Falls sich Ihre Zahlung mit diesem Schreiben überschnitten hat, betrachten Sie es bitte als gegenstandslos.</value></data>
+
+  <!-- Labels -->
+  <data name="LabelDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="LabelInvoiceNumber" xml:space="preserve"><value>Rechnungsnr.</value></data>
+  <data name="LabelQuoteNumber" xml:space="preserve"><value>Angebotsnr.</value></data>
+  <data name="LabelInvoiceDate" xml:space="preserve"><value>Rechnungsdatum</value></data>
+  <data name="LabelServiceDate" xml:space="preserve"><value>Leistungsdatum</value></data>
+  <data name="LabelServiceFrom" xml:space="preserve"><value>Leistung von</value></data>
+  <data name="LabelServiceTo" xml:space="preserve"><value>Leistung bis</value></data>
+  <data name="LabelCustomerNumber" xml:space="preserve"><value>Kundennr.</value></data>
+  <data name="LabelBuyerVatId" xml:space="preserve"><value>Ihre USt-IdNr.</value></data>
+  <data name="LabelBuyerReference" xml:space="preserve"><value>Ihre Referenz</value></data>
+  <data name="LabelTaxNumber" xml:space="preserve"><value>Steuernr.</value></data>
+  <data name="LabelVatId" xml:space="preserve"><value>USt-IdNr.</value></data>
+  <data name="Page" xml:space="preserve"><value>Seite</value></data>
+  <data name="PageOf" xml:space="preserve"><value>von</value></data>
+
+  <!-- Lines and totals -->
+  <data name="ColumnPosition" xml:space="preserve"><value>Pos.</value></data>
+  <data name="ColumnDescription" xml:space="preserve"><value>Bezeichnung</value></data>
+  <data name="ColumnQuantity" xml:space="preserve"><value>Menge</value></data>
+  <data name="ColumnUnitPrice" xml:space="preserve"><value>Einzelpreis</value></data>
+  <data name="ColumnVat" xml:space="preserve"><value>USt.</value></data>
+  <data name="ColumnAmount" xml:space="preserve"><value>Betrag</value></data>
+  <data name="LineDiscount" xml:space="preserve"><value>{0} % Rabatt ({1})</value></data>
+  <data name="Discount" xml:space="preserve"><value>Rabatt</value></data>
+  <data name="DiscountReversal" xml:space="preserve"><value>Rücknahme Rabatt</value></data>
+  <data name="TotalNet" xml:space="preserve"><value>Nettobetrag</value></data>
+  <data name="TotalVat" xml:space="preserve"><value>Umsatzsteuer {0} %</value></data>
+  <data name="TotalVatOnBasis" xml:space="preserve"><value>Umsatzsteuer {0} % auf {1}</value></data>
+  <data name="TotalGross" xml:space="preserve"><value>Gesamtbetrag</value></data>
+  <data name="InvoiceAmount" xml:space="preserve"><value>Rechnungsbetrag</value></data>
+  <data name="ReminderFee" xml:space="preserve"><value>Mahnkosten</value></data>
+  <data name="AmountDue" xml:space="preserve"><value>Zu zahlen</value></data>
+
+  <!-- Payment -->
+  <data name="PaymentOffset" xml:space="preserve"><value>Der Betrag wird mit der ursprünglichen Rechnung verrechnet.</value></data>
+  <data name="PaymentImmediately" xml:space="preserve"><value>Zahlbar sofort ohne Abzug.</value></data>
+  <data name="PaymentUntil" xml:space="preserve"><value>Zahlbar ohne Abzug bis {0}.</value></data>
+  <data name="PleasePayUntil" xml:space="preserve"><value>Bitte zahlen Sie bis {0}.</value></data>
+  <data name="PleaseTransfer" xml:space="preserve"><value>Bitte überweisen Sie den Betrag auf folgendes Konto:</value></data>
+  <data name="PaymentReference" xml:space="preserve"><value>Verwendungszweck: {0}</value></data>
+  <data name="PaymentReferencePlaceholder" xml:space="preserve"><value>Rechnungsnummer</value></data>
+  <data name="PayByApp" xml:space="preserve"><value>Per App bezahlen</value></data>
+  <data name="BankTransfer" xml:space="preserve"><value>Überweisung</value></data>
+
+  <!-- Notes required by law -->
+  <data name="NoteSmallBusiness" xml:space="preserve"><value>Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Steuerbefreiung für Kleinunternehmer).</value></data>
+  <data name="NoteReverseCharge" xml:space="preserve"><value>Steuerschuldnerschaft des Leistungsempfängers.</value></data>
+  <data name="NoteIntraCommunity" xml:space="preserve"><value>Steuerfreie innergemeinschaftliche Lieferung.</value></data>
+  <data name="NoteEducation" xml:space="preserve"><value>Umsatzsteuerfrei nach § 4 Nr. 21 UStG (Schul- und Bildungsleistung).</value></data>
+
+  <!-- Word -->
+  <data name="WordServicePeriod" xml:space="preserve"><value>Leistung: {0} bis {1}</value></data>
+  <data name="WordLineDiscount" xml:space="preserve"><value>abzüglich {0} % Rabatt</value></data>
+
+  <!-- Excel -->
+  <data name="ExcelInvoicesSheet" xml:space="preserve"><value>Rechnungen</value></data>
+  <data name="ExcelLinesSheet" xml:space="preserve"><value>Positionen</value></data>
+  <data name="ExcelFileName" xml:space="preserve"><value>Rechnungsliste {0}.xlsx</value></data>
+  <data name="ExcelNumber" xml:space="preserve"><value>Nummer</value></data>
+  <data name="ExcelKind" xml:space="preserve"><value>Art</value></data>
+  <data name="ExcelDue" xml:space="preserve"><value>Fällig</value></data>
+  <data name="ExcelCustomer" xml:space="preserve"><value>Kunde</value></data>
+  <data name="ExcelCity" xml:space="preserve"><value>Ort</value></data>
+  <data name="ExcelCustomerVatId" xml:space="preserve"><value>USt-IdNr. Kunde</value></data>
+  <data name="ExcelNet" xml:space="preserve"><value>Netto</value></data>
+  <data name="ExcelVat19" xml:space="preserve"><value>USt. 19 %</value></data>
+  <data name="ExcelVat7" xml:space="preserve"><value>USt. 7 %</value></data>
+  <data name="ExcelGross" xml:space="preserve"><value>Brutto</value></data>
+  <data name="ExcelTaxCase" xml:space="preserve"><value>Steuerfall</value></data>
+  <data name="ExcelStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="ExcelPaidOn" xml:space="preserve"><value>Bezahlt am</value></data>
+  <data name="ExcelUnit" xml:space="preserve"><value>Einheit</value></data>
+  <data name="ExcelDiscount" xml:space="preserve"><value>Rabatt %</value></data>
+  <data name="ExcelVatRate" xml:space="preserve"><value>USt. %</value></data>
+  <data name="ExcelTaxNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="ExcelTaxSmallBusiness" xml:space="preserve"><value>Kleinunternehmer § 19</value></data>
+  <data name="ExcelTaxReverseCharge" xml:space="preserve"><value>§ 13b Reverse Charge</value></data>
+  <data name="ExcelTaxIntraCommunity" xml:space="preserve"><value>Innergem. Lieferung</value></data>
+  <data name="ExcelTaxEducation" xml:space="preserve"><value>Steuerfrei § 4 Nr. 21</value></data>
+  <data name="ExcelStatusOpen" xml:space="preserve"><value>Offen</value></data>
+  <data name="ExcelStatusPaid" xml:space="preserve"><value>Bezahlt</value></data>
+  <data name="ExcelStatusCancelled" xml:space="preserve"><value>Storniert</value></data>
+  <data name="ExcelStatusSettled" xml:space="preserve"><value>Erledigt</value></data>
+
+  <!-- E-mail to the customer -->
+  <data name="MailBodyInvoice" xml:space="preserve"><value>{0}&#13;
+&#13;
+im Anhang finden Sie unsere {1}.&#13;
+&#13;
+{2}</value></data>
+  <data name="MailBodyQuote" xml:space="preserve"><value>{0}&#13;
+&#13;
+im Anhang finden Sie unser {1}.&#13;
+&#13;
+{2}</value></data>
+
+  <!-- Speech recognition -->
+  <data name="DictationPrompt" xml:space="preserve"><value>Rechnung an Kunde, 3 Stunden Montage zu je 65 Euro. {0}</value></data>
+</root>

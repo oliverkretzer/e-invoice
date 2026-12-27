@@ -1,0 +1,24 @@
+# Build output
+bin/
+obj/
+dist/
+TestResults/
+*.binlog
+
+# IDE and user files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Local tools
+.claude/
+CLAUDE.local.md
+
+# Never commit real data
+*.db
+*.db-shm
+*.db-wal
+*.einvoice-backup
+.env

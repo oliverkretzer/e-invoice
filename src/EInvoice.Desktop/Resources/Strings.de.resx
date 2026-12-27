@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- General -->
+  <data name="AppName" xml:space="preserve"><value>Meine Rechnungen</value></data>
+  <data name="AlreadyRunning" xml:space="preserve"><value>Meine Rechnungen läuft bereits.</value></data>
+  <data name="DatabaseError" xml:space="preserve"><value>Die Datenbank lässt sich nicht öffnen:&#13;
+{0}&#13;
+&#13;
+{1}</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Das hat nicht geklappt: {0}&#13;
+&#13;
+Details stehen in {1}</value></data>
+  <data name="FileInUse" xml:space="preserve"><value>„{0}“ ist noch in einem anderen Programm geöffnet. Schließe die Datei dort zuerst.</value></data>
+  <data name="FolderNotWritable" xml:space="preserve"><value>Windows lässt das Speichern in „{0}“ nicht zu. Wähle in den Einstellungen einen anderen Ordner.</value></data>
+  <data name="Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Close" xml:space="preserve"><value>Schließen</value></data>
+  <data name="Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Edit" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="Change" xml:space="preserve"><value>Ändern</value></data>
+  <data name="Remove" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="Create" xml:space="preserve"><value>Erstellen</value></data>
+  <data name="Next" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Previous" xml:space="preserve"><value>Zurück</value></data>
+  <data name="Undo" xml:space="preserve"><value>Rückgängig</value></data>
+  <data name="Understood" xml:space="preserve"><value>Verstanden</value></data>
+  <data name="Search" xml:space="preserve"><value>Suchen</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Steps" xml:space="preserve"><value>Schritte</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Datei öffnen</value></data>
+  <data name="Saved" xml:space="preserve"><value>Gespeichert.</value></data>
+  <data name="ShowInFolder" xml:space="preserve"><value>Im Ordner zeigen</value></data>
+  <data name="DeleteNamed" xml:space="preserve"><value>{0} löschen?</value></data>
+  <data name="EditNamed" xml:space="preserve"><value>{0} bearbeiten</value></data>
+  <data name="ChangeNamed" xml:space="preserve"><value>{0} ändern</value></data>
+  <data name="AndMore" xml:space="preserve"><value>{0} und {1} weitere</value></data>
+  <data name="OpenCalendar" xml:space="preserve"><value>Kalender öffnen</value></data>
+  <data name="Date" xml:space="preserve"><value>Datum</value></data>
+  <data name="Year" xml:space="preserve"><value>Jahr</value></data>
+
+  <!-- Navigation -->
+  <data name="Sections" xml:space="preserve"><value>Bereiche</value></data>
+  <data name="Overview" xml:space="preserve"><value>Übersicht</value></data>
+  <data name="Hours" xml:space="preserve"><value>Stunden</value></data>
+  <data name="Invoices" xml:space="preserve"><value>Rechnungen</value></data>
+  <data name="Quotes" xml:space="preserve"><value>Angebote</value></data>
+  <data name="Series" xml:space="preserve"><value>Serien</value></data>
+  <data name="Customers" xml:space="preserve"><value>Kunden</value></data>
+  <data name="Settings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="NewInvoice" xml:space="preserve"><value>Neue Rechnung</value></data>
+
+  <!-- Status, tax cases, formats, intervals -->
+  <data name="StatusDraft" xml:space="preserve"><value>Entwurf</value></data>
+  <data name="StatusOpen" xml:space="preserve"><value>Offen</value></data>
+  <data name="StatusOverdue" xml:space="preserve"><value>Überfällig</value></data>
+  <data name="StatusPaid" xml:space="preserve"><value>Bezahlt</value></data>
+  <data name="StatusExpired" xml:space="preserve"><value>Abgelaufen</value></data>
+  <data name="StatusAccepted" xml:space="preserve"><value>Angenommen</value></data>
+  <data name="StatusRejected" xml:space="preserve"><value>Abgelehnt</value></data>
+  <data name="StatusCancelled" xml:space="preserve"><value>Storniert</value></data>
+  <data name="StatusCancellation" xml:space="preserve"><value>Storno</value></data>
+  <data name="FilterAll" xml:space="preserve"><value>Alle</value></data>
+  <data name="FilterBilled" xml:space="preserve"><value>Abgerechnet</value></data>
+  <data name="TaxCaseNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="TaxCaseReverseCharge" xml:space="preserve"><value>Kunde schuldet die Steuer (§ 13b)</value></data>
+  <data name="TaxCaseIntraCommunity" xml:space="preserve"><value>Warenlieferung an Firma im EU-Ausland</value></data>
+  <data name="TaxCaseEducation" xml:space="preserve"><value>Steuerfreier Unterricht (§ 4 Nr. 21)</value></data>
+  <data name="FormatZugferd" xml:space="preserve"><value>E-Rechnung als PDF (ZUGFeRD)</value></data>
+  <data name="FormatXRechnung" xml:space="preserve"><value>E-Rechnung als XML (XRechnung)</value></data>
+  <data name="IntervalMonthly" xml:space="preserve"><value>monatlich</value></data>
+  <data name="IntervalQuarterly" xml:space="preserve"><value>vierteljährlich</value></data>
+  <data name="IntervalHalfYearly" xml:space="preserve"><value>halbjährlich</value></data>
+  <data name="IntervalYearly" xml:space="preserve"><value>jährlich</value></data>
+
+  <!-- Overview -->
+  <data name="Todo" xml:space="preserve"><value>Zu erledigen</value></data>
+  <data name="NothingToDo" xml:space="preserve"><value>Alles erledigt. Keine Rechnung ist überfällig und kein Entwurf offen.</value></data>
+  <data name="TodoOverdueOneDay" xml:space="preserve"><value>Seit einem Tag überfällig</value></data>
+  <data name="TodoOverdueDays" xml:space="preserve"><value>Seit {0} Tagen überfällig</value></data>
+  <data name="TodoLastReminder" xml:space="preserve"><value>zuletzt erinnert am {0}</value></data>
+  <data name="TodoQuoteDraft" xml:space="preserve"><value>Angebot ist noch ein Entwurf</value></data>
+  <data name="TodoInvoiceDraft" xml:space="preserve"><value>Rechnung ist noch ein Entwurf</value></data>
+  <data name="TodoQuoteExpired" xml:space="preserve"><value>Angebot ist abgelaufen</value></data>
+  <data name="TodoQuoteExpires" xml:space="preserve"><value>Angebot gilt nur noch bis {0}</value></data>
+  <data name="NetRevenue" xml:space="preserve"><value>Umsatz netto</value></data>
+  <data name="Outstanding" xml:space="preserve"><value>Noch offen</value></data>
+  <data name="ThereofOverdue" xml:space="preserve"><value>Davon überfällig</value></data>
+  <data name="UnbilledHours" xml:space="preserve"><value>Stunden ohne Rechnung</value></data>
+  <data name="SmallBusinessLimit" xml:space="preserve"><value>Kleinunternehmer-Grenze</value></data>
+  <data name="LimitCurrentYearExceeded" xml:space="preserve"><value>Du liegst über 100.000 €. Die Kleinunternehmerregelung gilt ab diesem Umsatz sofort nicht mehr. Sprich mit deinem Steuerberater und stelle in den Einstellungen um.</value></data>
+  <data name="LimitPreviousYearExceeded" xml:space="preserve"><value>Du liegst über 25.000 €. Ab {0} musst du Umsatzsteuer berechnen. Bei 100.000 € endet die Regelung sofort.</value></data>
+  <data name="LimitRemaining" xml:space="preserve"><value>Noch {0} bis zur Grenze von 25.000 €. Bleibst du darunter, gilt die Regelung auch {1}. Gezählt werden nur Rechnungen aus diesem Programm.</value></data>
+
+  <!-- Lists of invoices and quotes -->
+  <data name="NewQuote" xml:space="preserve"><value>Neues Angebot</value></data>
+  <data name="SaveAsExcel" xml:space="preserve"><value>Als Excel speichern</value></data>
+  <data name="SearchDocumentsHint" xml:space="preserve"><value>Nummer, Kunde oder Betreff</value></data>
+  <data name="DueUntil" xml:space="preserve"><value>bis {0}</value></data>
+  <data name="NothingMatches" xml:space="preserve"><value>Hier passt nichts zur Auswahl.</value></data>
+  <data name="NoQuotesYet" xml:space="preserve"><value>Noch keine Angebote. Ein angenommenes Angebot wird mit einem Klick zur Rechnung.</value></data>
+  <data name="NoInvoicesYet" xml:space="preserve"><value>Noch keine Rechnungen. Klicke links auf „Neue Rechnung“.</value></data>
+  <data name="ExportExcelTitle" xml:space="preserve"><value>Rechnungsliste als Excel</value></data>
+  <data name="InvoiceListSaved" xml:space="preserve"><value>Rechnungsliste gespeichert.</value></data>
+
+  <!-- Issued document -->
+  <data name="InvoiceTitle" xml:space="preserve"><value>Rechnung {0}</value></data>
+  <data name="QuoteTitle" xml:space="preserve"><value>Angebot {0}</value></data>
+  <data name="CancellationTitle" xml:space="preserve"><value>Stornorechnung {0}</value></data>
+  <data name="BackToList" xml:space="preserve"><value>Zurück zur Liste</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Speichern als</value></data>
+  <data name="IssuedOn" xml:space="preserve"><value>Ausgestellt am {0}</value></data>
+  <data name="QuotedOn" xml:space="preserve"><value>Angebot am {0}</value></data>
+  <data name="ValidUntil" xml:space="preserve"><value>Gültig bis {0}</value></data>
+  <data name="DueOn" xml:space="preserve"><value>Fällig am {0}</value></data>
+  <data name="PaidOn" xml:space="preserve"><value>Bezahlt am {0}</value></data>
+  <data name="Cancels" xml:space="preserve"><value>Storniert {0}</value></data>
+  <data name="CancelledBy" xml:space="preserve"><value>Storniert durch {0}</value></data>
+  <data name="ReminderSent" xml:space="preserve"><value>Mahnung am {0}, Frist {1}</value></data>
+  <data name="FirstReminderSent" xml:space="preserve"><value>Zahlungserinnerung am {0}, Frist {1}</value></data>
+  <data name="ReminderFee" xml:space="preserve"><value>Kosten {0}</value></data>
+  <data name="MarkAsPaid" xml:space="preserve"><value>Als bezahlt markieren</value></data>
+  <data name="PaymentReceived" xml:space="preserve"><value>Zahlung eingegangen</value></data>
+  <data name="PaidOnLabel" xml:space="preserve"><value>Bezahlt am</value></data>
+  <data name="UndoPayment" xml:space="preserve"><value>Zahlung zurücknehmen</value></data>
+  <data name="SendByMail" xml:space="preserve"><value>Per E-Mail senden</value></data>
+  <data name="DragFileIntoMail" xml:space="preserve"><value>Ziehe die markierte Datei aus dem Ordner in die E-Mail.</value></data>
+  <data name="WriteFirstReminder" xml:space="preserve"><value>Zahlungserinnerung schreiben</value></data>
+  <data name="WriteReminder" xml:space="preserve"><value>Mahnung schreiben</value></data>
+  <data name="NewDueDate" xml:space="preserve"><value>Neue Frist bis</value></data>
+  <data name="ReminderFeeLabel" xml:space="preserve"><value>Mahnkosten (€)</value></data>
+  <data name="ReminderFeeInvalid" xml:space="preserve"><value>Die Mahnkosten sind keine gültige Zahl.</value></data>
+  <data name="CreatePdf" xml:space="preserve"><value>PDF erstellen</value></data>
+  <data name="LetterSaved" xml:space="preserve"><value>Schreiben gespeichert.</value></data>
+  <data name="ConvertToInvoice" xml:space="preserve"><value>In Rechnung umwandeln</value></data>
+  <data name="QuoteWasRejected" xml:space="preserve"><value>Angebot wurde abgelehnt</value></data>
+  <data name="CopyAsDraft" xml:space="preserve"><value>Kopie als neuer Entwurf</value></data>
+  <data name="CancelInvoice" xml:space="preserve"><value>Stornieren</value></data>
+  <data name="KeepInvoice" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="CancelInvoiceQuestion" xml:space="preserve"><value>{0} stornieren?</value></data>
+  <data name="CancelInvoiceHint" xml:space="preserve"><value>Es entsteht eine Stornorechnung mit eigener Nummer. Schicke sie auch dem Kunden. Danach kannst du die Rechnung kopieren und richtig neu ausstellen.</value></data>
+  <data name="EditIssuedQuestion" xml:space="preserve"><value>{0} bearbeiten?</value></data>
+  <data name="EditIssuedHint" xml:space="preserve"><value>Eine ausgestellte Rechnung darf nicht einfach überschrieben werden. Deshalb wird sie storniert, und du bearbeitest eine neue Fassung mit gleichem Inhalt. Diese bekommt beim Ausstellen eine neue Nummer.&#13;
+&#13;
+Hat der Kunde die alte Rechnung schon, schicke ihm auch das Storno.</value></data>
+  <data name="CancelAndEdit" xml:space="preserve"><value>Stornieren und bearbeiten</value></data>
+  <data name="CancelledNewVersion" xml:space="preserve"><value>{0} ist storniert. Hier ist die neue Fassung.</value></data>
+  <data name="OpenCancellation" xml:space="preserve"><value>Storno öffnen</value></data>
+  <data name="DocumentSaved" xml:space="preserve"><value>{0} ist gespeichert.</value></data>
+  <data name="DocumentIssued" xml:space="preserve"><value>{0} ist ausgestellt.</value></data>
+  <data name="FormatNotPossible" xml:space="preserve"><value>Dieses Format geht hier nicht</value></data>
+  <data name="FormatNotPossibleHint" xml:space="preserve"><value>Die Rechnung ist schon ausgestellt. Um die Angaben zu ergänzen, storniere sie und stelle sie neu aus.</value></data>
+
+  <!-- Editor -->
+  <data name="WriteInvoice" xml:space="preserve"><value>Rechnung schreiben</value></data>
+  <data name="WriteQuote" xml:space="preserve"><value>Angebot schreiben</value></data>
+  <data name="TemplateHeading" xml:space="preserve"><value>Vorlage „{0}“</value></data>
+  <data name="SaveTemplate" xml:space="preserve"><value>Vorlage speichern</value></data>
+  <data name="TemplateSaved" xml:space="preserve"><value>Vorlage gespeichert.</value></data>
+  <data name="CreateQuote" xml:space="preserve"><value>Angebot erstellen</value></data>
+  <data name="IssueInvoice" xml:space="preserve"><value>Rechnung ausstellen</value></data>
+  <data name="Issue" xml:space="preserve"><value>Ausstellen</value></data>
+  <data name="Mode" xml:space="preserve"><value>Modus</value></data>
+  <data name="ModeSimple" xml:space="preserve"><value>Einfach</value></data>
+  <data name="ModeExpert" xml:space="preserve"><value>Experte</value></data>
+  <data name="Preview" xml:space="preserve"><value>Vorschau</value></data>
+  <data name="StepCustomer" xml:space="preserve"><value>1  Kunde</value></data>
+  <data name="StepLines" xml:space="preserve"><value>2  Positionen</value></data>
+  <data name="StepDates" xml:space="preserve"><value>3  Datum und Texte</value></data>
+  <data name="StepCheck" xml:space="preserve"><value>4  Prüfen</value></data>
+  <data name="InvoiceForWhom" xml:space="preserve"><value>Für wen ist die Rechnung?</value></data>
+  <data name="QuoteForWhom" xml:space="preserve"><value>Für wen ist das Angebot?</value></data>
+  <data name="WhatDoYouBill" xml:space="preserve"><value>Was berechnest du?</value></data>
+  <data name="WhatDoYouOffer" xml:space="preserve"><value>Was bietest du an?</value></data>
+  <data name="IsEverythingCorrect" xml:space="preserve"><value>Stimmt alles?</value></data>
+  <data name="Customer" xml:space="preserve"><value>Kunde</value></data>
+  <data name="YourCompany" xml:space="preserve"><value>Deine Firma</value></data>
+  <data name="ChooseCustomer" xml:space="preserve"><value>Kunde auswählen</value></data>
+  <data name="CustomerFieldName" xml:space="preserve"><value>Kunde: {0}</value></data>
+  <data name="NoCustomerYet" xml:space="preserve"><value>Noch kein Kunde</value></data>
+  <data name="CustomerMissing" xml:space="preserve"><value>Kunde fehlt</value></data>
+  <data name="ChooseOrCreateCustomer" xml:space="preserve"><value>Wähle einen Kunden aus oder lege einen neuen an</value></data>
+  <data name="VatIdAndBuyerReference" xml:space="preserve"><value>USt-IdNr. und Leitweg-ID</value></data>
+  <data name="CustomerVatId" xml:space="preserve"><value>USt-IdNr. des Kunden</value></data>
+  <data name="Lines" xml:space="preserve"><value>Positionen</value></data>
+  <data name="NoLineYet" xml:space="preserve"><value>Noch keine Position</value></data>
+  <data name="AddLine" xml:space="preserve"><value>Position hinzufügen</value></data>
+  <data name="RemoveLine" xml:space="preserve"><value>Position entfernen</value></data>
+  <data name="Quantity" xml:space="preserve"><value>Menge</value></data>
+  <data name="NetPrice" xml:space="preserve"><value>Preis netto</value></data>
+  <data name="DiscountPercent" xml:space="preserve"><value>Rabatt %</value></data>
+  <data name="Amount" xml:space="preserve"><value>Betrag</value></data>
+  <data name="IncludingVat" xml:space="preserve"><value>inkl. {0} USt.</value></data>
+  <data name="WithoutVat" xml:space="preserve"><value>ohne USt.</value></data>
+  <data name="DateAndPayment" xml:space="preserve"><value>Datum und Zahlung</value></data>
+  <data name="DateAndValidity" xml:space="preserve"><value>Datum und Gültigkeit</value></data>
+  <data name="DatesAndTexts" xml:space="preserve"><value>Datum und Texte</value></data>
+  <data name="InvoiceDate" xml:space="preserve"><value>Rechnungsdatum</value></data>
+  <data name="QuoteDate" xml:space="preserve"><value>Angebotsdatum</value></data>
+  <data name="ServiceFrom" xml:space="preserve"><value>Leistung am / von</value></data>
+  <data name="ServiceTo" xml:space="preserve"><value>Leistung bis (optional)</value></data>
+  <data name="PayableInDays" xml:space="preserve"><value>Zahlbar in Tagen</value></data>
+  <data name="ValidForDays" xml:space="preserve"><value>Gültig in Tagen</value></data>
+  <data name="TaxCase" xml:space="preserve"><value>Steuerfall</value></data>
+  <data name="SmallBusinessNote" xml:space="preserve"><value>Kleinunternehmer nach § 19 UStG: Es wird keine Umsatzsteuer ausgewiesen, der Pflichthinweis steht automatisch auf der Rechnung.</value></data>
+  <data name="Texts" xml:space="preserve"><value>Texte</value></data>
+  <data name="Subject" xml:space="preserve"><value>Betreff (optional)</value></data>
+  <data name="Introduction" xml:space="preserve"><value>Einleitung</value></data>
+  <data name="ClosingText" xml:space="preserve"><value>Schlusstext (optional)</value></data>
+  <data name="Output" xml:space="preserve"><value>Ausgabe</value></data>
+  <data name="OutputFormat" xml:space="preserve"><value>Ausgabeformat</value></data>
+  <data name="InformationMissing" xml:space="preserve"><value>Es fehlen noch Angaben</value></data>
+  <data name="Complete" xml:space="preserve"><value>Ergänzen</value></data>
+  <data name="OpenSettings" xml:space="preserve"><value>Einstellungen öffnen</value></data>
+  <data name="IssueInvoiceQuestion" xml:space="preserve"><value>Rechnung ausstellen?</value></data>
+  <data name="IssueInvoiceHint" xml:space="preserve"><value>{0} erhält eine Rechnung über {1}. Danach ist sie gesperrt und kann nur noch storniert werden.</value></data>
+  <data name="CreateQuoteQuestion" xml:space="preserve"><value>Angebot erstellen?</value></data>
+  <data name="CreateQuoteHint" xml:space="preserve"><value>{0} erhält ein Angebot über {1}.</value></data>
+  <data name="PleaseNote" xml:space="preserve"><value>Bitte beachten:</value></data>
+  <data name="DeleteDraft" xml:space="preserve"><value>Entwurf löschen</value></data>
+  <data name="DeleteDraftQuestion" xml:space="preserve"><value>Entwurf löschen?</value></data>
+  <data name="DeleteDraftHint" xml:space="preserve"><value>Der Entwurf wird endgültig entfernt.</value></data>
+
+  <!-- Assistant and dictation -->
+  <data name="DescribeInvoice" xml:space="preserve"><value>Rechnung in eigenen Worten beschreiben</value></data>
+  <data name="PromptExample" xml:space="preserve"><value>Zum Beispiel: Rechnung an Bäckerei Schmidt, 3 Stunden Montage zu 65 Euro, zahlbar in 10 Tagen</value></data>
+  <data name="FillIn" xml:space="preserve"><value>Eintragen</value></data>
+  <data name="Dictate" xml:space="preserve"><value>Diktieren</value></data>
+  <data name="AssistantWorking" xml:space="preserve"><value>Ich trage das ein …</value></data>
+  <data name="AssistantAnswerUnusable" xml:space="preserve"><value>Die Antwort der KI ließ sich nicht übernehmen. Versuche es noch einmal.</value></data>
+  <data name="ChangeUndone" xml:space="preserve"><value>Die letzte Änderung ist zurückgenommen.</value></data>
+  <data name="DownloadSpeechModelQuestion" xml:space="preserve"><value>Spracherkennung laden?</value></data>
+  <data name="DownloadSpeechModelHint" xml:space="preserve"><value>Zum Diktieren wird einmalig ein Sprachmodell geladen (rund 190 MB). Danach läuft die Erkennung ohne Internet auf diesem PC.</value></data>
+  <data name="Download" xml:space="preserve"><value>Laden</value></data>
+  <data name="DownloadingSpeechModel" xml:space="preserve"><value>Sprachmodell wird geladen: {0}</value></data>
+  <data name="SpeechModelIncomplete" xml:space="preserve"><value>Das Sprachmodell wurde nicht vollständig geladen. Versuche es noch einmal.</value></data>
+  <data name="MicrophoneNotFound" xml:space="preserve"><value>Kein Mikrofon gefunden. Schließe eines an und erlaube den Zugriff unter Windows-Einstellungen &gt; Datenschutz &gt; Mikrofon.</value></data>
+  <data name="Listening" xml:space="preserve"><value>Ich höre zu. Klicke auf das rote Symbol, wenn du fertig bist.</value></data>
+  <data name="Transcribing" xml:space="preserve"><value>Ich schreibe mit …</value></data>
+  <data name="NothingUnderstood" xml:space="preserve"><value>Ich habe nichts verstanden. Sprich etwas länger oder näher am Mikrofon.</value></data>
+  <data name="CheckDictation" xml:space="preserve"><value>Stimmt der Text? Dann auf „Eintragen“ klicken.</value></data>
+  <data name="DictationFailed" xml:space="preserve"><value>Das Diktat hat nicht geklappt. Prüfe Internetverbindung und Mikrofon und versuche es noch einmal.</value></data>
+
+  <!-- Customers and articles -->
+  <data name="NewCustomer" xml:space="preserve"><value>Neuer Kunde</value></data>
+  <data name="SearchCustomers" xml:space="preserve"><value>Kunden suchen</value></data>
+  <data name="NoCustomerFound" xml:space="preserve"><value>Kein Kunde gefunden.</value></data>
+  <data name="NoCustomersYet" xml:space="preserve"><value>Noch keine Kunden. Wer eine Rechnung bekommt, wird automatisch gemerkt.</value></data>
+  <data name="CustomerNumber" xml:space="preserve"><value>Kundennummer</value></data>
+  <data name="NameOrCompany" xml:space="preserve"><value>Name oder Firma</value></data>
+  <data name="ContactPerson" xml:space="preserve"><value>Ansprechpartner</value></data>
+  <data name="Street" xml:space="preserve"><value>Straße und Hausnummer</value></data>
+  <data name="Zip" xml:space="preserve"><value>PLZ</value></data>
+  <data name="City" xml:space="preserve"><value>Ort</value></data>
+  <data name="Country" xml:space="preserve"><value>Land</value></data>
+  <data name="Email" xml:space="preserve"><value>E-Mail</value></data>
+  <data name="Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="VatId" xml:space="preserve"><value>USt-IdNr.</value></data>
+  <data name="BuyerReference" xml:space="preserve"><value>Leitweg-ID oder Referenz</value></data>
+  <data name="Notes" xml:space="preserve"><value>Notizen (nur für dich)</value></data>
+  <data name="CustomerNameMissing" xml:space="preserve"><value>Gib zuerst einen Namen ein.</value></data>
+  <data name="CustomerSaved" xml:space="preserve"><value>Kunde gespeichert.</value></data>
+  <data name="DeleteCustomerHint" xml:space="preserve"><value>Der Kunde verschwindet aus der Liste. Ausgestellte Rechnungen behalten seine Daten.</value></data>
+  <data name="Articles" xml:space="preserve"><value>Artikel und Leistungen</value></data>
+  <data name="NewArticle" xml:space="preserve"><value>Neuer Artikel</value></data>
+  <data name="NoArticlesYet" xml:space="preserve"><value>Noch keine Artikel. Was du auf eine Rechnung schreibst, wird samt Preis automatisch gemerkt.</value></data>
+  <data name="Description" xml:space="preserve"><value>Bezeichnung</value></data>
+  <data name="Details" xml:space="preserve"><value>Zusatztext</value></data>
+  <data name="NetPriceEuro" xml:space="preserve"><value>Preis netto (€)</value></data>
+  <data name="Unit" xml:space="preserve"><value>Einheit</value></data>
+  <data name="Vat" xml:space="preserve"><value>USt.</value></data>
+  <data name="ArticleNameMissing" xml:space="preserve"><value>Gib zuerst eine Bezeichnung ein.</value></data>
+  <data name="ArticleSaved" xml:space="preserve"><value>Artikel gespeichert.</value></data>
+  <data name="DeleteArticleHint" xml:space="preserve"><value>Der Artikel verschwindet aus den Vorschlägen. Rechnungen bleiben unverändert.</value></data>
+
+  <!-- Series -->
+  <data name="SeriesIntroduction" xml:space="preserve"><value>Wiederkehrende Rechnungen. Ist eine fällig, legt das Programm beim Start einen Entwurf an, den du nur noch prüfst und ausstellst.</value></data>
+  <data name="NoSeriesYet" xml:space="preserve"><value>Noch keine Serien. Öffne eine Rechnung und wähle dort „Als Serie anlegen“.</value></data>
+  <data name="CreateSeries" xml:space="preserve"><value>Als Serie anlegen</value></data>
+  <data name="SeriesName" xml:space="preserve"><value>Name der Serie</value></data>
+  <data name="SeriesDefaultName" xml:space="preserve"><value>Serie</value></data>
+  <data name="Interval" xml:space="preserve"><value>Rhythmus</value></data>
+  <data name="FirstInvoiceOn" xml:space="preserve"><value>Erste Rechnung am</value></data>
+  <data name="EndsOnOptional" xml:space="preserve"><value>Endet am (optional)</value></data>
+  <data name="SeriesCreated" xml:space="preserve"><value>Serie angelegt.</value></data>
+  <data name="SeriesDraftCreated" xml:space="preserve"><value>Eine Serienrechnung liegt als Entwurf bereit.</value></data>
+  <data name="SeriesDraftsCreated" xml:space="preserve"><value>{0} Serienrechnungen liegen als Entwurf bereit.</value></data>
+  <data name="SeriesPaused" xml:space="preserve"><value>pausiert</value></data>
+  <data name="SeriesEnded" xml:space="preserve"><value>beendet</value></data>
+  <data name="SeriesNext" xml:space="preserve"><value>nächste am {0}</value></data>
+  <data name="SeriesEndsOn" xml:space="preserve"><value>endet am {0}</value></data>
+  <data name="Pause" xml:space="preserve"><value>Pausieren</value></data>
+  <data name="Resume" xml:space="preserve"><value>Fortsetzen</value></data>
+  <data name="DeleteSeries" xml:space="preserve"><value>Serie löschen</value></data>
+  <data name="DeleteSeriesQuestion" xml:space="preserve"><value>Serie „{0}“ löschen?</value></data>
+  <data name="DeleteSeriesHint" xml:space="preserve"><value>Schon erstellte Rechnungen bleiben erhalten.</value></data>
+
+  <!-- Hours -->
+  <data name="Record" xml:space="preserve"><value>Eintragen</value></data>
+  <data name="RecordHours" xml:space="preserve"><value>Stunden eintragen</value></data>
+  <data name="SchoolOrProject" xml:space="preserve"><value>Schule oder Projekt</value></data>
+  <data name="SchoolsAndProjects" xml:space="preserve"><value>Schulen und Projekte</value></data>
+  <data name="Lessons" xml:space="preserve"><value>Unterrichtseinh.</value></data>
+  <data name="HoursExample" xml:space="preserve"><value>Zum Beispiel 1,5 oder 1:30 oder 8:00-9:30</value></data>
+  <data name="HourInputHint" xml:space="preserve"><value>Eingabe als 1,5 oder 1:30 oder 8:00-9:30.</value></data>
+  <data name="LessonInputHint" xml:space="preserve"><value>Eingabe als 2 oder 8:00-9:30. Eine Unterrichtseinheit hat 45 Minuten.</value></data>
+  <data name="NoteOptional" xml:space="preserve"><value>Notiz (optional)</value></data>
+  <data name="TimeLabel" xml:space="preserve"><value>Zeit (1,5 oder 8:00-9:30)</value></data>
+  <data name="TimeNotUnderstood" xml:space="preserve"><value>Schreib die Zeit zum Beispiel als 1,5 oder 8:00-9:30.</value></data>
+  <data name="EnterDate" xml:space="preserve"><value>Gib ein Datum ein, zum Beispiel 3.12.</value></data>
+  <data name="ChooseJob" xml:space="preserve"><value>Wähle zuerst einen Auftrag.</value></data>
+  <data name="EditEntry" xml:space="preserve"><value>Eintrag bearbeiten</value></data>
+  <data name="DeleteEntry" xml:space="preserve"><value>Eintrag löschen</value></data>
+  <data name="DeleteEntryQuestion" xml:space="preserve"><value>Eintrag löschen?</value></data>
+  <data name="NoOpenHours" xml:space="preserve"><value>Keine offenen Stunden. Trage oben ein, wann du gearbeitet hast.</value></data>
+  <data name="NothingHereYet" xml:space="preserve"><value>Hier ist noch nichts.</value></data>
+  <data name="PickForInvoice" xml:space="preserve"><value>Für eine Rechnung auswählen</value></data>
+  <data name="PickEntry" xml:space="preserve"><value>{0} am {1} auswählen</value></data>
+  <data name="EntriesPicked" xml:space="preserve"><value>{0} ausgewählt, {1}</value></data>
+  <data name="PickOneCustomer" xml:space="preserve"><value>Bitte nur Stunden für einen Kunden</value></data>
+  <data name="ClearSelection" xml:space="preserve"><value>Auswahl aufheben</value></data>
+  <data name="CreateInvoice" xml:space="preserve"><value>Rechnung erstellen</value></data>
+  <data name="StillToBill" xml:space="preserve"><value>Noch abzurechnen</value></data>
+  <data name="AllHoursBilled" xml:space="preserve"><value>Alle Stunden sind abgerechnet.</value></data>
+  <data name="BillAll" xml:space="preserve"><value>Alles abrechnen</value></data>
+  <data name="BillAllFor" xml:space="preserve"><value>Alles abrechnen für {0}</value></data>
+  <data name="InvoiceTo" xml:space="preserve"><value>Rechnung an {0}</value></data>
+  <data name="Period" xml:space="preserve"><value>Zeitraum</value></data>
+  <data name="AllOpenHours" xml:space="preserve"><value>Alle offenen Stunden</value></data>
+  <data name="ListDays" xml:space="preserve"><value>Tage, Uhrzeiten und Notizen mit auflisten</value></data>
+  <data name="JobTotal" xml:space="preserve"><value>{0}: {1} {2} zu {3} = {4}</value></data>
+  <data name="CreateDraft" xml:space="preserve"><value>Entwurf erstellen</value></data>
+
+  <!-- Jobs -->
+  <data name="Jobs" xml:space="preserve"><value>Aufträge</value></data>
+  <data name="NewJob" xml:space="preserve"><value>Neuer Auftrag</value></data>
+  <data name="EditJob" xml:space="preserve"><value>Auftrag bearbeiten</value></data>
+  <data name="CreateFirstJobHeading" xml:space="preserve"><value>Lege zuerst einen Auftrag an</value></data>
+  <data name="CreateFirstJobHint" xml:space="preserve"><value>Ein Auftrag ist zum Beispiel eine Schule oder ein Programmierprojekt. Jeder hat seinen eigenen Stundensatz.</value></data>
+  <data name="AddJob" xml:space="preserve"><value>Auftrag anlegen</value></data>
+  <data name="AllJobsClosed" xml:space="preserve"><value>Alle Aufträge sind abgeschlossen. Lege einen neuen an.</value></data>
+  <data name="UnknownJob" xml:space="preserve"><value>Unbekannter Auftrag</value></data>
+  <data name="JobClosed" xml:space="preserve"><value>abgeschlossen</value></data>
+  <data name="RatePerUnit" xml:space="preserve"><value>{0} je {1}</value></data>
+  <data name="InvoiceGoesTo" xml:space="preserve"><value>Rechnung geht an</value></data>
+  <data name="CustomerName" xml:space="preserve"><value>Name des Kunden</value></data>
+  <data name="ActivityLabel" xml:space="preserve"><value>Leistung auf der Rechnung (z. B. Unterricht, Programmierung)</value></data>
+  <data name="RateNet" xml:space="preserve"><value>Satz netto (€)</value></data>
+  <data name="PerUnit" xml:space="preserve"><value>je</value></data>
+  <data name="UnitHour" xml:space="preserve"><value>Stunde (60 Min.)</value></data>
+  <data name="UnitLesson" xml:space="preserve"><value>Unterrichtseinheit (45 Min.)</value></data>
+  <data name="TaxFreeTeaching" xml:space="preserve"><value>Steuerfreier Unterricht (§ 4 Nr. 21 UStG)</value></data>
+  <data name="TaxFreeTeachingHint" xml:space="preserve"><value>Nur wenn die Voraussetzungen erfüllt sind, zum Beispiel mit Bescheinigung der Schule. Frag im Zweifel deinen Steuerberater.</value></data>
+  <data name="CloseJob" xml:space="preserve"><value>Abgeschlossen, nicht mehr zur Auswahl anbieten</value></data>
+  <data name="JobNameMissing" xml:space="preserve"><value>Gib der Schule oder dem Projekt einen Namen.</value></data>
+  <data name="JobCustomerMissing" xml:space="preserve"><value>Wähle, an wen die Rechnung geht.</value></data>
+  <data name="NewCustomerIncomplete" xml:space="preserve"><value>Für den neuen Kunden fehlen noch Angaben.</value></data>
+  <data name="ActivityMissing" xml:space="preserve"><value>Gib an, was du leistest. Das muss auf der Rechnung stehen.</value></data>
+  <data name="RateInvalid" xml:space="preserve"><value>Gib den Satz als Zahl ein, zum Beispiel 32,50.</value></data>
+
+  <!-- Setup -->
+  <data name="WelcomeHeading" xml:space="preserve"><value>Willkommen. Richte zuerst deine Firma ein.</value></data>
+  <data name="WelcomeHint" xml:space="preserve"><value>Diese Angaben stehen auf jeder Rechnung. Du kannst sie später jederzeit ändern.</value></data>
+  <data name="FinishSetup" xml:space="preserve"><value>Fertig, loslegen</value></data>
+  <data name="SetupFinished" xml:space="preserve"><value>Alles eingerichtet. Du kannst die erste Rechnung schreiben.</value></data>
+  <data name="SetupCompany" xml:space="preserve"><value>1  Firma</value></data>
+  <data name="SetupCompanyQuestion" xml:space="preserve"><value>Wie heißt deine Firma?</value></data>
+  <data name="SetupLogo" xml:space="preserve"><value>2  Logo</value></data>
+  <data name="SetupLogoQuestion" xml:space="preserve"><value>Wie sehen deine Rechnungen aus?</value></data>
+  <data name="SetupTax" xml:space="preserve"><value>3  Steuer</value></data>
+  <data name="SetupTaxQuestion" xml:space="preserve"><value>Wie wirst du besteuert?</value></data>
+  <data name="SetupBank" xml:space="preserve"><value>4  Bank</value></data>
+  <data name="SetupBankQuestion" xml:space="preserve"><value>Wohin sollen Kunden zahlen?</value></data>
+  <data name="SetupInvoices" xml:space="preserve"><value>5  Rechnungen</value></data>
+  <data name="SetupInvoicesQuestion" xml:space="preserve"><value>Wie nummerierst du deine Rechnungen?</value></data>
+  <data name="SetupExtras" xml:space="preserve"><value>6  Extras</value></data>
+  <data name="SetupExtrasQuestion" xml:space="preserve"><value>Möchtest du Rechnungen auch diktieren? (optional)</value></data>
+
+  <!-- Settings -->
+  <data name="TabCompany" xml:space="preserve"><value>Firma</value></data>
+  <data name="TabLogo" xml:space="preserve"><value>Logo</value></data>
+  <data name="TabTax" xml:space="preserve"><value>Steuer</value></data>
+  <data name="TabBank" xml:space="preserve"><value>Bank</value></data>
+  <data name="TabAssistant" xml:space="preserve"><value>KI</value></data>
+  <data name="TabApp" xml:space="preserve"><value>Programm</value></data>
+  <data name="SettingsSaved" xml:space="preserve"><value>Einstellungen gespeichert.</value></data>
+  <data name="CompanyName" xml:space="preserve"><value>Firmenname</value></data>
+  <data name="Tagline" xml:space="preserve"><value>Zusatz unter dem Namen (optional, z. B. Softwareentwicklung)</value></data>
+  <data name="Owner" xml:space="preserve"><value>Inhaber oder Ansprechpartner</value></data>
+  <data name="Website" xml:space="preserve"><value>Internetseite (optional)</value></data>
+  <data name="CommercialRegister" xml:space="preserve"><value>Handelsregister (nur wenn eingetragen)</value></data>
+  <data name="LogoAndColor" xml:space="preserve"><value>Logo und Farbe</value></data>
+  <data name="ChooseLogo" xml:space="preserve"><value>Logo auswählen</value></data>
+  <data name="CompanyColor" xml:space="preserve"><value>Firmenfarbe</value></data>
+  <data name="CustomColor" xml:space="preserve"><value>Eigene Farbe (Hex)</value></data>
+  <data name="ColorInvalid" xml:space="preserve"><value>Die Farbe ist kein gültiger Hex-Wert wie #2456B8</value></data>
+  <data name="Pictures" xml:space="preserve"><value>Bilder</value></data>
+  <data name="PictureUnreadable" xml:space="preserve"><value>Dieses Bild lässt sich nicht lesen. Nimm eine PNG- oder JPG-Datei.</value></data>
+  <data name="SmallBusiness" xml:space="preserve"><value>Ich bin Kleinunternehmer nach § 19 UStG</value></data>
+  <data name="SmallBusinessHint" xml:space="preserve"><value>Dann berechnet das Programm keine Umsatzsteuer und setzt den Pflichthinweis auf jede Rechnung. Voraussetzung: höchstens 25.000 € Umsatz im Vorjahr und 100.000 € im laufenden Jahr. Normale PDF-Rechnungen reichen für dich immer, E-Rechnungen kannst du trotzdem ausstellen.</value></data>
+  <data name="TaxNumber" xml:space="preserve"><value>Steuernummer</value></data>
+  <data name="VatIdIfAvailable" xml:space="preserve"><value>USt-IdNr. (falls vorhanden)</value></data>
+  <data name="BankAccount" xml:space="preserve"><value>Bankverbindung</value></data>
+  <data name="BicOptional" xml:space="preserve"><value>BIC (optional)</value></data>
+  <data name="BankOptional" xml:space="preserve"><value>Bank (optional)</value></data>
+  <data name="IbanHint" xml:space="preserve"><value>Für E-Rechnungen ist die IBAN Pflicht. Sie steht auf jeder Rechnung, damit der Kunde weiß, wohin er zahlt.</value></data>
+  <data name="ShowQrCode" xml:space="preserve"><value>QR-Code zum Bezahlen per Banking-App auf die Rechnung drucken</value></data>
+  <data name="InvoicePattern" xml:space="preserve"><value>Muster der Rechnungsnummer</value></data>
+  <data name="QuotePattern" xml:space="preserve"><value>Muster der Angebotsnummer</value></data>
+  <data name="NextCounter" xml:space="preserve"><value>Nächster Zähler</value></data>
+  <data name="NextInvoiceNumber" xml:space="preserve"><value>Nächste Rechnung heißt</value></data>
+  <data name="NextNumberInvalid" xml:space="preserve"><value>Der nächste Zähler muss eine Zahl ab 1 sein</value></data>
+  <data name="DefaultFormat" xml:space="preserve"><value>Übliches Format</value></data>
+  <data name="PatternHint" xml:space="preserve"><value>Platzhalter: {YYYY} Jahr, {MM} Monat, {NNNN} Zähler. Steigst du mitten im Jahr um, trage beim Zähler die nächste freie Nummer ein.</value></data>
+  <data name="AssistantInput" xml:space="preserve"><value>KI-Eingabe</value></data>
+  <data name="AssistantHint" xml:space="preserve"><value>Damit du Rechnungen in eigenen Worten schreiben oder diktieren kannst, brauchst du einen kostenlosen Schlüssel von Google Gemini. Er wird verschlüsselt auf diesem PC gespeichert. Dein Text, der aktuelle Entwurf, Kundennamen mit Ort und deine Artikel gehen zur Verarbeitung an Google. Bankdaten und Adressen der Kundenliste bleiben hier.</value></data>
+  <data name="Key" xml:space="preserve"><value>Schlüssel</value></data>
+  <data name="KeySaved" xml:space="preserve"><value>Schlüssel (gespeichert, zum Ersetzen neuen eintragen)</value></data>
+  <data name="Model" xml:space="preserve"><value>Modell</value></data>
+  <data name="Test" xml:space="preserve"><value>Testen</value></data>
+  <data name="GetKey" xml:space="preserve"><value>Schlüssel holen</value></data>
+  <data name="KeyRemoved" xml:space="preserve"><value>Schlüssel entfernt. Die KI-Eingabe ist ausgeblendet.</value></data>
+  <data name="TestingKey" xml:space="preserve"><value>Ich teste den Schlüssel …</value></data>
+  <data name="KeyTestPrompt" xml:space="preserve"><value>2 Stunden Beratung zu 50 Euro</value></data>
+  <data name="KeyWorks" xml:space="preserve"><value>Der Schlüssel funktioniert.</value></data>
+  <data name="ModelUnsuitable" xml:space="preserve"><value>Der Schlüssel funktioniert, aber das Modell versteht die Aufgabe nicht richtig. Probiere ein anderes Modell.</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Aussehen</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Wie Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Hell</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="OutputFolder" xml:space="preserve"><value>Ablageordner</value></data>
+  <data name="ChooseOutputFolder" xml:space="preserve"><value>Ordner für fertige Rechnungen</value></data>
+  <data name="ArticlesShort" xml:space="preserve"><value>Artikel</value></data>
+  <data name="SavedArticles" xml:space="preserve"><value>Gemerkte Artikel und Leistungen</value></data>
+  <data name="Backup" xml:space="preserve"><value>Sicherung</value></data>
+  <data name="SaveBackup" xml:space="preserve"><value>Sicherung speichern</value></data>
+  <data name="BackupSaved" xml:space="preserve"><value>Sicherung gespeichert.</value></data>
+  <data name="BackupFailed" xml:space="preserve"><value>Windows lässt das Speichern dort nicht zu. Wähle einen anderen Ordner oder einen USB-Stick.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Wiederherstellen</value></data>
+  <data name="RestoreBackup" xml:space="preserve"><value>Sicherung wiederherstellen</value></data>
+  <data name="ChooseBackup" xml:space="preserve"><value>Sicherung auswählen</value></data>
+  <data name="NotABackup" xml:space="preserve"><value>Diese Datei ist keine Sicherung von Meine Rechnungen.</value></data>
+  <data name="RestoreQuestion" xml:space="preserve"><value>Sicherung wiederherstellen?</value></data>
+  <data name="RestoreHint" xml:space="preserve"><value>Alle aktuellen Daten werden durch den Stand der Sicherung ersetzt. Der jetzige Stand wird vorher als eigene Datei in {0} abgelegt.</value></data>
+  <data name="BackupRestored" xml:space="preserve"><value>Sicherung wiederhergestellt.</value></data>
+</root>

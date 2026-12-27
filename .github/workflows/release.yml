@@ -1,0 +1,30 @@
+# Publishes the app as a single EXE whenever a version tag such as v1.0.0 is pushed.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 9.0.x
+      - run: dotnet test --configuration Release
+      - name: Publish single-file EXE
+        shell: bash
+        run: dotnet publish src/EInvoice.Desktop --configuration Release -p:PublishSingleFile=true -p:Version="${GITHUB_REF_NAME#v}" --output dist
+      - name: Create GitHub release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum EInvoice.exe > EInvoice.exe.sha256
+          gh release create "$GITHUB_REF_NAME" EInvoice.exe EInvoice.exe.sha256 --verify-tag --generate-notes
