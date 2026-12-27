@@ -57,8 +57,8 @@
   <data name="NoHoursSelected" xml:space="preserve"><value>No hours are selected.</value></data>
   <data name="HoursAlreadyBilled" xml:space="preserve"><value>Some of the hours have already been billed.</value></data>
   <data name="HoursNeedOneCustomer" xml:space="preserve"><value>An invoice always goes to a single customer.</value></data>
-  <data name="HoursMixTaxCases" xml:space="preserve"><value>VAT-exempt and taxable jobs need separate invoices.</value></data>
-  <data name="JobCustomerDeleted" xml:space="preserve"><value>The customer of this job has been deleted. Choose another one for the job.</value></data>
+  <data name="HoursMixTaxCases" xml:space="preserve"><value>VAT-exempt and taxable projects need separate invoices.</value></data>
+  <data name="JobCustomerDeleted" xml:space="preserve"><value>The customer of this project has been deleted. Choose another one for the project.</value></data>
 
   <!-- AI assistant -->
   <data name="AssistantCannotChangeIssued" xml:space="preserve"><value>The AI cannot change issued documents.</value></data>

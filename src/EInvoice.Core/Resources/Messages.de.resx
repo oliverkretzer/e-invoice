@@ -57,8 +57,8 @@
   <data name="NoHoursSelected" xml:space="preserve"><value>Es sind keine Stunden ausgewählt.</value></data>
   <data name="HoursAlreadyBilled" xml:space="preserve"><value>Ein Teil der Stunden ist schon abgerechnet.</value></data>
   <data name="HoursNeedOneCustomer" xml:space="preserve"><value>Eine Rechnung geht immer an einen Kunden.</value></data>
-  <data name="HoursMixTaxCases" xml:space="preserve"><value>Steuerfreie und steuerpflichtige Aufträge brauchen getrennte Rechnungen.</value></data>
-  <data name="JobCustomerDeleted" xml:space="preserve"><value>Der Kunde dieses Auftrags ist gelöscht. Wähle beim Auftrag einen anderen.</value></data>
+  <data name="HoursMixTaxCases" xml:space="preserve"><value>Steuerfreie und steuerpflichtige Projekte brauchen getrennte Rechnungen.</value></data>
+  <data name="JobCustomerDeleted" xml:space="preserve"><value>Der Kunde dieses Projekts ist gelöscht. Wähle beim Projekt einen anderen.</value></data>
 
   <!-- AI assistant -->
   <data name="AssistantCannotChangeIssued" xml:space="preserve"><value>Ausgestellte Belege kann die KI nicht ändern.</value></data>

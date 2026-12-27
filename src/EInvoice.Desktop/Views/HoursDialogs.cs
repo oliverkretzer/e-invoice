@@ -64,8 +64,9 @@ internal static class HoursDialogs
     }
 
     /// <summary>Lets the user choose period and jobs.</summary>
+    /// <param name="onlyJobId">The only job that is ticked at first; null ticks all.</param>
     /// <returns>The new draft, or null if the user cancelled.</returns>
-    public static async Task<BillingDocument?> BillCustomerAsync(string customerName, Dictionary<Guid, Job> jobs)
+    public static async Task<BillingDocument?> BillCustomerAsync(string customerName, Dictionary<Guid, Job> jobs, Guid? onlyJobId)
     {
         var open = App.Hours.OpenEntries().Where(e => jobs.ContainsKey(e.JobId)).ToList();
         var months = open.Select(e => MonthOf(e.Date)).Distinct().OrderDescending().ToList();
@@ -90,7 +91,7 @@ internal static class HoursDialogs
                 var total = Money.Round(quantity * group.Key.Rate);
                 var text = Strings.JobTotal.With(group.Key.Label(), German.Number(quantity), group.Key.Unit, German.Euro(group.Key.Rate), German.Euro(total));
                 var label = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = text };
-                jobBoxes.Children.Add(new CheckBox { Tag = group.Key.Id, IsChecked = true, FontSize = 14, Content = label });
+                jobBoxes.Children.Add(new CheckBox { Tag = group.Key.Id, IsChecked = onlyJobId == null || group.Key.Id == onlyJobId, FontSize = 14, Content = label });
             }
         }
 

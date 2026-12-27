@@ -15,7 +15,7 @@ e-invoices (ZUGFeRD and XRechnung), and keeps all data on your own PC.
   intra-community supply, services to businesses outside the EU and tax-exempt teaching (§ 4 No. 21 UStG)
 - **Issued means locked**: invoices are numbered when they are issued and can only be corrected by a cancellation
 - **Payments**: QR code for banking apps, overdue list, payment reminders with fees
-- **Time tracking** per job, billed per customer with one click
+- **Time tracking** by customer and project, billed per customer with one click
 - **Recurring invoices** that show up as drafts when they are due
 - **AI input (optional)**: describe an invoice in your own words, typed or dictated in German
 - **Excel export** per year: invoices, payments received and VAT per month and quarter
