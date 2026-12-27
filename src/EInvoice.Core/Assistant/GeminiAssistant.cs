@@ -139,7 +139,7 @@ public class GeminiAssistant(HttpClient http, string apiKey, string model = Gemi
         - Only if the price is explicitly given as gross or including VAT, set price_is_gross to true and return the price unchanged. Never convert prices yourself.
         - Allowed units: {string.Join(", ", Units.All)}. vat_rate is 19, 7 or 0; if not specified, 19.
         - Dates as YYYY-MM-DD, relative to "today". For a period use service_from and service_to, for a single day only service_from. "days" is the payment term in days, for quotes the validity.
-        - tax_case only if explicitly indicated: ReverseCharge (§ 13b UStG), IntraCommunity (intra-Community supply) or Education (VAT-exempt teaching, § 4 No. 21 UStG), or Normal if the input says that the tax case of the draft does not apply; otherwise omit it.
+        - tax_case only if explicitly indicated: ReverseCharge (§ 13b UStG), IntraCommunity (intra-Community supply), Education (VAT-exempt teaching, § 4 No. 21 UStG) or ThirdCountryService (service to a business outside the EU, not taxable in Germany), or Normal if the input says that the tax case of the draft does not apply; otherwise omit it.
         - Do not make anything up. Omit missing information.
         - All texts for the document itself (line names, details, title, intro, closing) are in German.
         - "reply": one or two short sentences in {CultureInfo.CurrentUICulture.EnglishName} about what you filled in and what is still missing. Do not mention totals you calculated yourself.

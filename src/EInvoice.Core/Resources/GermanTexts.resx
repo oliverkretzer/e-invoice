@@ -87,6 +87,7 @@
   <data name="NoteReverseCharge" xml:space="preserve"><value>Steuerschuldnerschaft des Leistungsempfängers.</value></data>
   <data name="NoteIntraCommunity" xml:space="preserve"><value>Steuerfreie innergemeinschaftliche Lieferung.</value></data>
   <data name="NoteEducation" xml:space="preserve"><value>Umsatzsteuerfrei nach § 4 Nr. 21 UStG (Schul- und Bildungsleistung).</value></data>
+  <data name="NoteThirdCountryService" xml:space="preserve"><value>In Deutschland nicht steuerbare Leistung (§ 3a Abs. 2 UStG).</value></data>
 
   <!-- Word -->
   <data name="WordServicePeriod" xml:space="preserve"><value>Leistung: {0} bis {1}</value></data>
@@ -117,6 +118,7 @@
   <data name="ExcelTaxReverseCharge" xml:space="preserve"><value>§ 13b Reverse Charge</value></data>
   <data name="ExcelTaxIntraCommunity" xml:space="preserve"><value>Innergem. Lieferung</value></data>
   <data name="ExcelTaxEducation" xml:space="preserve"><value>Steuerfrei § 4 Nr. 21</value></data>
+  <data name="ExcelTaxThirdCountry" xml:space="preserve"><value>Nicht steuerbar (Drittland)</value></data>
   <data name="ExcelStatusOpen" xml:space="preserve"><value>Offen</value></data>
   <data name="ExcelStatusPaid" xml:space="preserve"><value>Bezahlt</value></data>
   <data name="ExcelStatusCancelled" xml:space="preserve"><value>Storniert</value></data>

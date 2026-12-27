@@ -167,8 +167,9 @@ public class BillingServiceTests : StoreTestBase
         Store.Save(TestData.Company(smallBusiness: true));
         var teaching = Draft();
         teaching.TaxCase = TaxCase.Education;
-        Billing.Issue(teaching);
+        Billing.SetPaid(Billing.Issue(teaching).Document, Today);
         var other = Billing.Issue(Draft()).Document;
+        Billing.SetPaid(other, Today);
         var net = TaxRules.Calculate(other, other.Seller!).Net;
 
         Assert.Equal(net, Billing.SmallBusinessRevenue(Today.Year));
@@ -194,5 +195,20 @@ public class BillingServiceTests : StoreTestBase
         SaveTeachingCompany();
 
         Assert.Equal(TaxCase.Normal, Billing.CopyAs(original, DocumentKind.Invoice).TaxCase);
+    }
+
+    [Fact]
+    public void The_small_business_limit_counts_payments_in_the_year_they_arrive()
+    {
+        Store.Save(TestData.Company(smallBusiness: true));
+        var invoice = Billing.Issue(Draft()).Document;
+        Assert.Equal(0, Billing.SmallBusinessRevenue(2026));
+
+        Billing.SetPaid(invoice, new(2027, 1, 5));
+
+        Assert.Equal(0, Billing.SmallBusinessRevenue(2026));
+        Assert.Equal(TaxRules.Calculate(invoice, invoice.Seller!).Net, Billing.SmallBusinessRevenue(2027));
+        Billing.Cancel(invoice);
+        Assert.Equal(0, Billing.SmallBusinessRevenue(2027));
     }
 }

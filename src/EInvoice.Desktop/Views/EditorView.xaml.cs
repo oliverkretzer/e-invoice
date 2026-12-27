@@ -170,7 +170,7 @@ public partial class EditorView : UserControl, ILeaveAware
         ElementExtensions.CommitFocusedField();
         if (series != null)
         {
-            App.Store.Save(series);
+            App.Billing.SaveTemplate(series);
             App.Shell.Go(Section.Series);
             App.Shell.Toast(Strings.TemplateSaved);
             return;
@@ -196,13 +196,30 @@ public partial class EditorView : UserControl, ILeaveAware
             CurrentStep = FirstOpenStep();
     }
 
-    private Task<bool> ConfirmIssueAsync(List<Issue> hints)
+    /// <summary>Asks before issuing. A draft with an older date can be changed to today, because the payment term starts with it.</summary>
+    private async Task<bool> ConfirmIssueAsync(List<Issue> hints)
     {
         var text = (isQuote ? Strings.CreateQuoteHint : Strings.IssueInvoiceHint).With(document.Buyer.Name, Total.Text);
         if (hints.Count > 0)
             text += $"\n\n{Strings.PleaseNote}\n{BulletList(hints)}";
-        return App.Shell.AskAsync(
-            isQuote ? Strings.CreateQuoteQuestion : Strings.IssueInvoiceQuestion, text, isQuote ? Strings.Create : Strings.Issue);
+        bool isBackdated = document.IssueDate < App.Today;
+        var useToday = new CheckBox { Content = Strings.UseToday.With(German.Date(App.Today)), IsChecked = true };
+        object body = !isBackdated ? text : new DialogForm()
+            .Add(new TextBlock
+            {
+                Text = $"{text}\n\n{Strings.IssueDateInPast.With(German.Date(document.IssueDate))}",
+                TextWrapping = TextWrapping.Wrap,
+                LineHeight = 21,
+            })
+            .Add(useToday);
+        if (!await App.Shell.AskAsync(
+            isQuote ? Strings.CreateQuoteQuestion : Strings.IssueInvoiceQuestion, body, isQuote ? Strings.Create : Strings.Issue))
+        {
+            return false;
+        }
+        if (isBackdated && useToday.IsChecked == true)
+            document.IssueDate = App.Today;
+        return true;
     }
 
     private void Issue()

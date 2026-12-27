@@ -378,6 +378,11 @@ public partial class SettingsView : UserControl
             App.Shell.Toast(Strings.NotABackup);
             return;
         }
+        if (Store.IsNewer(dialog.FileName))
+        {
+            App.Shell.Toast(Strings.BackupIsNewer);
+            return;
+        }
         if (!await App.Shell.AskAsync(Strings.RestoreQuestion, Strings.RestoreHint.With(AppPaths.DataDirectory), Strings.Restore, isDanger: true))
             return;
 

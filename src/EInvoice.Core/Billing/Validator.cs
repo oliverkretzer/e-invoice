@@ -105,13 +105,16 @@ public static partial class Validator
     {
         if (!TaxRules.IsAllowed(document.TaxCase, seller))
             issues.Add(new("TaxCase", Messages.TaxCaseSmallBusiness));
-        if (document.TaxCase != TaxCase.Education)
+        if (document.TaxCase is TaxCase.ReverseCharge or TaxCase.IntraCommunity)
         {
             Require(issues, seller.VatId, "Company.VatId", Messages.TaxCaseNeedsOwnVatId);
             Require(issues, document.Buyer.VatId, "Buyer.VatId", Messages.TaxCaseNeedsBuyerVatId);
         }
-        if (document.TaxCase == TaxCase.IntraCommunity && document.Buyer.CountryCode == "DE")
+        var country = document.Buyer.CountryCode;
+        if (document.TaxCase == TaxCase.IntraCommunity && (country == "DE" || !Countries.IsInEu(country)))
             issues.Add(new("Buyer.CountryCode", Messages.IntraCommunityNeedsForeignBuyer));
+        if (document.TaxCase == TaxCase.ThirdCountryService && Countries.IsInEu(country))
+            issues.Add(new("Buyer.CountryCode", Messages.ThirdCountryNeedsBuyerOutsideEu));
     }
 
     private static void CheckFormat(List<Issue> issues, Customer buyer, Company seller, OutputFormat format)

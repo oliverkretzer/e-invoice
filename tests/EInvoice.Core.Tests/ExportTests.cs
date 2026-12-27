@@ -83,6 +83,12 @@ public class ExportTests : StoreTestBase
             d.Buyer.CountryCode = "AT";
             d.Buyer.VatId = "ATU12345678";
         }));
+        Export("third-country", Issue(d =>
+        {
+            d.TaxCase = TaxCase.ThirdCountryService;
+            d.Buyer.CountryCode = "CH";
+            d.Buyer.VatId = "CHE123456789";
+        }));
         Export("zero-rate", Issue(d =>
         {
             foreach (var line in d.Lines)

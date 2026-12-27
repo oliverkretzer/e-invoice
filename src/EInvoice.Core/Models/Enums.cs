@@ -13,6 +13,8 @@ public enum TaxCase
     IntraCommunity,
     /// <summary>VAT-exempt teaching (§ 4 No. 21 UStG).</summary>
     Education,
+    /// <summary>Service to a business outside the EU, not taxable in Germany (§ 3a para. 2 UStG).</summary>
+    ThirdCountryService,
 }
 
 public enum OutputFormat { Pdf, Zugferd, XRechnung, Word }

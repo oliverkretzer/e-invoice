@@ -34,6 +34,8 @@
   <data name="TaxCaseNeedsOwnVatId" xml:space="preserve"><value>This tax case requires your own VAT ID</value></data>
   <data name="TaxCaseNeedsBuyerVatId" xml:space="preserve"><value>This tax case requires the customer's VAT ID</value></data>
   <data name="IntraCommunityNeedsForeignBuyer" xml:space="preserve"><value>An intra-Community supply requires a customer in another EU country</value></data>
+  <data name="ThirdCountryNeedsBuyerOutsideEu" xml:space="preserve"><value>This tax case is only for customers outside the EU</value></data>
+  <data name="DataFromNewerVersion" xml:space="preserve"><value>The data comes from a newer version of the app. Please install the latest version.</value></data>
   <data name="EInvoiceNeedsIban" xml:space="preserve"><value>E-invoices require your IBAN</value></data>
   <data name="IbanRecommended" xml:space="preserve"><value>Without an IBAN the customer does not know where to pay</value></data>
   <data name="XRechnungNeedsPhone" xml:space="preserve"><value>XRechnung requires your phone number</value></data>

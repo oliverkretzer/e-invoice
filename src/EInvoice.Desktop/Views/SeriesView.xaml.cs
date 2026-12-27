@@ -80,7 +80,7 @@ public partial class SeriesView : UserControl
 
     private void Fill()
     {
-        List.ItemsSource = App.Store.AllSeries().Select(s => new SeriesRow(s)).ToList();
+        List.ItemsSource = App.Billing.AllSeries().Select(s => new SeriesRow(s)).ToList();
         Empty.Show(List.Items.Count == 0);
     }
 

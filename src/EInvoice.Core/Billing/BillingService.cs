@@ -1,3 +1,5 @@
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using EInvoice.Core.Resources;
 
 namespace EInvoice.Core;
@@ -121,6 +123,30 @@ public class BillingService(Store store, Func<DateOnly>? clock = null)
         return (draft, cancellation, file);
     }
 
+    /// <summary>Saves a customer and brings open drafts up to date. What was changed in a draft itself stays as it is.</summary>
+    public void SaveCustomer(Customer customer) => store.InTransaction(() => UpdateCustomer(customer));
+
+    /// <summary>All recurring invoices. Their templates show the current details of the customer.</summary>
+    public List<Series> AllSeries()
+    {
+        var customers = store.Customers().ToDictionary(c => c.Id);
+        var all = store.AllSeries();
+        foreach (var series in all)
+        {
+            if (customers.TryGetValue(series.Template.Buyer.Id, out var customer))
+                series.Template.Buyer = Json.Clone(customer);
+        }
+        return all;
+    }
+
+    /// <summary>Saves a recurring invoice after its template was edited, and remembers the customer like issuing does.</summary>
+    public void SaveTemplate(Series series) => store.InTransaction(() =>
+    {
+        if (!string.IsNullOrWhiteSpace(series.Template.Buyer.Name))
+            RememberCustomer(series.Template);
+        store.Save(series);
+    });
+
     /// <summary>Marks an invoice as paid, or as open again if <paramref name="paidOn"/> is null.</summary>
     public void SetPaid(BillingDocument invoice, DateOnly? paidOn)
     {
@@ -201,18 +227,20 @@ public class BillingService(Store store, Func<DateOnly>? clock = null)
     }
 
     /// <summary>Net revenue of a year by invoice date. Cancellations offset the original invoice.</summary>
-    public decimal Revenue(int year) => Revenue(year, _ => true);
+    public decimal Revenue(int year) =>
+        NetTotal(d => d.Kind != DocumentKind.Quote && d.Number != null && d.IssueDate.Year == year);
 
-    /// <summary>Revenue that counts towards the limits of § 19 UStG. Exempt teaching does not (§ 19 para. 2 UStG).</summary>
-    public decimal SmallBusinessRevenue(int year) => Revenue(year, d => d.TaxCase != TaxCase.Education);
+    /// <summary>
+    /// Revenue that counts towards the limits of § 19 UStG: payments received in that year.
+    /// Exempt teaching does not count (§ 19 para. 2 UStG), and neither do cancelled invoices.
+    /// </summary>
+    public decimal SmallBusinessRevenue(int year) =>
+        NetTotal(d => d.Status == DocumentStatus.Paid && d.PaidOn?.Year == year && d.TaxCase != TaxCase.Education);
 
-    private decimal Revenue(int year, Func<BillingDocument, bool> counts)
+    private decimal NetTotal(Func<BillingDocument, bool> counts)
     {
         var company = Company;
-        return store.Documents()
-            .Where(counts)
-            .Where(d => d.Kind != DocumentKind.Quote && d.Number != null && d.IssueDate.Year == year)
-            .Sum(d => TaxRules.Calculate(d, d.Seller ?? company).Net);
+        return store.Documents().Where(counts).Sum(d => TaxRules.Calculate(d, d.Seller ?? company).Net);
     }
 
     public static string FileName(BillingDocument document, OutputFormat format)
@@ -275,7 +303,35 @@ public class BillingService(Store store, Func<DateOnly>? clock = null)
             if (buyer.Notes == "")
                 buyer.Notes = match.Notes;
         }
-        store.Save(buyer);
+        UpdateCustomer(buyer);
+    }
+
+    /// <summary>Must run inside a transaction so that customer and drafts change together.</summary>
+    private void UpdateCustomer(Customer customer)
+    {
+        var previous = store.Customers().FirstOrDefault(c => c.Id == customer.Id);
+        store.Save(customer);
+        if (previous == null)
+            return;
+        foreach (var draft in store.Documents().Where(d => !d.IsLocked && d.Buyer.Id == customer.Id))
+        {
+            draft.Buyer = Merge(previous, customer, draft.Buyer);
+            store.Save(draft);
+        }
+    }
+
+    /// <summary>Applies the changes between two versions of a customer to a copy, except where the copy differs already.</summary>
+    private static Customer Merge(Customer previous, Customer current, Customer copy)
+    {
+        var before = JsonSerializer.SerializeToNode(previous, Json.Options)!.AsObject();
+        var after = JsonSerializer.SerializeToNode(current, Json.Options)!.AsObject();
+        var merged = JsonSerializer.SerializeToNode(copy, Json.Options)!.AsObject();
+        foreach (var (field, value) in after)
+        {
+            if (JsonNode.DeepEquals(merged[field], before[field]))
+                merged[field] = value?.DeepClone();
+        }
+        return merged.Deserialize<Customer>(Json.Options)!;
     }
 
     private void RememberArticles(BillingDocument document)

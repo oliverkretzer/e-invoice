@@ -11,6 +11,11 @@ public static class Countries
         "IE", "IT", "LI", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK", "US",
     ];
 
+    private static readonly string[] CodesOutsideEu = ["CH", "GB", "LI", "US"];
+
+    /// <summary>Unknown and missing codes count as EU, so that nobody is treated as a foreign customer by mistake.</summary>
+    public static bool IsInEu(string code) => !CodesOutsideEu.Contains(code.Trim().ToUpperInvariant());
+
     /// <summary>Codes and names in the UI language: the German-speaking countries first, the rest in alphabetical order.</summary>
     public static IReadOnlyList<KeyValuePair<string, string>> All =>
     [

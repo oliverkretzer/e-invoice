@@ -15,6 +15,8 @@ public enum TaxCategory
     AE,
     /// <summary>Intra-Community supply.</summary>
     K,
+    /// <summary>Outside the scope of VAT: services to businesses outside the EU.</summary>
+    O,
 }
 
 public record TaxGroup(TaxCategory Category, decimal Rate, decimal Basis, decimal Tax);
@@ -51,6 +53,7 @@ public static class TaxRules
             TaxCase.ReverseCharge => (TaxCategory.AE, 0),
             TaxCase.IntraCommunity => (TaxCategory.K, 0),
             TaxCase.Education => (TaxCategory.E, 0),
+            TaxCase.ThirdCountryService => (TaxCategory.O, 0),
             _ => line.VatRate == 0 ? (TaxCategory.Z, 0) : (TaxCategory.S, line.VatRate),
         };
     }
@@ -65,6 +68,7 @@ public static class TaxRules
             TaxCase.ReverseCharge => GermanTexts.NoteReverseCharge,
             TaxCase.IntraCommunity => GermanTexts.NoteIntraCommunity,
             TaxCase.Education => GermanTexts.NoteEducation,
+            TaxCase.ThirdCountryService => GermanTexts.NoteThirdCountryService,
             _ => null,
         };
     }

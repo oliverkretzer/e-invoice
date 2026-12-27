@@ -6,20 +6,30 @@ namespace EInvoice.Core;
 /// <summary>All data in a single SQLite file. Objects are stored as JSON, document numbers are unique.</summary>
 public sealed class Store : IDisposable
 {
+    /// <summary>Increase this when older versions of the app can no longer read the data. Zero means version 1.4.0 or older.</summary>
+    public const int SchemaVersion = 1;
+
     private const int FirstCustomerNumber = 10001;
 
     private readonly SqliteConnection connection;
 
+    /// <exception cref="InvalidOperationException">The data was written by a newer version of the app. It stays unchanged.</exception>
     public Store(string path)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
         connection = Connect(path, SqliteOpenMode.ReadWriteCreate);
-        Execute("""
+        if (VersionOf(connection) > SchemaVersion)
+        {
+            connection.Dispose();
+            throw new InvalidOperationException(Messages.DataFromNewerVersion);
+        }
+        Execute($"""
             PRAGMA synchronous=FULL;
             CREATE TABLE IF NOT EXISTS items(type TEXT NOT NULL, id TEXT NOT NULL, json TEXT NOT NULL, PRIMARY KEY(type,id));
             CREATE TABLE IF NOT EXISTS docs(id TEXT PRIMARY KEY, number TEXT UNIQUE, json TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS counters(key TEXT PRIMARY KEY, next INTEGER NOT NULL);
             CREATE TABLE IF NOT EXISTS files(doc TEXT NOT NULL, name TEXT NOT NULL, created TEXT NOT NULL, data BLOB NOT NULL, PRIMARY KEY(doc,name));
+            PRAGMA user_version={SchemaVersion};
             """);
     }
 
@@ -136,7 +146,21 @@ public sealed class Store : IDisposable
         }
     }
 
+    /// <summary>Whether a backup was written by a newer version of the app and cannot be restored by this one.</summary>
+    public static bool IsNewer(string path)
+    {
+        using var connection = Connect(path, SqliteOpenMode.ReadOnly);
+        return VersionOf(connection) > SchemaVersion;
+    }
+
     public void Dispose() => connection.Dispose();
+
+    private static int VersionOf(SqliteConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA user_version";
+        return Convert.ToInt32(command.ExecuteScalar());
+    }
 
     private static SqliteConnection Connect(string path, SqliteOpenMode mode)
     {

@@ -40,7 +40,7 @@ public partial class CustomersView : UserControl
             App.Shell.Toast(Strings.CustomerNameMissing);
             return false;
         }
-        App.Store.Save(Current);
+        App.Billing.SaveCustomer(Current);
         return true;
     }
 

@@ -34,6 +34,8 @@
   <data name="TaxCaseNeedsOwnVatId" xml:space="preserve"><value>Für diesen Steuerfall brauchst du eine eigene USt-IdNr.</value></data>
   <data name="TaxCaseNeedsBuyerVatId" xml:space="preserve"><value>Für diesen Steuerfall fehlt die USt-IdNr. des Kunden</value></data>
   <data name="IntraCommunityNeedsForeignBuyer" xml:space="preserve"><value>Eine innergemeinschaftliche Lieferung braucht einen Kunden im EU-Ausland</value></data>
+  <data name="ThirdCountryNeedsBuyerOutsideEu" xml:space="preserve"><value>Dieser Steuerfall gilt nur für Kunden außerhalb der EU</value></data>
+  <data name="DataFromNewerVersion" xml:space="preserve"><value>Die Daten stammen aus einer neueren Version des Programms. Bitte installiere die neueste Version.</value></data>
   <data name="EInvoiceNeedsIban" xml:space="preserve"><value>Für die E-Rechnung fehlt deine IBAN</value></data>
   <data name="IbanRecommended" xml:space="preserve"><value>Ohne IBAN weiß der Kunde nicht, wohin er zahlen soll</value></data>
   <data name="XRechnungNeedsPhone" xml:space="preserve"><value>Für die XRechnung fehlt deine Telefonnummer</value></data>

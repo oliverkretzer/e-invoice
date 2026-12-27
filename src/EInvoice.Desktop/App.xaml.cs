@@ -84,6 +84,7 @@ public partial class App : Application
         MainWindow = new MainWindow();
         MainWindow.Show();
         Updater.CleanUp();
+        Task.Run(() => ExtractedFiles.DeleteOldVersions(AppContext.BaseDirectory));
     }
 
     protected override void OnExit(ExitEventArgs e)

@@ -27,12 +27,17 @@ tools/                  E-invoice validation and icon generation.
 - **Numbers have no gaps.** A number is taken in the same transaction that issues the document. If the export fails, the
   number is released again.
 - **Issued files are archived.** The exact bytes are kept in the database, so a later export returns the same file.
+- **Drafts follow the customer.** `BillingService.SaveCustomer` passes changes on to open drafts, except for fields that were
+  changed in the draft itself.
 - **The AI never calculates.** It returns quantities and prices, which `ProposalApplier` writes into the draft.
 
 ### Storage
 
 Objects are stored as JSON in SQLite (`items` and `docs`), with a unique index on document numbers. The data of one business
 easily fits into memory, so a relational schema would add migrations without a benefit.
+
+`Store.SchemaVersion` is stored in the file. The app refuses data and backups of a newer version, so increase it whenever
+older versions could no longer read the data.
 
 ## Desktop
 

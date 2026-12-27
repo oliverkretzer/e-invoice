@@ -103,6 +103,7 @@ public static class ExcelExporter
             TaxCase.ReverseCharge => GermanTexts.ExcelTaxReverseCharge,
             TaxCase.IntraCommunity => GermanTexts.ExcelTaxIntraCommunity,
             TaxCase.Education => GermanTexts.ExcelTaxEducation,
+            TaxCase.ThirdCountryService => GermanTexts.ExcelTaxThirdCountry,
             _ => GermanTexts.ExcelTaxNormal,
         };
     }

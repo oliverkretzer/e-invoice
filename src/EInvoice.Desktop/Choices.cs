@@ -14,6 +14,7 @@ public static class Choices
         new(TaxCase.Normal, Strings.TaxCaseNormal),
         new(TaxCase.ReverseCharge, Strings.TaxCaseReverseCharge),
         new(TaxCase.IntraCommunity, Strings.TaxCaseIntraCommunity),
+        new(TaxCase.ThirdCountryService, Strings.TaxCaseThirdCountryService),
         new(TaxCase.Education, Strings.TaxCaseEducation),
     ];
 

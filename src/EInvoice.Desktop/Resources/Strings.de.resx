@@ -70,6 +70,7 @@ Details stehen in {1}</value></data>
   <data name="TaxCaseReverseCharge" xml:space="preserve"><value>Kunde schuldet die Steuer (§ 13b)</value></data>
   <data name="TaxCaseIntraCommunity" xml:space="preserve"><value>Warenlieferung an Firma im EU-Ausland</value></data>
   <data name="TaxCaseEducation" xml:space="preserve"><value>Steuerfreier Unterricht (§ 4 Nr. 21)</value></data>
+  <data name="TaxCaseThirdCountryService" xml:space="preserve"><value>Leistung an Firma außerhalb der EU</value></data>
   <data name="FormatZugferd" xml:space="preserve"><value>E-Rechnung als PDF (ZUGFeRD)</value></data>
   <data name="FormatXRechnung" xml:space="preserve"><value>E-Rechnung als XML (XRechnung)</value></data>
   <data name="IntervalMonthly" xml:space="preserve"><value>monatlich</value></data>
@@ -94,7 +95,7 @@ Details stehen in {1}</value></data>
   <data name="SmallBusinessLimit" xml:space="preserve"><value>Kleinunternehmer-Grenze</value></data>
   <data name="LimitCurrentYearExceeded" xml:space="preserve"><value>Du liegst über 100.000 €. Die Kleinunternehmerregelung gilt ab diesem Umsatz sofort nicht mehr. Sprich mit deinem Steuerberater und stelle in den Einstellungen um.</value></data>
   <data name="LimitPreviousYearExceeded" xml:space="preserve"><value>Du liegst über 25.000 €. Ab {0} musst du Umsatzsteuer berechnen. Bei 100.000 € endet die Regelung sofort.</value></data>
-  <data name="LimitRemaining" xml:space="preserve"><value>Noch {0} bis zur Grenze von 25.000 €. Bleibst du darunter, gilt die Regelung auch {1}. Gezählt werden nur Rechnungen aus diesem Programm, ohne steuerfreien Unterricht.</value></data>
+  <data name="LimitRemaining" xml:space="preserve"><value>Noch {0} bis zur Grenze von 25.000 €. Bleibst du darunter, gilt die Regelung auch {1}. Gezählt werden bezahlte Rechnungen aus diesem Programm nach Zahlungsdatum, ohne steuerfreien Unterricht.</value></data>
 
   <!-- Lists of invoices and quotes -->
   <data name="NewQuote" xml:space="preserve"><value>Neues Angebot</value></data>
@@ -218,6 +219,8 @@ Hat der Kunde die alte Rechnung schon, schicke ihm auch das Storno.</value></dat
   <data name="OpenSettings" xml:space="preserve"><value>Einstellungen öffnen</value></data>
   <data name="IssueInvoiceQuestion" xml:space="preserve"><value>Rechnung ausstellen?</value></data>
   <data name="IssueInvoiceHint" xml:space="preserve"><value>{0} erhält eine Rechnung über {1}. Danach ist sie gesperrt und kann nur noch storniert werden.</value></data>
+  <data name="IssueDateInPast" xml:space="preserve"><value>Das Datum des Entwurfs ist der {0}.</value></data>
+  <data name="UseToday" xml:space="preserve"><value>Auf heute setzen ({0})</value></data>
   <data name="CreateQuoteQuestion" xml:space="preserve"><value>Angebot erstellen?</value></data>
   <data name="CreateQuoteHint" xml:space="preserve"><value>{0} erhält ein Angebot über {1}.</value></data>
   <data name="PleaseNote" xml:space="preserve"><value>Bitte beachten:</value></data>
@@ -446,6 +449,7 @@ Hat der Kunde die alte Rechnung schon, schicke ihm auch das Storno.</value></dat
   <data name="RestoreBackup" xml:space="preserve"><value>Sicherung wiederherstellen</value></data>
   <data name="ChooseBackup" xml:space="preserve"><value>Sicherung auswählen</value></data>
   <data name="NotABackup" xml:space="preserve"><value>Diese Datei ist keine Sicherung von Meine Rechnungen.</value></data>
+  <data name="BackupIsNewer" xml:space="preserve"><value>Diese Sicherung stammt aus einer neueren Version. Bitte aktualisiere zuerst das Programm.</value></data>
   <data name="RestoreQuestion" xml:space="preserve"><value>Sicherung wiederherstellen?</value></data>
   <data name="RestoreHint" xml:space="preserve"><value>Alle aktuellen Daten werden durch den Stand der Sicherung ersetzt. Der jetzige Stand wird vorher als eigene Datei in {0} abgelegt.</value></data>
   <data name="BackupRestored" xml:space="preserve"><value>Sicherung wiederhergestellt.</value></data>

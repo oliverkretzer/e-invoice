@@ -70,6 +70,7 @@ Details are in {1}</value></data>
   <data name="TaxCaseReverseCharge" xml:space="preserve"><value>Reverse charge (§ 13b)</value></data>
   <data name="TaxCaseIntraCommunity" xml:space="preserve"><value>Goods to a business in another EU country</value></data>
   <data name="TaxCaseEducation" xml:space="preserve"><value>Tax-exempt teaching (§ 4 No. 21)</value></data>
+  <data name="TaxCaseThirdCountryService" xml:space="preserve"><value>Service to a business outside the EU</value></data>
   <data name="FormatZugferd" xml:space="preserve"><value>E-invoice as PDF (ZUGFeRD)</value></data>
   <data name="FormatXRechnung" xml:space="preserve"><value>E-invoice as XML (XRechnung)</value></data>
   <data name="IntervalMonthly" xml:space="preserve"><value>monthly</value></data>
@@ -94,7 +95,7 @@ Details are in {1}</value></data>
   <data name="SmallBusinessLimit" xml:space="preserve"><value>Small business limit</value></data>
   <data name="LimitCurrentYearExceeded" xml:space="preserve"><value>You are above €100,000. The small business scheme ends immediately at this revenue. Talk to your tax adviser and change the settings.</value></data>
   <data name="LimitPreviousYearExceeded" xml:space="preserve"><value>You are above €25,000. From {0} on you have to charge VAT. At €100,000 the scheme ends immediately.</value></data>
-  <data name="LimitRemaining" xml:space="preserve"><value>{0} left until the limit of €25,000. If you stay below it, the scheme also applies in {1}. Only invoices from this app are counted, without tax-exempt teaching.</value></data>
+  <data name="LimitRemaining" xml:space="preserve"><value>{0} left until the limit of €25,000. If you stay below it, the scheme also applies in {1}. Paid invoices from this app are counted by payment date, without tax-exempt teaching.</value></data>
 
   <!-- Lists of invoices and quotes -->
   <data name="NewQuote" xml:space="preserve"><value>New quote</value></data>
@@ -218,6 +219,8 @@ If the customer already has the old invoice, send them the cancellation as well.
   <data name="OpenSettings" xml:space="preserve"><value>Open settings</value></data>
   <data name="IssueInvoiceQuestion" xml:space="preserve"><value>Issue invoice?</value></data>
   <data name="IssueInvoiceHint" xml:space="preserve"><value>{0} receives an invoice for {1}. After that it is locked and can only be cancelled.</value></data>
+  <data name="IssueDateInPast" xml:space="preserve"><value>The draft is dated {0}.</value></data>
+  <data name="UseToday" xml:space="preserve"><value>Change to today ({0})</value></data>
   <data name="CreateQuoteQuestion" xml:space="preserve"><value>Create quote?</value></data>
   <data name="CreateQuoteHint" xml:space="preserve"><value>{0} receives a quote for {1}.</value></data>
   <data name="PleaseNote" xml:space="preserve"><value>Please note:</value></data>
@@ -446,6 +449,7 @@ If the customer already has the old invoice, send them the cancellation as well.
   <data name="RestoreBackup" xml:space="preserve"><value>Restore backup</value></data>
   <data name="ChooseBackup" xml:space="preserve"><value>Choose backup</value></data>
   <data name="NotABackup" xml:space="preserve"><value>This file is not a backup of My Invoices.</value></data>
+  <data name="BackupIsNewer" xml:space="preserve"><value>This backup comes from a newer version. Please update the app first.</value></data>
   <data name="RestoreQuestion" xml:space="preserve"><value>Restore backup?</value></data>
   <data name="RestoreHint" xml:space="preserve"><value>All current data is replaced by the backup. The current data is first saved as a separate file in {0}.</value></data>
   <data name="BackupRestored" xml:space="preserve"><value>Backup restored.</value></data>

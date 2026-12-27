@@ -35,6 +35,7 @@ public class TaxTests
     [InlineData(TaxCase.Education, true)]
     [InlineData(TaxCase.ReverseCharge, false)]
     [InlineData(TaxCase.IntraCommunity, false)]
+    [InlineData(TaxCase.ThirdCountryService, false)]
     public void Small_businesses_can_only_choose_standard_or_teaching(TaxCase taxCase, bool allowed)
     {
         var document = SampleDocument();
@@ -55,5 +56,51 @@ public class TaxTests
         ProposalApplier.Apply(new Proposal { TaxCase = proposed }, document, TestData.Company(smallBusiness: true), []);
 
         Assert.Equal(expected, document.TaxCase);
+    }
+
+    [Theory]
+    [InlineData("US", true)]
+    [InlineData("CH", true)]
+    [InlineData("GB", true)]
+    [InlineData("AT", false)]
+    [InlineData("DE", false)]
+    public void Third_country_services_need_a_customer_outside_the_EU(string country, bool allowed)
+    {
+        var document = SampleDocument();
+        document.Buyer = TestData.Buyer();
+        document.Buyer.CountryCode = country;
+        document.TaxCase = TaxCase.ThirdCountryService;
+
+        var issues = Validator.Document(document, TestData.Company(), OutputFormat.Zugferd);
+
+        Assert.Equal(allowed, !issues.Any(i => i.Blocking));
+    }
+
+    [Theory]
+    [InlineData("AT", true)]
+    [InlineData("US", false)]
+    [InlineData("DE", false)]
+    public void Intra_community_supplies_need_a_customer_in_another_EU_country(string country, bool allowed)
+    {
+        var document = SampleDocument();
+        document.Buyer.CountryCode = country;
+        document.TaxCase = TaxCase.IntraCommunity;
+
+        var issues = Validator.Document(document, TestData.Company(), OutputFormat.Zugferd);
+
+        Assert.Equal(allowed, !issues.Any(i => i.Field == "Buyer.CountryCode"));
+    }
+
+    [Fact]
+    public void Third_country_services_are_outside_the_scope_of_VAT()
+    {
+        var document = SampleDocument();
+        document.TaxCase = TaxCase.ThirdCountryService;
+
+        var totals = TaxRules.Calculate(document, TestData.Company());
+
+        Assert.Equal(0, totals.Tax);
+        Assert.Equal(TaxCategory.O, Assert.Single(totals.Groups).Category);
+        Assert.Contains("§ 3a", TaxRules.Note(document, TestData.Company()));
     }
 }

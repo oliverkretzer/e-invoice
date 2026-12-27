@@ -16,8 +16,10 @@ public static class EInvoiceXml
         if (format == OutputFormat.XRechnung)
             invoice.BusinessProcess = PeppolBusinessProcess;
 
-        AddSeller(invoice, seller);
-        AddBuyer(invoice, document.Buyer);
+        // EN 16931 forbids VAT IDs on invoices outside the scope of VAT (BR-O-02). The PDF still shows them.
+        bool showsVatIds = document.TaxCase != TaxCase.ThirdCountryService;
+        AddSeller(invoice, seller, showsVatIds);
+        AddBuyer(invoice, document.Buyer, showsVatIds);
         AddDelivery(invoice, document);
         AddReferencesAndNotes(invoice, document, seller);
         AddLines(invoice, document, seller);
@@ -30,15 +32,15 @@ public static class EInvoiceXml
         return stream.ToArray();
     }
 
-    private static void AddSeller(InvoiceDescriptor invoice, Company seller)
+    private static void AddSeller(InvoiceDescriptor invoice, Company seller, bool showsVatId)
     {
-        var vatId = NullIfBlank(seller.VatId);
+        var vatId = showsVatId ? NullIfBlank(seller.VatId) : null;
         var taxNumber = NullIfBlank(seller.TaxNumber);
         var email = NullIfBlank(seller.Email);
 
         // Without a VAT ID, EN 16931 (BR-CO-26) requires another seller identifier
         invoice.SetSeller(seller.Name.Trim(), seller.Zip.Trim(), seller.City.Trim(), seller.Street.Trim(), Country(seller.CountryCode),
-            id: vatId == null ? taxNumber : null);
+            id: vatId == null ? taxNumber ?? NullIfBlank(seller.VatId) : null);
         invoice.SetSellerContact(seller.Signatory().Trim(), null, email, NullIfBlank(seller.Phone));
         if (email != null)
             invoice.SetSellerElectronicAddress(email, ElectronicAddressSchemeIdentifiers.ElectronicMailSmtp);
@@ -48,14 +50,14 @@ public static class EInvoiceXml
             invoice.AddSellerTaxRegistration(taxNumber, TaxRegistrationSchemeID.FC);
     }
 
-    private static void AddBuyer(InvoiceDescriptor invoice, Customer buyer)
+    private static void AddBuyer(InvoiceDescriptor invoice, Customer buyer, bool showsVatId)
     {
         var email = NullIfBlank(buyer.Email);
         invoice.SetBuyer(buyer.Name.Trim(), buyer.Zip.Trim(), buyer.City.Trim(), buyer.Street.Trim(), Country(buyer.CountryCode),
             id: NullIfBlank(buyer.Number));
         if (NullIfBlank(buyer.ContactPerson) is { } contact)
             invoice.SetBuyerContact(contact, null, email, NullIfBlank(buyer.Phone));
-        if (NullIfBlank(buyer.VatId) is { } vatId)
+        if (showsVatId && NullIfBlank(buyer.VatId) is { } vatId)
             invoice.AddBuyerTaxRegistration(Validator.CleanVatId(vatId), TaxRegistrationSchemeID.VA);
         if (email != null)
             invoice.SetBuyerElectronicAddress(email, ElectronicAddressSchemeIdentifiers.ElectronicMailSmtp);
@@ -117,6 +119,7 @@ public static class EInvoiceXml
         {
             TaxCase.ReverseCharge => TaxExemptionReasonCodes.VATEX_EU_AE,
             TaxCase.IntraCommunity => TaxExemptionReasonCodes.VATEX_EU_IC,
+            TaxCase.ThirdCountryService => TaxExemptionReasonCodes.VATEX_EU_O,
             _ => null,
         };
         foreach (var group in totals.Groups)
