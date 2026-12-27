@@ -18,6 +18,9 @@ public partial class Job : ObservableObject
     [ObservableProperty] private bool taxFree;
     [ObservableProperty] private bool closed;
 
+    /// <summary>"Job, activity". Tells jobs apart that are for the same school or project.</summary>
+    public string Label() => string.Join(", ", new[] { Name.Trim(), Activity.Trim() }.Where(t => t != "").Distinct(StringComparer.CurrentCultureIgnoreCase));
+
     /// <summary>"Activity: job". If the job is named after the customer, the activity alone is enough.</summary>
     public string LineName(string customerName)
     {

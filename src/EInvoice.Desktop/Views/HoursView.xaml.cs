@@ -10,19 +10,20 @@ namespace EInvoice.Desktop.Views;
 public record JobRow(Job Job, string Customer)
 {
     private bool IsNamedAfterCustomer => Customer == Job.Name;
-    public string Title => IsNamedAfterCustomer ? Job.Name : $"{Job.Name} ({Customer})";
+    public string Title => IsNamedAfterCustomer ? Job.Label() : $"{Job.Label()} ({Customer})";
     public string Text => TextFormat.JoinFilled(", ",
         IsNamedAfterCustomer ? "" : Customer,
         Strings.RatePerUnit.With(German.Euro(Job.Rate), Job.Unit),
         Job.Closed ? Strings.JobClosed : "");
-    public string EditName => Strings.EditNamed.With(Job.Name);
+    public string EditName => Strings.EditNamed.With(Job.Label());
 }
 
 public record HourRow(TimeEntry Entry, Job? Job, BillingDocument? Invoice)
 {
     public string Day => $"{Entry.Date.ToString("ddd", CultureInfo.CurrentUICulture)} {Entry.Date:dd.MM.yy}";
     public string JobName => Job?.Name ?? Strings.UnknownJob;
-    public string Text => TextFormat.JoinFilled(", ", Entry.Span, Entry.Note);
+    public string JobLabel => Job?.Label() ?? Strings.UnknownJob;
+    public string Text => TextFormat.JoinFilled(", ", Job?.Activity ?? "", Entry.Span, Entry.Note);
     public bool HasText => Text != "";
     public string Quantity => $"{German.Number(Entry.Quantity)} {Job?.Unit}";
     public string Amount => German.Euro(Money.Round(Entry.Quantity * Rate));
@@ -31,7 +32,7 @@ public record HourRow(TimeEntry Entry, Job? Job, BillingDocument? Invoice)
     public string InvoiceNumber => Invoice?.Number ?? Strings.StatusDraft;
     public bool IsPicked { get; set; }
     public double PickOpacity => IsOpen ? 1 : 0;
-    public string PickName => Strings.PickEntry.With(JobName, German.Date(Entry.Date));
+    public string PickName => Strings.PickEntry.With(JobLabel, German.Date(Entry.Date));
 
     private decimal Rate => (IsBilled ? Entry.BilledRate : null) ?? Job?.Rate ?? 0;
 }
@@ -99,13 +100,13 @@ public partial class HoursView : UserControl
         var customer = CustomerName(customerEntries.Key);
         var perJob = customerEntries
             .GroupBy(e => jobs[e.JobId])
-            .OrderBy(g => g.Key.Name, German.Comparer)
+            .OrderBy(g => g.Key.Label(), German.Comparer)
             .Select(g => (Job: g.Key, Quantity: g.Sum(e => e.Quantity)))
             .ToList();
         var lines = perJob.Select(x =>
         {
             var quantity = $"{German.Number(x.Quantity)} {x.Job.Unit}";
-            return x.Job.Name == customer ? quantity : $"{x.Job.Name}: {quantity}";
+            return $"{(x.Job.Name == customer ? x.Job.Activity : x.Job.Label())}: {quantity}";
         });
         return new(customerEntries.Key, customer, string.Join("\n", lines), German.Euro(perJob.Sum(x => Money.Round(x.Quantity * x.Job.Rate))));
     }
@@ -190,7 +191,7 @@ public partial class HoursView : UserControl
     private async void OnDeleteEntry(object sender, RoutedEventArgs e)
     {
         var row = sender.Item<HourRow>();
-        var summary = $"{row.JobName}, {German.Date(row.Entry.Date)}, {row.Quantity}";
+        var summary = $"{row.JobLabel}, {German.Date(row.Entry.Date)}, {row.Quantity}";
         if (!await App.Shell.AskAsync(Strings.DeleteEntryQuestion, summary, Strings.Delete, isDanger: true))
             return;
         App.Store.Delete(row.Entry);

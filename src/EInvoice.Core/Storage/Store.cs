@@ -52,7 +52,7 @@ public sealed class Store : IDisposable
     public void Save(Article article) => SaveItem(article.Id, article);
     public void Delete(Article article) => DeleteItem<Article>(article.Id);
 
-    public List<Job> Jobs() => [.. Items<Job>().OrderBy(j => j.Name, German.Comparer)];
+    public List<Job> Jobs() => [.. Items<Job>().OrderBy(j => j.Name, German.Comparer).ThenBy(j => j.Activity, German.Comparer)];
     public void Save(Job job) => SaveItem(job.Id, job);
 
     public List<TimeEntry> TimeEntries() => [.. Items<TimeEntry>().OrderByDescending(e => e.Date).ThenByDescending(e => e.Span)];

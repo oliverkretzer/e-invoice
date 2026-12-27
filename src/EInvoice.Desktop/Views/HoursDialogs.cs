@@ -84,11 +84,11 @@ internal static class HoursDialogs
         void ListJobs()
         {
             jobBoxes.Children.Clear();
-            foreach (var group in EntriesInPeriod().GroupBy(e => jobs[e.JobId]).OrderBy(g => g.Key.Name, German.Comparer))
+            foreach (var group in EntriesInPeriod().GroupBy(e => jobs[e.JobId]).OrderBy(g => g.Key.Label(), German.Comparer))
             {
                 var quantity = group.Sum(e => e.Quantity);
                 var total = Money.Round(quantity * group.Key.Rate);
-                var text = Strings.JobTotal.With(group.Key.Name, German.Number(quantity), group.Key.Unit, German.Euro(group.Key.Rate), German.Euro(total));
+                var text = Strings.JobTotal.With(group.Key.Label(), German.Number(quantity), group.Key.Unit, German.Euro(group.Key.Rate), German.Euro(total));
                 var label = new TextBlock { TextWrapping = TextWrapping.Wrap, Text = text };
                 jobBoxes.Children.Add(new CheckBox { Tag = group.Key.Id, IsChecked = true, FontSize = 14, Content = label });
             }

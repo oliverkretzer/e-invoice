@@ -104,7 +104,7 @@
                                      FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                           <TextBlock Text="{Binding Text}"
                                      Style="{StaticResource Soft}"
-                                     TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                                     TextWrapping="Wrap"
                                      Visibility="{Binding HasText, Converter={StaticResource Visibility}}" />
                         </StackPanel>
                         <TextBlock Grid.Column="2"
@@ -198,7 +198,8 @@
                             AutomationProperties.Name="{Binding EditName}"
                             Click="OnEditJob" />
                     <StackPanel>
-                      <TextBlock Text="{Binding Job.Name}" Style="{StaticResource Body}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding Job.Name}" Style="{StaticResource Body}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Text="{Binding Job.Activity}" Style="{StaticResource Body}" TextWrapping="Wrap" />
                       <TextBlock Text="{Binding Text}" Style="{StaticResource Soft}" />
                     </StackPanel>
                   </DockPanel>

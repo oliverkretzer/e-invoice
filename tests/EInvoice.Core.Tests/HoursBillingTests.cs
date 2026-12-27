@@ -91,6 +91,17 @@ public class HoursBillingTests : StoreTestBase
     }
 
     [Fact]
+    public void Jobs_for_the_same_school_are_told_apart_by_their_activity()
+    {
+        Store.Save(new Job { Name = "Gymnasium Nord", Activity = "Unterricht" });
+        Store.Save(new Job { Name = "Gymnasium Nord", Activity = "Förderkurs" });
+
+        Assert.Equal(["Gymnasium Nord, Förderkurs", "Gymnasium Nord, Unterricht"], Store.Jobs().Select(j => j.Label()));
+        Assert.Equal("Website", new Job { Name = "Website", Activity = "" }.Label());
+        Assert.Equal("Programmierung", new Job { Name = "Programmierung", Activity = "Programmierung" }.Label());
+    }
+
+    [Fact]
     public void Tax_free_teaching_of_a_small_business_names_only_the_teaching_exemption()
     {
         Store.Save(TestData.Company(smallBusiness: true));
