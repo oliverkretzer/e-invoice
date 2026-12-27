@@ -32,4 +32,6 @@ mustang=$!
 wait "$kosit"
 wait "$rules"
 wait "$mustang"
-unzip -q -o xrechnung-*-validator-configuration-*.zip -d conf
+# Git Bash on the GitHub runners has no unzip, but the tar of Windows also reads ZIP files (the one of Git does not)
+mkdir -p conf
+"$(cygpath "$SYSTEMROOT")/System32/tar.exe" -xf xrechnung-*-validator-configuration-*.zip -C conf
