@@ -29,14 +29,13 @@ public class HoursBilling(Store store, BillingService billing)
         var jobs = store.Jobs().Where(j => entries.Any(e => e.JobId == j.Id)).ToList();
         if (jobs.Select(j => j.CustomerId).Distinct().Count() != 1)
             throw new InvalidOperationException(Messages.HoursNeedOneCustomer);
-        bool smallBusiness = billing.Company.SmallBusiness;
-        if (!smallBusiness && jobs.Select(j => j.TaxFree).Distinct().Count() > 1)
+        if (jobs.Select(j => j.TaxFree).Distinct().Count() > 1)
             throw new InvalidOperationException(Messages.HoursMixTaxCases);
 
         var draft = billing.New(DocumentKind.Invoice);
         draft.Buyer = store.Customers().FirstOrDefault(c => c.Id == jobs[0].CustomerId)
             ?? throw new InvalidOperationException(Messages.JobCustomerDeleted);
-        if (!smallBusiness && jobs[0].TaxFree)
+        if (jobs[0].TaxFree)
             draft.TaxCase = TaxCase.Education;
         draft.ServiceFrom = entries.Min(e => e.Date);
         var lastDay = entries.Max(e => e.Date);

@@ -60,8 +60,7 @@ internal sealed class JobForm : DialogForm
         Add(address);
         Add(Strings.ActivityLabel, activityBox);
         AddPair(Strings.RateNet, rateBox, 150, Strings.PerUnit, unitBox);
-        if (!App.Billing.Company.SmallBusiness)
-            Add(taxFreeBox);
+        Add(taxFreeBox);
         if (!isNew)
             Add(closedBox);
     }

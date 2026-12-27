@@ -94,7 +94,7 @@ Details are in {1}</value></data>
   <data name="SmallBusinessLimit" xml:space="preserve"><value>Small business limit</value></data>
   <data name="LimitCurrentYearExceeded" xml:space="preserve"><value>You are above €100,000. The small business scheme ends immediately at this revenue. Talk to your tax adviser and change the settings.</value></data>
   <data name="LimitPreviousYearExceeded" xml:space="preserve"><value>You are above €25,000. From {0} on you have to charge VAT. At €100,000 the scheme ends immediately.</value></data>
-  <data name="LimitRemaining" xml:space="preserve"><value>{0} left until the limit of €25,000. If you stay below it, the scheme also applies in {1}. Only invoices from this app are counted.</value></data>
+  <data name="LimitRemaining" xml:space="preserve"><value>{0} left until the limit of €25,000. If you stay below it, the scheme also applies in {1}. Only invoices from this app are counted, without tax-exempt teaching.</value></data>
 
   <!-- Lists of invoices and quotes -->
   <data name="NewQuote" xml:space="preserve"><value>New quote</value></data>

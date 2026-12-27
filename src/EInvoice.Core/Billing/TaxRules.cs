@@ -34,6 +34,14 @@ public static class TaxRules
     public static bool ShowsVat(BillingDocument document, Company seller) =>
         !seller.SmallBusiness && document.TaxCase == TaxCase.Normal;
 
+    /// <summary>Small businesses never show VAT, but teaching stays exempt under its own rule instead of § 19 UStG.</summary>
+    public static bool IsAllowed(TaxCase taxCase, Company seller) =>
+        !seller.SmallBusiness || taxCase is TaxCase.Normal or TaxCase.Education;
+
+    /// <summary>Whether the document is exempt under § 19 UStG and not under a more specific rule.</summary>
+    public static bool IsSmallBusinessExempt(BillingDocument document, Company seller) =>
+        seller.SmallBusiness && document.TaxCase != TaxCase.Education;
+
     public static (TaxCategory Category, decimal Rate) For(DocumentLine line, BillingDocument document, Company seller)
     {
         if (seller.SmallBusiness)
@@ -50,7 +58,7 @@ public static class TaxRules
     /// <summary>The explanation the law requires on invoices without VAT, or null if VAT is charged.</summary>
     public static string? Note(BillingDocument document, Company seller)
     {
-        if (seller.SmallBusiness)
+        if (IsSmallBusinessExempt(document, seller))
             return GermanTexts.NoteSmallBusiness;
         return document.TaxCase switch
         {

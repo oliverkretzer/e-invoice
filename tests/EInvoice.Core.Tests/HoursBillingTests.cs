@@ -89,4 +89,32 @@ public class HoursBillingTests : StoreTestBase
         Assert.Equal("Unterricht", job.LineName("Gymnasium Nord"));
         Assert.Equal("Unterricht: Gymnasium Nord", job.LineName("Stadt Köln"));
     }
+
+    [Fact]
+    public void Tax_free_teaching_of_a_small_business_names_only_the_teaching_exemption()
+    {
+        Store.Save(TestData.Company(smallBusiness: true));
+        var (school, _) = SaveTwoJobs();
+        school.TaxFree = true;
+        Store.Save(school);
+        SaveHours(school, 5, 2);
+
+        var text = PdfText(Billing.Issue(Hours.CreateDraft(Hours.OpenEntries(), listDays: true)).File);
+
+        Assert.Contains("§ 4 Nr. 21", text);
+        Assert.DoesNotContain("§ 19", text);
+    }
+
+    [Fact]
+    public void Small_businesses_also_need_separate_invoices_for_tax_free_teaching()
+    {
+        Store.Save(TestData.Company(smallBusiness: true));
+        var (school, project) = SaveTwoJobs();
+        school.TaxFree = true;
+        Store.Save(school);
+        SaveHours(school, 5, 2);
+        SaveHours(project, 6, 1);
+
+        Assert.Throws<InvalidOperationException>(() => Hours.CreateDraft(Hours.OpenEntries(), listDays: true));
+    }
 }

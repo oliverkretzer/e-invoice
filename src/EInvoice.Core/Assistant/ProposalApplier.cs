@@ -15,7 +15,7 @@ public static class ProposalApplier
 
         if (proposal.Customer != null)
             ApplyCustomer(proposal.Customer, draft, customers);
-        if (!seller.SmallBusiness && Enum.TryParse<TaxCase>(proposal.TaxCase, out var taxCase))
+        if (Enum.TryParse<TaxCase>(proposal.TaxCase, out var taxCase) && TaxRules.IsAllowed(taxCase, seller))
             draft.TaxCase = taxCase;
         if (proposal.Lines != null)
             ApplyLines(proposal.Lines, draft, pricesIncludeVat: TaxRules.ShowsVat(draft, seller));

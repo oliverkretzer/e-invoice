@@ -75,7 +75,7 @@ public partial class OverviewView : UserControl
     private void ShowSmallBusinessLimit()
     {
         SmallBusinessPanel.Show(company.SmallBusiness);
-        var revenue = App.Billing.Revenue(App.Today.Year);
+        var revenue = App.Billing.SmallBusinessRevenue(App.Today.Year);
         int nextYear = App.Today.Year + 1;
         RevenueLimit.Maximum = (double)TaxRules.SmallBusinessPreviousYearLimit;
         RevenueLimit.Value = (double)Math.Clamp(revenue, 0, TaxRules.SmallBusinessPreviousYearLimit);

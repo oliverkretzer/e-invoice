@@ -200,10 +200,16 @@ public class BillingService(Store store, Func<DateOnly>? clock = null)
     }
 
     /// <summary>Net revenue of a year by invoice date. Cancellations offset the original invoice.</summary>
-    public decimal Revenue(int year)
+    public decimal Revenue(int year) => Revenue(year, _ => true);
+
+    /// <summary>Revenue that counts towards the limits of § 19 UStG. Exempt teaching does not (§ 19 para. 2 UStG).</summary>
+    public decimal SmallBusinessRevenue(int year) => Revenue(year, d => d.TaxCase != TaxCase.Education);
+
+    private decimal Revenue(int year, Func<BillingDocument, bool> counts)
     {
         var company = Company;
         return store.Documents()
+            .Where(counts)
             .Where(d => d.Kind != DocumentKind.Quote && d.Number != null && d.IssueDate.Year == year)
             .Sum(d => TaxRules.Calculate(d, d.Seller ?? company).Net);
     }

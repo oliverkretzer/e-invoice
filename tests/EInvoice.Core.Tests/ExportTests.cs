@@ -103,4 +103,19 @@ public class ExportTests : StoreTestBase
         File.WriteAllBytes(Path.Combine(directory, GermanTexts.ExcelFileName.With(2026)), ExcelExporter.Export(Store.Documents(), TestData.Company()));
         File.WriteAllBytes(Path.Combine(directory, "preview.png"), PdfRenderer.PreviewPages(standard, standard.Seller!)[0]);
     }
+
+    [Fact]
+    public void The_Excel_export_names_the_teaching_exemption_of_a_small_business()
+    {
+        Store.Save(TestData.Company(smallBusiness: true));
+        var draft = Draft();
+        draft.TaxCase = TaxCase.Education;
+        draft.Number = "RE-1";
+
+        using var workbook = new ClosedXML.Excel.XLWorkbook(new MemoryStream(ExcelExporter.Export([draft], Billing.Company)));
+        var texts = workbook.Worksheets.SelectMany(sheet => sheet.CellsUsed()).Select(cell => cell.GetString()).ToList();
+
+        Assert.Contains(GermanTexts.ExcelTaxEducation, texts);
+        Assert.DoesNotContain(GermanTexts.ExcelTaxSmallBusiness, texts);
+    }
 }

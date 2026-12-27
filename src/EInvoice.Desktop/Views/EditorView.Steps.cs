@@ -71,6 +71,7 @@ public partial class EditorView
             CustomerFields.Show(true);
         if (issues.Any(i => i.Field == "Buyer.VatId"))
             MoreCustomerFields.IsExpanded = true;
+        SmallBusinessHint.Show(TaxRules.IsSmallBusinessExempt(document, company));
         LinesList.Tag = showsVat; // Controls the visibility of the VAT column
         Total.Text = German.Euro(totals.Gross);
         TotalNote.Text = showsVat ? Strings.IncludingVat.With(German.Euro(totals.Tax)) : Strings.WithoutVat;

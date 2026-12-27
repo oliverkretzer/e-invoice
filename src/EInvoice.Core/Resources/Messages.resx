@@ -30,7 +30,7 @@
   <data name="ServicePeriodInvalid" xml:space="preserve"><value>The service ends before it starts</value></data>
   <data name="PaymentTermNegative" xml:space="preserve"><value>The payment term must not be negative</value></data>
   <data name="IssueDateInFuture" xml:space="preserve"><value>The invoice date is in the future</value></data>
-  <data name="TaxCaseSmallBusiness" xml:space="preserve"><value>Small businesses can only use the tax case "Normal"</value></data>
+  <data name="TaxCaseSmallBusiness" xml:space="preserve"><value>Small businesses can only use the tax cases "Standard" and "Tax-exempt teaching"</value></data>
   <data name="TaxCaseNeedsOwnVatId" xml:space="preserve"><value>This tax case requires your own VAT ID</value></data>
   <data name="TaxCaseNeedsBuyerVatId" xml:space="preserve"><value>This tax case requires the customer's VAT ID</value></data>
   <data name="IntraCommunityNeedsForeignBuyer" xml:space="preserve"><value>An intra-Community supply requires a customer in another EU country</value></data>

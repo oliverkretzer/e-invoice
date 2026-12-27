@@ -160,4 +160,18 @@ public class BillingServiceTests : StoreTestBase
         Assert.Empty(Billing.RunSeries());
         Assert.Equal(new DateOnly(2026, 12, 31), Store.AllSeries()[0].Next);
     }
+
+    [Fact]
+    public void Tax_free_teaching_does_not_count_towards_the_small_business_limit()
+    {
+        Store.Save(TestData.Company(smallBusiness: true));
+        var teaching = Draft();
+        teaching.TaxCase = TaxCase.Education;
+        Billing.Issue(teaching);
+        var other = Billing.Issue(Draft()).Document;
+        var net = TaxRules.Calculate(other, other.Seller!).Net;
+
+        Assert.Equal(net, Billing.SmallBusinessRevenue(Today.Year));
+        Assert.Equal(2 * net, Billing.Revenue(Today.Year));
+    }
 }

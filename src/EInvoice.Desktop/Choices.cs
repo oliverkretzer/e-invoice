@@ -9,13 +9,16 @@ public static class Choices
     public static IReadOnlyList<KeyValuePair<decimal, string>> VatRates { get; } =
         [.. TaxRules.Rates.Select(rate => KeyValuePair.Create(rate, $"{rate} %"))];
 
-    public static IReadOnlyList<KeyValuePair<TaxCase, string>> TaxCases { get; } =
+    private static IReadOnlyList<KeyValuePair<TaxCase, string>> TaxCases { get; } =
     [
         new(TaxCase.Normal, Strings.TaxCaseNormal),
         new(TaxCase.ReverseCharge, Strings.TaxCaseReverseCharge),
         new(TaxCase.IntraCommunity, Strings.TaxCaseIntraCommunity),
         new(TaxCase.Education, Strings.TaxCaseEducation),
     ];
+
+    public static IReadOnlyList<KeyValuePair<TaxCase, string>> TaxCasesFor(Company seller) =>
+        [.. TaxCases.Where(choice => TaxRules.IsAllowed(choice.Key, seller))];
 
     public static IReadOnlyList<KeyValuePair<OutputFormat, string>> Formats { get; } =
     [

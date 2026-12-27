@@ -94,7 +94,7 @@ Details stehen in {1}</value></data>
   <data name="SmallBusinessLimit" xml:space="preserve"><value>Kleinunternehmer-Grenze</value></data>
   <data name="LimitCurrentYearExceeded" xml:space="preserve"><value>Du liegst über 100.000 €. Die Kleinunternehmerregelung gilt ab diesem Umsatz sofort nicht mehr. Sprich mit deinem Steuerberater und stelle in den Einstellungen um.</value></data>
   <data name="LimitPreviousYearExceeded" xml:space="preserve"><value>Du liegst über 25.000 €. Ab {0} musst du Umsatzsteuer berechnen. Bei 100.000 € endet die Regelung sofort.</value></data>
-  <data name="LimitRemaining" xml:space="preserve"><value>Noch {0} bis zur Grenze von 25.000 €. Bleibst du darunter, gilt die Regelung auch {1}. Gezählt werden nur Rechnungen aus diesem Programm.</value></data>
+  <data name="LimitRemaining" xml:space="preserve"><value>Noch {0} bis zur Grenze von 25.000 €. Bleibst du darunter, gilt die Regelung auch {1}. Gezählt werden nur Rechnungen aus diesem Programm, ohne steuerfreien Unterricht.</value></data>
 
   <!-- Lists of invoices and quotes -->
   <data name="NewQuote" xml:space="preserve"><value>Neues Angebot</value></data>

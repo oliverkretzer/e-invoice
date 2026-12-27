@@ -36,6 +36,7 @@ public partial class EditorView : UserControl, ILeaveAware
 
         InitializeComponent();
         Country.ItemsSource = Countries.All;
+        TaxCaseBox.ItemsSource = Choices.TaxCasesFor(company);
         DataContext = document;
         customerPicker = CreateCustomerPicker();
         AdaptToDocument();
@@ -96,8 +97,6 @@ public partial class EditorView : UserControl, ILeaveAware
         IssueDateField.Show(!isTemplate);
         ServiceFromField.Show(!isQuote && !isTemplate);
         ServiceToField.Show(!isQuote && !isTemplate);
-        TaxCaseField.Show(!company.SmallBusiness);
-        SmallBusinessHint.Show(company.SmallBusiness);
     }
 
     /// <summary>A new line with the unit and VAT rate of the previous one.</summary>

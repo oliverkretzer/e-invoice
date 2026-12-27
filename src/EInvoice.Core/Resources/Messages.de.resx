@@ -30,7 +30,7 @@
   <data name="ServicePeriodInvalid" xml:space="preserve"><value>Ende der Leistung liegt vor dem Beginn</value></data>
   <data name="PaymentTermNegative" xml:space="preserve"><value>Zahlungsziel darf nicht negativ sein</value></data>
   <data name="IssueDateInFuture" xml:space="preserve"><value>Rechnungsdatum liegt in der Zukunft</value></data>
-  <data name="TaxCaseSmallBusiness" xml:space="preserve"><value>Als Kleinunternehmer ist nur der Steuerfall „Normal“ möglich</value></data>
+  <data name="TaxCaseSmallBusiness" xml:space="preserve"><value>Als Kleinunternehmer sind nur die Steuerfälle „Normal“ und „Steuerfreier Unterricht“ möglich</value></data>
   <data name="TaxCaseNeedsOwnVatId" xml:space="preserve"><value>Für diesen Steuerfall brauchst du eine eigene USt-IdNr.</value></data>
   <data name="TaxCaseNeedsBuyerVatId" xml:space="preserve"><value>Für diesen Steuerfall fehlt die USt-IdNr. des Kunden</value></data>
   <data name="IntraCommunityNeedsForeignBuyer" xml:space="preserve"><value>Eine innergemeinschaftliche Lieferung braucht einen Kunden im EU-Ausland</value></data>

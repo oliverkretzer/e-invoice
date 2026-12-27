@@ -96,7 +96,7 @@ public static class ExcelExporter
 
     private static string TaxCaseName(BillingDocument document, Company seller)
     {
-        if (seller.SmallBusiness)
+        if (TaxRules.IsSmallBusinessExempt(document, seller))
             return GermanTexts.ExcelTaxSmallBusiness;
         return document.TaxCase switch
         {

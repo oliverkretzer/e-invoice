@@ -103,7 +103,7 @@ public static partial class Validator
 
     private static void CheckTaxCase(List<Issue> issues, BillingDocument document, Company seller)
     {
-        if (seller.SmallBusiness)
+        if (!TaxRules.IsAllowed(document.TaxCase, seller))
             issues.Add(new("TaxCase", Messages.TaxCaseSmallBusiness));
         if (document.TaxCase != TaxCase.Education)
         {

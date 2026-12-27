@@ -225,7 +225,7 @@
                   <HeaderedContentControl x:Name="TaxCaseField"
                                           Header="{x:Static r:Strings.TaxCase}"
                                           Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2">
-                    <ComboBox ItemsSource="{x:Static local:Choices.TaxCases}"
+                    <ComboBox x:Name="TaxCaseBox"
                               SelectedValuePath="Key" DisplayMemberPath="Value"
                               SelectedValue="{Binding TaxCase}"
                               HorizontalAlignment="Stretch" />
