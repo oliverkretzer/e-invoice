@@ -190,6 +190,7 @@ public class BillingService(Store store, Func<DateOnly>? clock = null)
         draft.Buyer = store.Customers().FirstOrDefault(c => c.Id == copy.Buyer.Id) ?? copy.Buyer;
         draft.Lines = copy.Lines;
         draft.Title = copy.Title;
+        draft.OrderNumber = copy.OrderNumber;
         draft.TaxCase = copy.TaxCase;
         if (source.Kind == kind)
         {
@@ -227,20 +228,30 @@ public class BillingService(Store store, Func<DateOnly>? clock = null)
     }
 
     /// <summary>Net revenue of a year by invoice date. Cancellations offset the original invoice.</summary>
-    public decimal Revenue(int year) =>
-        NetTotal(d => d.Kind != DocumentKind.Quote && d.Number != null && d.IssueDate.Year == year);
-
-    /// <summary>
-    /// Revenue that counts towards the limits of § 19 UStG: payments received in that year.
-    /// Exempt teaching does not count (§ 19 para. 2 UStG), and neither do cancelled invoices.
-    /// </summary>
-    public decimal SmallBusinessRevenue(int year) =>
-        NetTotal(d => d.Status == DocumentStatus.Paid && d.PaidOn?.Year == year && d.TaxCase != TaxCase.Education);
-
-    private decimal NetTotal(Func<BillingDocument, bool> counts)
+    public decimal Revenue(int year)
     {
         var company = Company;
-        return store.Documents().Where(counts).Sum(d => TaxRules.Calculate(d, d.Seller ?? company).Net);
+        return store.Documents()
+            .Where(d => d.Kind != DocumentKind.Quote && d.Number != null && d.IssueDate.Year == year)
+            .Sum(d => TaxRules.Calculate(d, d.Seller ?? company).Net);
+    }
+
+    /// <summary>
+    /// Revenue that counts towards the limits of § 19 UStG: payments received in that year, less refunds.
+    /// Exempt teaching does not count (§ 19 para. 2 UStG).
+    /// </summary>
+    public decimal SmallBusinessRevenue(int year) =>
+        PaidTotals(year, d => d.TaxCase != TaxCase.Education).Sum(t => t.Net);
+
+    /// <summary>Payments received in a year including VAT, less refunds.</summary>
+    public decimal Received(int year) => PaidTotals(year, _ => true).Sum(t => t.Gross);
+
+    private IEnumerable<Totals> PaidTotals(int year, Func<BillingDocument, bool> counts)
+    {
+        var company = Company;
+        return Payments.Of(store.Documents())
+            .Where(p => p.Date.Year == year && counts(p.Document))
+            .Select(p => TaxRules.Calculate(p.Document, p.Document.Seller ?? company));
     }
 
     public static string FileName(BillingDocument document, OutputFormat format)

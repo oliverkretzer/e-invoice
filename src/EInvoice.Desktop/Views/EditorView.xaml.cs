@@ -94,6 +94,7 @@ public partial class EditorView : UserControl, ILeaveAware
         SeriesButton.Show(!isQuote && !isTemplate);
         DeleteButton.Show(!isTemplate);
         FormatField.Show(!isQuote);
+        OrderNumberField.Show(!isQuote);
         IssueDateField.Show(!isTemplate);
         ServiceFromField.Show(!isQuote && !isTemplate);
         ServiceToField.Show(!isQuote && !isTemplate);

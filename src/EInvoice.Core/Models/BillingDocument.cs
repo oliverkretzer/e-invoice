@@ -19,6 +19,8 @@ public partial class BillingDocument : ObservableObject
     [ObservableProperty] private DateOnly? serviceTo;
     /// <summary>Payment term in days; for quotes the number of days the quote is valid.</summary>
     [ObservableProperty] private int days = 14;
+    /// <summary>The customer's purchase order for this invoice.</summary>
+    [ObservableProperty] private string orderNumber = "";
     [ObservableProperty] private string title = "";
     [ObservableProperty] private string intro = "";
     [ObservableProperty] private string closing = "";

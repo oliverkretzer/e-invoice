@@ -12,10 +12,10 @@ tools/                  E-invoice validation and icon generation.
 | Folder | Responsibility |
 | --- | --- |
 | `Models` | Company, customer, document, job, time entry, series |
-| `Billing` | Issue, cancel, correct, remind, bill hours; tax rules and validation |
+| `Billing` | Issue, cancel, correct, remind, bill hours; tax rules, validation, payments and VAT per month |
 | `Export` | PDF and ZUGFeRD (QuestPDF), XRechnung (ZUGFeRD-csharp), Word and Excel (Open XML) |
 | `Assistant` | Turns free text into a proposal (Google Gemini) and applies it to a draft |
-| `Storage` | SQLite database |
+| `Storage` | SQLite database, daily backup |
 | `Formatting` | German numbers and dates, units, countries, number patterns |
 
 `BillingService` is the entry point for everything that happens to a document.
@@ -37,7 +37,7 @@ Objects are stored as JSON in SQLite (`items` and `docs`), with a unique index o
 easily fits into memory, so a relational schema would add migrations without a benefit.
 
 `Store.SchemaVersion` is stored in the file. The app refuses data and backups of a newer version, so increase it whenever
-older versions could no longer read the data.
+older versions could not read the data or would lose a part of it when saving.
 
 ## Desktop
 

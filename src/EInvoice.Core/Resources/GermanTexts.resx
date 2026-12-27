@@ -48,6 +48,7 @@
   <data name="LabelCustomerNumber" xml:space="preserve"><value>Kundennr.</value></data>
   <data name="LabelBuyerVatId" xml:space="preserve"><value>Ihre USt-IdNr.</value></data>
   <data name="LabelBuyerReference" xml:space="preserve"><value>Ihre Referenz</value></data>
+  <data name="LabelOrderNumber" xml:space="preserve"><value>Bestellnummer</value></data>
   <data name="LabelTaxNumber" xml:space="preserve"><value>Steuernr.</value></data>
   <data name="LabelVatId" xml:space="preserve"><value>USt-IdNr.</value></data>
   <data name="Page" xml:space="preserve"><value>Seite</value></data>
@@ -96,6 +97,8 @@
   <!-- Excel -->
   <data name="ExcelInvoicesSheet" xml:space="preserve"><value>Rechnungen</value></data>
   <data name="ExcelLinesSheet" xml:space="preserve"><value>Positionen</value></data>
+  <data name="ExcelPaymentsSheet" xml:space="preserve"><value>Zahlungseingänge</value></data>
+  <data name="ExcelVatSheet" xml:space="preserve"><value>Umsatzsteuer</value></data>
   <data name="ExcelFileName" xml:space="preserve"><value>Rechnungsliste {0}.xlsx</value></data>
   <data name="ExcelNumber" xml:space="preserve"><value>Nummer</value></data>
   <data name="ExcelKind" xml:space="preserve"><value>Art</value></data>
@@ -113,6 +116,15 @@
   <data name="ExcelUnit" xml:space="preserve"><value>Einheit</value></data>
   <data name="ExcelDiscount" xml:space="preserve"><value>Rabatt %</value></data>
   <data name="ExcelVatRate" xml:space="preserve"><value>USt. %</value></data>
+  <data name="ExcelVat" xml:space="preserve"><value>USt.</value></data>
+  <data name="ExcelPeriod" xml:space="preserve"><value>Zeitraum</value></data>
+  <data name="ExcelByPayment" xml:space="preserve"><value>Nach Zahlung (Ist)</value></data>
+  <data name="ExcelByService" xml:space="preserve"><value>Nach Leistung (Soll)</value></data>
+  <data name="ExcelNet19" xml:space="preserve"><value>Netto 19 %</value></data>
+  <data name="ExcelNet7" xml:space="preserve"><value>Netto 7 %</value></data>
+  <data name="ExcelNetWithoutVat" xml:space="preserve"><value>Netto ohne USt.</value></data>
+  <data name="ExcelQuarter" xml:space="preserve"><value>{0}. Quartal</value></data>
+  <data name="ExcelVatHint" xml:space="preserve"><value>Nur ausgestellte Rechnungen, ohne Vorsteuer. Stornos nach Leistung zählen im Zeitraum der ursprünglichen Rechnung, Rückzahlungen am Tag der Stornorechnung.</value></data>
   <data name="ExcelTaxNormal" xml:space="preserve"><value>Normal</value></data>
   <data name="ExcelTaxSmallBusiness" xml:space="preserve"><value>Kleinunternehmer § 19</value></data>
   <data name="ExcelTaxReverseCharge" xml:space="preserve"><value>§ 13b Reverse Charge</value></data>

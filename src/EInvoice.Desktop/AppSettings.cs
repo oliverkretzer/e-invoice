@@ -3,7 +3,6 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using EInvoice.Core;
-using EInvoice.Desktop.Resources;
 
 namespace EInvoice.Desktop;
 
@@ -23,11 +22,11 @@ public class AppSettings
     /// <summary>Ask GitHub for a new version on startup.</summary>
     public bool CheckForUpdates { get; set; } = true;
 
-    /// <summary>
-    /// Deliberately not "Documents": there, the controlled folder access of Windows Defender blocks unknown apps.
-    /// </summary>
-    public string OutputFolder { get; set; } =
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), Strings.AppName);
+    /// <summary>Finished documents. Empty until <see cref="Load"/> has chosen the default.</summary>
+    public string OutputFolder { get; set; } = "";
+
+    /// <summary>Automatic backups.</summary>
+    public string BackupFolder { get; set; } = Folders.Backups;
 
     /// <summary>Encrypted with Windows DPAPI and therefore bound to the user account.</summary>
     public string? AiKeyEncrypted { get; set; }
@@ -35,6 +34,18 @@ public class AppSettings
     public string AiModel { get; set; } = GeminiAssistant.DefaultModel;
 
     public static AppSettings Load()
+    {
+        var settings = Read();
+        var folder = Folders.MoveInvoices(settings.OutputFolder, Folders.Invoices, Folders.FormerInvoices);
+        if (folder != settings.OutputFolder)
+        {
+            settings.OutputFolder = folder;
+            settings.Save();
+        }
+        return settings;
+    }
+
+    private static AppSettings Read()
     {
         try
         {

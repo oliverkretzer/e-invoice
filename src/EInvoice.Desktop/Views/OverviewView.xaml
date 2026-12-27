@@ -5,6 +5,10 @@
                Text="{x:Static r:Strings.Overview}"
                Style="{StaticResource H1}"
                Margin="0,0,0,14" HorizontalAlignment="Left" />
+    <TextBlock x:Name="BackupWarning" DockPanel.Dock="Top"
+               Style="{StaticResource Body}"
+               Foreground="{DynamicResource Warn}"
+               TextWrapping="Wrap" Margin="2,0,0,14" />
     <Grid>
       <Grid.ColumnDefinitions>
         <ColumnDefinition />
@@ -56,29 +60,36 @@
               <RowDefinition Height="32" />
               <RowDefinition Height="32" />
               <RowDefinition Height="32" />
+              <RowDefinition Height="32" />
               <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <TextBlock Text="{x:Static r:Strings.NetRevenue}" Style="{StaticResource Soft}" FontSize="14" />
             <TextBlock x:Name="RevenueAmount" Grid.Column="1" HorizontalAlignment="Right"
                        Style="{StaticResource Body}"
                        FontWeight="SemiBold" />
-            <TextBlock Text="{x:Static r:Strings.Outstanding}"
+            <TextBlock Text="{x:Static r:Strings.Received}"
                        Style="{StaticResource Soft}"
                        FontSize="14" Grid.Row="1" />
-            <TextBlock x:Name="OpenAmount" Grid.Row="1" Grid.Column="1"
+            <TextBlock x:Name="ReceivedAmount" Grid.Row="1" Grid.Column="1"
+                       Style="{StaticResource Body}"
+                       FontWeight="SemiBold" HorizontalAlignment="Right" />
+            <TextBlock Text="{x:Static r:Strings.Outstanding}"
+                       Style="{StaticResource Soft}"
+                       FontSize="14" Grid.Row="2" />
+            <TextBlock x:Name="OpenAmount" Grid.Row="2" Grid.Column="1"
                        Style="{StaticResource Body}"
                        FontWeight="SemiBold" HorizontalAlignment="Right" />
             <TextBlock Text="{x:Static r:Strings.ThereofOverdue}"
                        Style="{StaticResource Soft}"
-                       FontSize="14" Grid.Row="2" />
-            <TextBlock x:Name="OverdueAmount" Grid.Row="2" Grid.Column="1"
+                       FontSize="14" Grid.Row="3" />
+            <TextBlock x:Name="OverdueAmount" Grid.Row="3" Grid.Column="1"
                        Style="{StaticResource Body}"
                        FontWeight="SemiBold" HorizontalAlignment="Right" />
             <TextBlock x:Name="HoursLabel"
                        Text="{x:Static r:Strings.UnbilledHours}"
                        Style="{StaticResource Soft}"
-                       FontSize="14" Grid.Row="3" Margin="0,6" />
-            <TextBlock x:Name="HoursAmount" Grid.Row="3" Grid.Column="1"
+                       FontSize="14" Grid.Row="4" Margin="0,6" />
+            <TextBlock x:Name="HoursAmount" Grid.Row="4" Grid.Column="1"
                        Style="{StaticResource Body}"
                        FontWeight="SemiBold" HorizontalAlignment="Right" />
           </Grid>

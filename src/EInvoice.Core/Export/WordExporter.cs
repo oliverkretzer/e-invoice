@@ -89,7 +89,8 @@ public static class WordExporter
         return TextFormat.JoinFilled(FieldSeparator,
             $"{GermanTexts.LabelDate}: {German.Date(document.IssueDate)}",
             document.Kind == DocumentKind.Quote ? "" : service,
-            DocumentTexts.Labeled($"{GermanTexts.LabelCustomerNumber}:", document.Buyer.Number));
+            DocumentTexts.Labeled($"{GermanTexts.LabelCustomerNumber}:", document.Buyer.Number),
+            DocumentTexts.Labeled($"{GermanTexts.LabelOrderNumber}:", document.OrderNumber));
     }
 
     private static void AddLines(Body body, BillingDocument document, Company seller)

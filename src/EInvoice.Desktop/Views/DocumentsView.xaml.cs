@@ -106,14 +106,13 @@ public partial class DocumentsView : UserControl
 
     private async void OnExportExcel(object sender, RoutedEventArgs e)
     {
-        var issued = rows.Select(r => r.Document).Where(d => d.Number != null).ToList();
-        var years = issued.Select(d => d.IssueDate.Year).Distinct().OrderDescending().ToList();
-        var yearBox = new ComboBox { ItemsSource = years, SelectedIndex = 0 };
+        var documents = rows.Select(r => r.Document).ToList();
+        var yearBox = new ComboBox { ItemsSource = ExcelExporter.Years(documents), SelectedIndex = 0 };
         if (!await App.Shell.AskAsync(Strings.ExportExcelTitle, new DialogForm().Add(Strings.Year, yearBox), Strings.Save))
             return;
 
         var year = (int)yearBox.SelectedItem;
-        var data = ExcelExporter.Export(issued.Where(d => d.IssueDate.Year == year), App.Billing.Company);
+        var data = ExcelExporter.Export(documents, App.Billing.Company, year);
         var path = OutputFiles.Save(new ExportFile(GermanTexts.ExcelFileName.With(year), data), year);
         App.Shell.Toast(Strings.InvoiceListSaved, Strings.OpenFile, () => OutputFiles.Open(path));
     }

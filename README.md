@@ -18,7 +18,8 @@ e-invoices (ZUGFeRD and XRechnung), and keeps all data on your own PC.
 - **Time tracking** per job, billed per customer with one click
 - **Recurring invoices** that show up as drafts when they are due
 - **AI input (optional)**: describe an invoice in your own words, typed or dictated in German
-- **Excel export** of all invoices of a year, backup and restore
+- **Excel export** per year: invoices, payments received and VAT per month and quarter
+- **Automatic daily backup**, and restore
 - **Updates** from GitHub releases, installed when you say so
 - **English and German UI** that follows the Windows language, light and dark. The documents themselves are in German.
 
@@ -40,7 +41,8 @@ The file is not code-signed, so Windows SmartScreen may show a warning on the fi
 | What | Where |
 | --- | --- |
 | Database and settings | `%LocalAppData%\EInvoice` |
-| Finished documents | `%UserProfile%\My Invoices` (German Windows: `Meine Rechnungen`), can be changed in the settings |
+| Finished documents | `%UserProfile%\Invoice\My Invoices`, can be changed in the settings |
+| Automatic backups | `%UserProfile%\Invoice\Backup`, can be changed in the settings. They are not encrypted. |
 
 Everything works offline, except for these optional features:
 

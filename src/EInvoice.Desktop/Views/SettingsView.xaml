@@ -277,8 +277,16 @@
                         Click="OnCheckForUpdate" Margin="12,0,0,0" />
                 <TextBlock x:Name="VersionText" Style="{StaticResource Soft}" Margin="14,0,0,0" />
               </DockPanel>
-              <DockPanel x:Name="BackupRow" Margin="0,0,10,20" LastChildFill="False">
+              <DockPanel Margin="0,0,10,4">
                 <TextBlock Text="{x:Static r:Strings.Backup}" Style="{StaticResource Body}" Width="120" />
+                <Button DockPanel.Dock="Right"
+                        Style="{StaticResource Quiet}"
+                        Content="{x:Static r:Strings.Change}"
+                        Click="OnChooseBackupFolder" />
+                <TextBlock x:Name="BackupFolder" Style="{StaticResource Soft}" FontSize="14" />
+              </DockPanel>
+              <TextBlock Style="{StaticResource Soft}" Margin="120,0,10,14" Text="{x:Static r:Strings.BackupHint}" />
+              <DockPanel x:Name="BackupRow" Margin="120,0,10,20" LastChildFill="False">
                 <Button Style="{StaticResource Quiet}" Content="{x:Static r:Strings.SaveBackup}" Click="OnBackup" />
                 <Button Style="{StaticResource Quiet}"
                         Content="{x:Static r:Strings.Restore}"

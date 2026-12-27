@@ -6,8 +6,11 @@ namespace EInvoice.Core;
 /// <summary>All data in a single SQLite file. Objects are stored as JSON, document numbers are unique.</summary>
 public sealed class Store : IDisposable
 {
-    /// <summary>Increase this when older versions of the app can no longer read the data. Zero means version 1.4.0 or older.</summary>
-    public const int SchemaVersion = 1;
+    /// <summary>
+    /// Increase this when older versions of the app cannot read the data or would lose a part of it when saving.
+    /// 0: up to version 1.4.0, 1: new tax case, 2: order number.
+    /// </summary>
+    public const int SchemaVersion = 2;
 
     private const int FirstCustomerNumber = 10001;
 

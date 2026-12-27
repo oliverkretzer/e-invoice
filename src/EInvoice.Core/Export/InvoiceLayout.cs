@@ -116,6 +116,8 @@ internal sealed class InvoiceLayout(BillingDocument document, Company seller, Re
         }
         if (document.Buyer.Number != "")
             yield return (GermanTexts.LabelCustomerNumber, document.Buyer.Number);
+        if (!string.IsNullOrWhiteSpace(document.OrderNumber))
+            yield return (GermanTexts.LabelOrderNumber, document.OrderNumber.Trim());
         if (document.Buyer.VatId != "")
             yield return (GermanTexts.LabelBuyerVatId, document.Buyer.VatId);
         if (document.Buyer.BuyerReference != "")

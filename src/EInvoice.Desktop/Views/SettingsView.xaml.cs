@@ -55,6 +55,7 @@ public partial class SettingsView : UserControl
         ThemeBox.SelectedIndex = (int)App.Settings.Theme;
         ModelBox.Text = App.Settings.AiModel;
         OutputFolder.Text = App.Settings.OutputFolder;
+        BackupFolder.Text = App.Settings.BackupFolder;
         UpdateBox.IsChecked = App.Settings.CheckForUpdates;
         VersionText.Text = Strings.VersionLabel.With(Updater.CurrentVersion.ToString(3));
         UpdateRow.Show(!isFirstRun && Updater.IsSupported);
@@ -319,6 +320,20 @@ public partial class SettingsView : UserControl
             return;
         App.Settings.OutputFolder = OutputFolder.Text = dialog.FolderName;
         App.Settings.Save();
+    }
+
+    /// <summary>Saves a backup right away, which also shows whether the folder can be used.</summary>
+    private void OnChooseBackupFolder(object sender, RoutedEventArgs e)
+    {
+        var dialog = new OpenFolderDialog { Title = Strings.ChooseBackupFolder };
+        if (dialog.ShowDialog() != true)
+            return;
+        App.Settings.BackupFolder = BackupFolder.Text = dialog.FolderName;
+        App.Settings.Save();
+        if (isFirstRun)
+            return;
+        App.BackUp();
+        App.Shell.Toast(App.HasBackupFailed ? Strings.BackupFailed : Strings.BackupSaved);
     }
 
     private void OnShowArticles(object sender, RoutedEventArgs e) => App.Shell.ShowArticles();

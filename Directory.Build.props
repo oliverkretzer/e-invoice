@@ -8,6 +8,6 @@
     <NuGetAuditMode>all</NuGetAuditMode>
     <NeutralLanguage>en</NeutralLanguage>
     <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
-    <Version>1.4.1</Version>
+    <Version>1.5.0</Version>
   </PropertyGroup>
 </Project>

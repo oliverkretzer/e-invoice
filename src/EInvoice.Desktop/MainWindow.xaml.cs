@@ -18,7 +18,7 @@ public partial class MainWindow : Window
 
     private readonly NavigationItem[] navigationItems =
     [
-        new(Section.Overview, Strings.Overview, "\uE80F", () => new OverviewView()),
+        new(Section.Overview, Strings.Overview, "\uE80F", CreateOverview),
         new(Section.Hours, Strings.Hours, "\uE823", () => new HoursView()),
         new(Section.Invoices, Strings.Invoices, "\uE8A5", () => new DocumentsView(DocumentKind.Invoice)),
         new(Section.Quotes, Strings.Quotes, "\uE8F2", () => new DocumentsView(DocumentKind.Quote)),
@@ -160,6 +160,13 @@ public partial class MainWindow : Window
         var closing = dialog;
         dialog = null;
         closing?.TrySetResult(confirmed);
+    }
+
+    /// <summary>The app may stay open for days, so the backup is not only checked on startup.</summary>
+    private static OverviewView CreateOverview()
+    {
+        App.BackUp();
+        return new OverviewView();
     }
 
     private void HideToast()

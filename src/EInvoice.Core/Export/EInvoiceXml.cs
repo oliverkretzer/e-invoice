@@ -13,6 +13,7 @@ public static class EInvoiceXml
         var invoice = InvoiceDescriptor.CreateInvoice(DocumentTexts.Number(document), ToDateTime(document.IssueDate), CurrencyCodes.EUR);
         invoice.Type = document.Kind == DocumentKind.Cancellation ? InvoiceType.Correction : InvoiceType.Invoice;
         invoice.ReferenceOrderNo = NullIfBlank(document.Buyer.BuyerReference) ?? document.Buyer.Number;
+        invoice.OrderNo = NullIfBlank(document.OrderNumber);
         if (format == OutputFormat.XRechnung)
             invoice.BusinessProcess = PeppolBusinessProcess;
 

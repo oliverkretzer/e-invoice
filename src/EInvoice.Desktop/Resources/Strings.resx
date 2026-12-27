@@ -89,6 +89,7 @@ Details are in {1}</value></data>
   <data name="TodoQuoteExpired" xml:space="preserve"><value>This quote has expired</value></data>
   <data name="TodoQuoteExpires" xml:space="preserve"><value>This quote is only valid until {0}</value></data>
   <data name="NetRevenue" xml:space="preserve"><value>Net revenue</value></data>
+  <data name="Received" xml:space="preserve"><value>Received incl. VAT</value></data>
   <data name="Outstanding" xml:space="preserve"><value>Outstanding</value></data>
   <data name="ThereofOverdue" xml:space="preserve"><value>Of which overdue</value></data>
   <data name="UnbilledHours" xml:space="preserve"><value>Unbilled hours</value></data>
@@ -204,6 +205,7 @@ If the customer already has the old invoice, send them the cancellation as well.
   <data name="QuoteDate" xml:space="preserve"><value>Quote date</value></data>
   <data name="ServiceFrom" xml:space="preserve"><value>Service date / from</value></data>
   <data name="ServiceTo" xml:space="preserve"><value>Service to (optional)</value></data>
+  <data name="OrderNumber" xml:space="preserve"><value>Purchase order number (optional)</value></data>
   <data name="PayableInDays" xml:space="preserve"><value>Payable in days</value></data>
   <data name="ValidForDays" xml:space="preserve"><value>Valid for days</value></data>
   <data name="TaxCase" xml:space="preserve"><value>Tax case</value></data>
@@ -445,6 +447,10 @@ If the customer already has the old invoice, send them the cancellation as well.
   <data name="SaveBackup" xml:space="preserve"><value>Save backup</value></data>
   <data name="BackupSaved" xml:space="preserve"><value>Backup saved.</value></data>
   <data name="BackupFailed" xml:space="preserve"><value>Windows does not allow saving there. Choose another folder or a USB drive.</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>The app saves a backup here once a day. The files contain customer data and are not encrypted. Another drive also protects you if the disk fails.</value></data>
+  <data name="ChooseBackupFolder" xml:space="preserve"><value>Folder for automatic backups</value></data>
+  <data name="BackupFailedSince" xml:space="preserve"><value>The automatic backup to “{0}” failed. Last backup: {1}. Check the folder and the free disk space.</value></data>
+  <data name="BackupFailedNoneYet" xml:space="preserve"><value>The automatic backup to “{0}” failed. There is none yet. Check the folder and the free disk space.</value></data>
   <data name="Restore" xml:space="preserve"><value>Restore</value></data>
   <data name="RestoreBackup" xml:space="preserve"><value>Restore backup</value></data>
   <data name="ChooseBackup" xml:space="preserve"><value>Choose backup</value></data>

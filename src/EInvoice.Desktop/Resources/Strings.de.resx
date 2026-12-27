@@ -89,6 +89,7 @@ Details stehen in {1}</value></data>
   <data name="TodoQuoteExpired" xml:space="preserve"><value>Angebot ist abgelaufen</value></data>
   <data name="TodoQuoteExpires" xml:space="preserve"><value>Angebot gilt nur noch bis {0}</value></data>
   <data name="NetRevenue" xml:space="preserve"><value>Umsatz netto</value></data>
+  <data name="Received" xml:space="preserve"><value>Eingegangen brutto</value></data>
   <data name="Outstanding" xml:space="preserve"><value>Noch offen</value></data>
   <data name="ThereofOverdue" xml:space="preserve"><value>Davon überfällig</value></data>
   <data name="UnbilledHours" xml:space="preserve"><value>Stunden ohne Rechnung</value></data>
@@ -204,6 +205,7 @@ Hat der Kunde die alte Rechnung schon, schicke ihm auch das Storno.</value></dat
   <data name="QuoteDate" xml:space="preserve"><value>Angebotsdatum</value></data>
   <data name="ServiceFrom" xml:space="preserve"><value>Leistung am / von</value></data>
   <data name="ServiceTo" xml:space="preserve"><value>Leistung bis (optional)</value></data>
+  <data name="OrderNumber" xml:space="preserve"><value>Bestellnummer des Kunden (optional)</value></data>
   <data name="PayableInDays" xml:space="preserve"><value>Zahlbar in Tagen</value></data>
   <data name="ValidForDays" xml:space="preserve"><value>Gültig in Tagen</value></data>
   <data name="TaxCase" xml:space="preserve"><value>Steuerfall</value></data>
@@ -445,6 +447,10 @@ Hat der Kunde die alte Rechnung schon, schicke ihm auch das Storno.</value></dat
   <data name="SaveBackup" xml:space="preserve"><value>Sicherung speichern</value></data>
   <data name="BackupSaved" xml:space="preserve"><value>Sicherung gespeichert.</value></data>
   <data name="BackupFailed" xml:space="preserve"><value>Windows lässt das Speichern dort nicht zu. Wähle einen anderen Ordner oder einen USB-Stick.</value></data>
+  <data name="BackupHint" xml:space="preserve"><value>Die App sichert einmal am Tag automatisch hierhin. Die Dateien enthalten Kundendaten und sind nicht verschlüsselt. Ein anderes Laufwerk schützt auch bei einem Defekt der Festplatte.</value></data>
+  <data name="ChooseBackupFolder" xml:space="preserve"><value>Ordner für automatische Sicherungen</value></data>
+  <data name="BackupFailedSince" xml:space="preserve"><value>Die automatische Sicherung nach „{0}“ hat nicht geklappt. Letzte Sicherung: {1}. Prüfe den Ordner und den freien Speicherplatz.</value></data>
+  <data name="BackupFailedNoneYet" xml:space="preserve"><value>Die automatische Sicherung nach „{0}“ hat nicht geklappt. Es gibt noch keine. Prüfe den Ordner und den freien Speicherplatz.</value></data>
   <data name="Restore" xml:space="preserve"><value>Wiederherstellen</value></data>
   <data name="RestoreBackup" xml:space="preserve"><value>Sicherung wiederherstellen</value></data>
   <data name="ChooseBackup" xml:space="preserve"><value>Sicherung auswählen</value></data>

@@ -22,6 +22,16 @@ public partial class OverviewView : UserControl
         ShowFigures();
         ShowUnbilledHours();
         ShowSmallBusinessLimit();
+        BackupWarning.Show(App.HasBackupFailed);
+        BackupWarning.Text = BackupWarningText();
+    }
+
+    private static string BackupWarningText()
+    {
+        var latest = new AutoBackup(App.Settings.BackupFolder).Latest;
+        return latest is { } date
+            ? Strings.BackupFailedSince.With(App.Settings.BackupFolder, German.Date(date))
+            : Strings.BackupFailedNoneYet.With(App.Settings.BackupFolder);
     }
 
     private void ShowTodos()
@@ -54,6 +64,7 @@ public partial class OverviewView : UserControl
         var overdue = open.Where(d => d.IsOverdue(App.Today)).ToList();
         YearHeading.Text = App.Today.Year.ToString();
         RevenueAmount.Text = German.Euro(App.Billing.Revenue(App.Today.Year));
+        ReceivedAmount.Text = German.Euro(App.Billing.Received(App.Today.Year));
         OpenAmount.Text = German.Euro(open.Sum(Gross));
         OverdueAmount.Text = German.Euro(overdue.Sum(Gross));
         if (overdue.Count > 0)

@@ -239,6 +239,9 @@
                 <HeaderedContentControl Header="{x:Static r:Strings.Subject}">
                   <TextBox Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
                 </HeaderedContentControl>
+                <HeaderedContentControl x:Name="OrderNumberField" Header="{x:Static r:Strings.OrderNumber}">
+                  <TextBox Text="{Binding OrderNumber, UpdateSourceTrigger=PropertyChanged}" />
+                </HeaderedContentControl>
                 <HeaderedContentControl Header="{x:Static r:Strings.Introduction}">
                   <TextBox Text="{Binding Intro, UpdateSourceTrigger=PropertyChanged}"
                            AcceptsReturn="True" TextWrapping="Wrap" MinHeight="58" />

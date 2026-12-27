@@ -29,6 +29,24 @@ public partial class App : Application
     public static MainWindow Shell => (MainWindow)Current.MainWindow;
     public static DateOnly Today => DateOnly.FromDateTime(DateTime.Today);
 
+    /// <summary>Whether the last automatic backup failed.</summary>
+    public static bool HasBackupFailed { get; private set; }
+
+    /// <summary>Saves the backup of the day if it is still missing. A failure is shown on the overview.</summary>
+    public static void BackUp()
+    {
+        try
+        {
+            new AutoBackup(Settings.BackupFolder).Run(Store, Today);
+            HasBackupFailed = false;
+        }
+        catch (Exception e)
+        {
+            Log(e);
+            HasBackupFailed = true;
+        }
+    }
+
     public static void OpenStore()
     {
         Store = new Store(AppPaths.Database);

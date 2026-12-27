@@ -68,6 +68,7 @@ public class ExportTests : StoreTestBase
         Export("public-authority", Issue(d =>
         {
             d.Buyer.BuyerReference = "04011000-12345-03";
+            d.OrderNumber = "PO-4711";
             d.Buyer.Email = "";
             d.ServiceTo = d.ServiceFrom.AddDays(3);
         }));
@@ -106,7 +107,7 @@ public class ExportTests : StoreTestBase
         Store.Save(TestData.Company(smallBusiness: true));
         Export("small-business", Issue(_ => { }));
 
-        File.WriteAllBytes(Path.Combine(directory, GermanTexts.ExcelFileName.With(2026)), ExcelExporter.Export(Store.Documents(), TestData.Company()));
+        File.WriteAllBytes(Path.Combine(directory, GermanTexts.ExcelFileName.With(2026)), ExcelExporter.Export(Store.Documents(), TestData.Company(), 2026));
         File.WriteAllBytes(Path.Combine(directory, "preview.png"), PdfRenderer.PreviewPages(standard, standard.Seller!)[0]);
     }
 
@@ -118,10 +119,34 @@ public class ExportTests : StoreTestBase
         draft.TaxCase = TaxCase.Education;
         draft.Number = "RE-1";
 
-        using var workbook = new ClosedXML.Excel.XLWorkbook(new MemoryStream(ExcelExporter.Export([draft], Billing.Company)));
+        using var workbook = new ClosedXML.Excel.XLWorkbook(new MemoryStream(ExcelExporter.Export([draft], Billing.Company, 2026)));
         var texts = workbook.Worksheets.SelectMany(sheet => sheet.CellsUsed()).Select(cell => cell.GetString()).ToList();
 
         Assert.Contains(GermanTexts.ExcelTaxEducation, texts);
         Assert.DoesNotContain(GermanTexts.ExcelTaxSmallBusiness, texts);
+    }
+
+    [Fact]
+    public void The_order_number_appears_on_the_invoice_but_not_with_the_customer()
+    {
+        var draft = Draft(OutputFormat.Pdf);
+        draft.OrderNumber = "PO-4711";
+        draft.Buyer.BuyerReference = "04011000-12345-03";
+        var (invoice, file) = Billing.Issue(draft);
+
+        Assert.Contains("PO-4711", PdfText(file));
+        var xml = System.Text.Encoding.UTF8.GetString(Billing.Export(invoice, OutputFormat.XRechnung).Data);
+        Assert.Matches(@"BuyerOrderReferencedDocument>\s*<ram:IssuerAssignedID>PO-4711<", xml);
+        Assert.Contains("BuyerReference>04011000-12345-03<", xml);
+        Assert.Equal("04011000-12345-03", Store.Customers().Single().BuyerReference);
+    }
+
+    [Fact]
+    public void A_corrected_invoice_keeps_the_order_number()
+    {
+        var draft = Draft();
+        draft.OrderNumber = "PO-4711";
+
+        Assert.Equal("PO-4711", Billing.Correct(Billing.Issue(draft).Document).Draft.OrderNumber);
     }
 }

@@ -5,6 +5,7 @@ namespace EInvoice.Desktop;
 /// <summary>Where the app keeps its data. Set EINVOICE_DATA to use a separate folder for testing.</summary>
 public static class AppPaths
 {
+    public static bool IsTestData { get; } = Environment.GetEnvironmentVariable("EINVOICE_DATA") != null;
     public static string DataDirectory { get; } = Environment.GetEnvironmentVariable("EINVOICE_DATA")
         ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "EInvoice");
 
