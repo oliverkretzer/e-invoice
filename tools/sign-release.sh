@@ -18,7 +18,8 @@ gh release download "$tag" --repo "$repository" --pattern EInvoice.exe --dir "$d
 
 echo "Checking that GitHub Actions built the file from the local commit $commit"
 gh attestation verify "$directory/EInvoice.exe" --repo "$repository" \
-  --signer-workflow "$repository/.github/workflows/release.yml" --source-ref "refs/tags/$tag" --source-digest "$commit"
+  --signer-workflow "$repository/.github/workflows/release.yml" --source-ref "refs/tags/$tag" --source-digest "$commit" \
+  --deny-self-hosted-runners
 
 hash=$(sha256sum < "$directory/EInvoice.exe" | cut -d ' ' -f 1)
 printf '%s %s' "${tag#v}" "$hash" | openssl dgst -sha256 -sign "$key" -out "$directory/signature"
