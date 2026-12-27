@@ -402,6 +402,8 @@ If the customer already has the old invoice, send them the cancellation as well.
   <data name="PictureUnreadable" xml:space="preserve"><value>This picture cannot be read. Use a PNG or JPG file.</value></data>
   <data name="SmallBusiness" xml:space="preserve"><value>I run a small business under § 19 UStG</value></data>
   <data name="SmallBusinessHint" xml:space="preserve"><value>The app then charges no VAT and adds the mandatory note to every invoice. Requirement: at most €25,000 revenue in the previous year and €100,000 in the current year. Plain PDF invoices are always sufficient for you, but you can still issue e-invoices.</value></data>
+  <data name="TeachesTaxFree" xml:space="preserve"><value>My teaching is usually tax-exempt under § 4 No. 21 UStG</value></data>
+  <data name="TeachesTaxFreeHint" xml:space="preserve"><value>New invoices, quotes and jobs then start as tax-exempt teaching. You can change this for other services each time. Only if the requirements are met; ask your tax adviser if in doubt.</value></data>
   <data name="TaxNumber" xml:space="preserve"><value>Tax number</value></data>
   <data name="VatIdIfAvailable" xml:space="preserve"><value>VAT ID (if available)</value></data>
   <data name="BankAccount" xml:space="preserve"><value>Bank account</value></data>

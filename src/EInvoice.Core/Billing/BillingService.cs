@@ -25,6 +25,7 @@ public class BillingService(Store store, Func<DateOnly>? clock = null)
             Days = quote ? company.QuoteValidDays : company.PaymentDays,
             Intro = quote ? GermanTexts.QuoteIntro : company.DefaultIntro,
             Closing = company.DefaultClosing,
+            TaxCase = company.TaxFreeTeaching ? TaxCase.Education : TaxCase.Normal,
         };
     }
 

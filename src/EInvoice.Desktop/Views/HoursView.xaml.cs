@@ -203,7 +203,7 @@ public partial class HoursView : UserControl
 
     private async void OnNewJob(object sender, RoutedEventArgs e)
     {
-        var job = new Job();
+        var job = App.Hours.NewJob();
         if (!await HoursDialogs.EditJobAsync(job, isNew: true))
             return;
         lastJobId = job.Id;

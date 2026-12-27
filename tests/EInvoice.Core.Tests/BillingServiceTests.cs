@@ -174,4 +174,25 @@ public class BillingServiceTests : StoreTestBase
         Assert.Equal(net, Billing.SmallBusinessRevenue(Today.Year));
         Assert.Equal(2 * net, Billing.Revenue(Today.Year));
     }
+
+    [Theory]
+    [InlineData(DocumentKind.Invoice)]
+    [InlineData(DocumentKind.Quote)]
+    public void New_documents_start_tax_free_if_the_company_teaches_tax_free(DocumentKind kind)
+    {
+        Assert.Equal(TaxCase.Normal, Billing.New(kind).TaxCase);
+
+        SaveTeachingCompany();
+
+        Assert.Equal(TaxCase.Education, Billing.New(kind).TaxCase);
+    }
+
+    [Fact]
+    public void Copies_keep_their_tax_case_if_the_company_teaches_tax_free()
+    {
+        var original = Draft();
+        SaveTeachingCompany();
+
+        Assert.Equal(TaxCase.Normal, Billing.CopyAs(original, DocumentKind.Invoice).TaxCase);
+    }
 }

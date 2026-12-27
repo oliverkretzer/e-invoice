@@ -9,6 +9,9 @@ public class HoursBilling(Store store, BillingService billing)
     public static BillingDocument? BilledIn(TimeEntry entry, IReadOnlyDictionary<Guid, BillingDocument> documents) =>
         entry.DocId is { } id && documents.TryGetValue(id, out var document) && document.Status != DocumentStatus.Cancelled ? document : null;
 
+    /// <summary>A job with the defaults of the company. It is not saved yet.</summary>
+    public Job NewJob() => new() { TaxFree = billing.Company.TaxFreeTeaching };
+
     public List<TimeEntry> OpenEntries()
     {
         var documents = store.Documents().ToDictionary(d => d.Id);
@@ -35,8 +38,8 @@ public class HoursBilling(Store store, BillingService billing)
         var draft = billing.New(DocumentKind.Invoice);
         draft.Buyer = store.Customers().FirstOrDefault(c => c.Id == jobs[0].CustomerId)
             ?? throw new InvalidOperationException(Messages.JobCustomerDeleted);
-        if (jobs[0].TaxFree)
-            draft.TaxCase = TaxCase.Education;
+        // The jobs decide, not the default of the company
+        draft.TaxCase = jobs[0].TaxFree ? TaxCase.Education : TaxCase.Normal;
         draft.ServiceFrom = entries.Min(e => e.Date);
         var lastDay = entries.Max(e => e.Date);
         draft.ServiceTo = lastDay == draft.ServiceFrom ? null : lastDay;

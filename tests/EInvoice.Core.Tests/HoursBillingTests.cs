@@ -117,4 +117,24 @@ public class HoursBillingTests : StoreTestBase
 
         Assert.Throws<InvalidOperationException>(() => Hours.CreateDraft(Hours.OpenEntries(), listDays: true));
     }
+
+    [Fact]
+    public void New_jobs_start_tax_free_if_the_company_teaches_tax_free()
+    {
+        Assert.False(Hours.NewJob().TaxFree);
+
+        SaveTeachingCompany();
+
+        Assert.True(Hours.NewJob().TaxFree);
+    }
+
+    [Fact]
+    public void Taxable_jobs_stay_taxable_if_the_company_teaches_tax_free()
+    {
+        SaveTeachingCompany();
+        var (project, _) = SaveTwoJobs();
+        SaveHours(project, 5, 2);
+
+        Assert.Equal(TaxCase.Normal, Hours.CreateDraft(Hours.OpenEntries(), listDays: true).TaxCase);
+    }
 }

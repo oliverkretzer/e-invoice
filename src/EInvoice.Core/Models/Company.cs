@@ -30,6 +30,8 @@ public partial class Company : ObservableObject
     [ObservableProperty] private string accentColor = DefaultAccentColor;
     /// <summary>Small business that does not charge VAT (§ 19 UStG).</summary>
     [ObservableProperty] private bool smallBusiness;
+    /// <summary>New documents and jobs start as VAT-exempt teaching (§ 4 No. 21 UStG).</summary>
+    [ObservableProperty] private bool taxFreeTeaching;
     [ObservableProperty] private int paymentDays = 14;
     [ObservableProperty] private int quoteValidDays = 30;
     [ObservableProperty] private string invoicePattern = "RE-{YYYY}-{NNNN}";

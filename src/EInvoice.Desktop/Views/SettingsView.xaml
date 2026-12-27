@@ -129,6 +129,8 @@
               <TextBlock Text="{x:Static r:Strings.TabTax}" Style="{StaticResource H2}" Margin="0,14,0,12" />
               <CheckBox FontSize="14" IsChecked="{Binding SmallBusiness}" Content="{x:Static r:Strings.SmallBusiness}" />
               <TextBlock Style="{StaticResource Soft}" Margin="2,2,10,14" Text="{x:Static r:Strings.SmallBusinessHint}" />
+              <CheckBox FontSize="14" IsChecked="{Binding TaxFreeTeaching}" Content="{x:Static r:Strings.TeachesTaxFree}" />
+              <TextBlock Style="{StaticResource Soft}" Margin="2,2,10,14" Text="{x:Static r:Strings.TeachesTaxFreeHint}" />
               <Grid>
                 <Grid.ColumnDefinitions>
                   <ColumnDefinition />

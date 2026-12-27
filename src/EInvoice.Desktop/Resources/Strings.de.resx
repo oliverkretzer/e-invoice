@@ -402,6 +402,8 @@ Hat der Kunde die alte Rechnung schon, schicke ihm auch das Storno.</value></dat
   <data name="PictureUnreadable" xml:space="preserve"><value>Dieses Bild lässt sich nicht lesen. Nimm eine PNG- oder JPG-Datei.</value></data>
   <data name="SmallBusiness" xml:space="preserve"><value>Ich bin Kleinunternehmer nach § 19 UStG</value></data>
   <data name="SmallBusinessHint" xml:space="preserve"><value>Dann berechnet das Programm keine Umsatzsteuer und setzt den Pflichthinweis auf jede Rechnung. Voraussetzung: höchstens 25.000 € Umsatz im Vorjahr und 100.000 € im laufenden Jahr. Normale PDF-Rechnungen reichen für dich immer, E-Rechnungen kannst du trotzdem ausstellen.</value></data>
+  <data name="TeachesTaxFree" xml:space="preserve"><value>Ich unterrichte meist steuerfrei nach § 4 Nr. 21 UStG</value></data>
+  <data name="TeachesTaxFreeHint" xml:space="preserve"><value>Neue Rechnungen, Angebote und Aufträge sind dann als steuerfreier Unterricht voreingestellt. Für andere Leistungen kannst du das jeweils ändern. Nur wenn die Voraussetzungen erfüllt sind, frag im Zweifel deinen Steuerberater.</value></data>
   <data name="TaxNumber" xml:space="preserve"><value>Steuernummer</value></data>
   <data name="VatIdIfAvailable" xml:space="preserve"><value>USt-IdNr. (falls vorhanden)</value></data>
   <data name="BankAccount" xml:space="preserve"><value>Bankverbindung</value></data>

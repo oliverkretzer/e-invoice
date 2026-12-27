@@ -36,6 +36,14 @@ public abstract class StoreTestBase : IDisposable
         return draft;
     }
 
+    /// <summary>A small business whose teaching is usually exempt under § 4 No. 21 UStG.</summary>
+    protected void SaveTeachingCompany()
+    {
+        var company = TestData.Company(smallBusiness: true);
+        company.TaxFreeTeaching = true;
+        Store.Save(company);
+    }
+
     protected (Job Shop, Job App) SaveTwoJobs()
     {
         var customer = TestData.Buyer();
