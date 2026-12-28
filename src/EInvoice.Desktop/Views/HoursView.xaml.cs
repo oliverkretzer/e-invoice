@@ -102,7 +102,9 @@ public partial class HoursView : UserControl
         FolderQuantity.Text = folder.HasOpenHours ? Strings.QuantityOpen.With(folder.Quantity) : Strings.NothingOpen;
         EditJobButton.Show(folder.IsJob);
         BillButton.Show(folder.CustomerId != null && folder.HasOpenHours);
-        AutomationProperties.SetName(BillButton, Strings.BillNamed.With(folder.Name));
+        var billLabel = folder.IsCustomer ? Strings.BillAll : Strings.Bill;
+        BillButton.Content = billLabel;
+        AutomationProperties.SetName(BillButton, $"{billLabel}: {folder.Name}");
 
         EntryForm.Show(folder.Job is { Closed: false });
         if (folder.Job is { } job)
@@ -130,6 +132,7 @@ public partial class HoursView : UserControl
         HourRow.AssignMonths(rows);
         List.ItemsSource = Grouped(rows, nameof(HourRow.Month));
         Empty.Show(rows.Count == 0);
+        PickHint.Show(rows.Any(r => r.IsOpen));
         Empty.Text = SelectedFilter != EntryFilter.Open ? Strings.NothingHereYet
             : folder.Job is { Closed: false } ? Strings.NoOpenHours
             : Strings.NoOpenHoursHere;

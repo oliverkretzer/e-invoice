@@ -324,12 +324,13 @@ If the customer already has the old invoice, send them the cancellation as well.
   <data name="NothingHereYet" xml:space="preserve"><value>Nothing here yet.</value></data>
   <data name="PickForInvoice" xml:space="preserve"><value>Select for an invoice</value></data>
   <data name="PickEntry" xml:space="preserve"><value>Select {0} on {1}</value></data>
+  <data name="PickHint" xml:space="preserve"><value>Bill only some of the hours? Tick them on the left of the list.</value></data>
   <data name="EntriesPicked" xml:space="preserve"><value>{0} selected, {1}</value></data>
   <data name="PickOneCustomer" xml:space="preserve"><value>Please select hours of one customer only</value></data>
   <data name="ClearSelection" xml:space="preserve"><value>Clear selection</value></data>
   <data name="CreateInvoice" xml:space="preserve"><value>Create invoice</value></data>
   <data name="Bill" xml:space="preserve"><value>Bill</value></data>
-  <data name="BillNamed" xml:space="preserve"><value>Bill {0}</value></data>
+  <data name="BillAll" xml:space="preserve"><value>Bill everything</value></data>
   <data name="InvoiceTo" xml:space="preserve"><value>Invoice to {0}</value></data>
   <data name="Period" xml:space="preserve"><value>Period</value></data>
   <data name="AllOpenHours" xml:space="preserve"><value>All open hours</value></data>

@@ -324,12 +324,13 @@ Hat der Kunde die alte Rechnung schon, schicke ihm auch das Storno.</value></dat
   <data name="NothingHereYet" xml:space="preserve"><value>Hier ist noch nichts.</value></data>
   <data name="PickForInvoice" xml:space="preserve"><value>Für eine Rechnung auswählen</value></data>
   <data name="PickEntry" xml:space="preserve"><value>{0} am {1} auswählen</value></data>
+  <data name="PickHint" xml:space="preserve"><value>Nur einzelne Stunden abrechnen? Hake sie links in der Liste an.</value></data>
   <data name="EntriesPicked" xml:space="preserve"><value>{0} ausgewählt, {1}</value></data>
   <data name="PickOneCustomer" xml:space="preserve"><value>Bitte nur Stunden für einen Kunden</value></data>
   <data name="ClearSelection" xml:space="preserve"><value>Auswahl aufheben</value></data>
   <data name="CreateInvoice" xml:space="preserve"><value>Rechnung erstellen</value></data>
   <data name="Bill" xml:space="preserve"><value>Abrechnen</value></data>
-  <data name="BillNamed" xml:space="preserve"><value>{0} abrechnen</value></data>
+  <data name="BillAll" xml:space="preserve"><value>Alles abrechnen</value></data>
   <data name="InvoiceTo" xml:space="preserve"><value>Rechnung an {0}</value></data>
   <data name="Period" xml:space="preserve"><value>Zeitraum</value></data>
   <data name="AllOpenHours" xml:space="preserve"><value>Alle offenen Stunden</value></data>

@@ -25,7 +25,7 @@ Approved on 2026-12-27.
 | Right side | Project: form to record hours, then its entries. Customer: entries of all its projects. "All hours": entries of all customers. Grouped by month with totals. |
 | Recording | Only in a project, so the project does not have to be chosen in the form. Date and focus stay for the next entry. |
 | Start | Opens the project used last, otherwise the first one that is not closed. |
-| Billing | "Bill" on a customer or project opens the existing dialog; on a project only that project is ticked. Ticking single entries stays, also across projects of one customer. |
+| Billing | The coloured button "Bill everything" on a customer or "Bill" on a project opens the existing dialog; on a project only that project is ticked. Ticking single entries stays, also across projects of one customer. A line above the entries explains it. |
 | New project | On top, and in each folder with the customer already filled in. New customers are still created in that dialog. |
 | Closed projects | Hidden under "Open", greyed out under "Billed" and "All". A closed project with open hours stays visible. |
 | Wording | "Projekt"/"project" instead of "Auftrag"/"job" in the interface. The code keeps `Job`. |

@@ -90,8 +90,7 @@
           <DockPanel>
             <DockPanel DockPanel.Dock="Top" Margin="12,0,12,14">
               <Button x:Name="BillButton" DockPanel.Dock="Right"
-                      Style="{StaticResource Quiet}"
-                      Content="{x:Static r:Strings.Bill}"
+                      Style="{StaticResource Primary}"
                       Margin="14,0,0,0" Click="OnBillFolder" />
               <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="10,0,0,0">
                 <TextBlock x:Name="FolderAmount"
@@ -156,6 +155,10 @@
                            AutomationProperties.LiveSetting="Polite" />
               </DockPanel>
             </Border>
+            <TextBlock x:Name="PickHint" DockPanel.Dock="Top"
+                       Style="{StaticResource Soft}"
+                       Text="{x:Static r:Strings.PickHint}"
+                       TextWrapping="Wrap" Margin="14,4,12,4" />
             <Grid>
               <ListBox x:Name="List"
                        Style="{StaticResource Rows}"
